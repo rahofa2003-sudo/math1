@@ -258,17 +258,10 @@ const ACTS={
  hk1:'العصف الذهني: الخيوط المجدولة والوسائد المثلثة',
  c1:'تحقق من فهمك 1 (المواجهة): هل تكوّن الأطوال مثلثًا؟',
  c2:'تحقق من فهمك 2: أيّ الأعداد لا يمكن أن يكون قيمة لـ n؟',
- ta1:'تأكد 1 (تعاقب الأدوار): 5 cm , 7 cm , 10 cm',
- d1:'التعليم المتمايز (الحصة 1): تدرب 6 / تدرب 10 / تحدّ',
- f1:'التقويم الختامي (الحصة 1): تأكد 4',
- mem2:'شريط الذكريات: مراجعة الحصة الأولى',
+ d1:'التعليم المتمايز: تأكد 1 وتدرب 7 / تدرب 10 و22 / تدرب 14',
+ f1:'التقويم الختامي: تأكد 4 + تدريب على اختبار 33',
  ct:'التفكير الناقد: أحمد أم ناصر؟',
  c3:'تحقق من فهمك 3: برهان ذو عمودين',
- ta5:'تأكد 5: برهان ذو عمودين',
- d2:'التعليم المتمايز (الحصة 2): تدرب 7 / تدرب 22 / تدرب 14',
- tr1:'تدرب وحل المسائل (12 ، 20)',
- tr2:'تدرب وحل المسائل (15): برهان ذو عمودين',
- f2:'التقويم الختامي (الحصة 2): تدريب على اختبار 33',
  mem3:'شريط الذكريات للحصة القادمة'
 };
 /* ===================== حالة اللوحة والتخزين ===================== */
@@ -292,7 +285,7 @@ function stuPoints(){const m=new Map();subs.forEach(s=>{const a=s.ans||{};let t=
 function groupOf(id){return board.groups.find(g=>g.id===id)}
 
 /* ===================== الشرائح ===================== */
-const S1='الحصة الأولى',S2='الحصة الثانية';
+const S1='حصة واحدة',S2='—';
 const T={intro:'#6c3cff',hook:'#ff7a00',teach:'#0091ff',ex:'#00b386',rem:'#ff2e88',chk:'#e6b800',eval:'#ff3b3b'};
 const strat=(name,how)=>`<div class="strat"><b style="color:var(--pink)">🎯 استراتيجية التحقق: ${name}</b><div style="font-size:21px">${how}</div></div>`;
 const timer=(sec)=>`<div class="row"><span class="timer" data-sec="${sec}">${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}</span><button class="btn g tgo">▶ ابدئي</button><button class="btn w trs">↺</button></div>`;
@@ -315,8 +308,8 @@ const pillow=(a,b,c,ok)=>{const S=22,L=20,R=L+c*S,x=(a*a-b*b+c*c)/(2*c),h2=a*a-x
 const SL=[];
 const add=(o)=>SL.push(o);
 
-/* ---------- الحصة الأولى ---------- */
-add({id:'s1-title',s:S1,k:'intro',t:'افتتاحية الحصة الأولى',h:`
+/* ---------- حصة واحدة ---------- */
+add({id:'s1-title',s:S1,k:'intro',t:'افتتاحية الدرس',h:`
 <div style="text-align:center"><div class="box g" style="display:inline-block;font-size:26px;font-weight:900">اللهم علّمنا ما ينفعنا، وانفعنا بما علّمتنا، وزدنا علمًا</div><br>
 <span class="chip" style="background:var(--vio);margin-top:14px">الباب الرابع: العلاقات في المثلث — الدرس <bdi dir="ltr">4-5</bdi></span>
 <h1 style="font-size:clamp(44px,6vw,80px);margin-top:18px;color:var(--pink)">متباينة المثلث</h1>
@@ -324,7 +317,7 @@ add({id:'s1-title',s:S1,k:'intro',t:'افتتاحية الحصة الأولى',h
 <div class="grid3" style="margin-top:10px">
  <div class="box v"><h3>📌 فيما سبق</h3>درستُ خصائص المتباينات وتطبيقها على العلاقات بين زوايا المثلث وأضلاعه.</div>
  <div class="box b"><h3>🎯 والآن</h3>• أستعمل نظرية متباينة المثلث لأعيّن الأطوال التي تكوّن مثلثًا.<br>• أُثبت العلاقات في مثلث باستعمال نظرية متباينة المثلث.</div>
- <div class="box y"><h3>🗂️ خطة الدرس</h3><span class="chip" style="background:var(--red)">التركيز</span> <span class="chip" style="background:var(--grn)">التدريس</span> <span class="chip" style="background:#e6b800">التدريب</span> <span class="chip" style="background:var(--blue)">التقويم</span><p class="small" style="margin:8px 0 0">حصتان: الأولى للهدف الأول، والثانية للهدف الثاني.</p></div>
+ <div class="box y"><h3>🗂️ خطة الدرس</h3><span class="chip" style="background:var(--red)">التركيز</span> <span class="chip" style="background:var(--grn)">التدريس</span> <span class="chip" style="background:#e6b800">التدريب</span> <span class="chip" style="background:var(--blue)">التقويم</span><p class="small" style="margin:8px 0 0">حصة واحدة تغطّي الهدفين.</p></div>
 </div>`});
 
 add({id:'s1-mem',s:S1,k:'intro',t:'شريط الذكريات: مراجعة الدروس السابقة',act:'mem1',h:`
@@ -402,17 +395,6 @@ ${strat('المواجهة (اكشف أوراقك — Showdown)','تحل كل ط�
 <div class="box b"><b>1B)</b> ${M('2 ft , 8 ft , 11 ft')} ${ans(M('2 + 8 = 10 &lt; 11')+' ✖<br><b style="color:var(--red)">أطوال القطع المستقيمة لا تكوّن مثلثًا</b> لأنها لا تحقق متباينة المثلث.')}</div></div>
 <div style="margin-top:10px">${timer(300)}</div>`});
 
-add({id:'s1-ice',s:S1,k:'hook',t:'كسر الجمود: مثلث أم لا؟',h:`
-<div class="band b-pink">🎉 كسر الجمود — دقيقتان من الحماس!</div>
-<div class="ice-tabs"><button class="on" data-it="g1">🧍 قفي أو اجلسي</button><button data-it="g2">⚡ سباق المثلث</button></div>
-<div data-ip="g1"><p style="margin-top:0">🧍 <b>قفي</b> إذا كانت الأطوال تكوّن مثلثًا، و🪑 <b>اجلسي</b> إذا لم تكوّن!</p>
-<div class="stmt" id="st"></div>
-<div class="row" style="justify-content:center;margin-top:12px"><span class="chip" style="background:var(--ink)" id="stn"></span><button class="btn y" id="strv">اكشفي ✨</button><button class="btn v" id="stnx">التالي ⬅</button></div></div>
-<div data-ip="g2" hidden><p style="margin-top:0">⚡ أول مجموعة تقول <b>مدى طول الضلع الثالث</b> صحيحًا تكسب 5 نقاط!</p>
-<div class="stmt" id="rc"></div>
-<div class="row" style="justify-content:center;margin-top:12px"><button class="btn y" id="rcrv">اكشفي المدى ✨</button><button class="btn v" id="rcnx">سؤال آخر ⬅</button></div>
-<div class="gchips" id="rcgs" style="margin-top:12px"></div></div>`,init:()=>iceB()});
-
 add({id:'s1-range',viz:1,s:S1,k:'teach',t:'عرض تفاعلي: مدى القيم الممكنة لطول الضلع الثالث',h:`
 <div class="band b-blue">📏 متباينة مدى القيم الممكنة لطول الضلع في المثلث</div>
 <p style="margin-top:0">عندما يُعلم طولا ضلعين في مثلث، يمكن تحديد مدى القيم الممكنة لطول الضلع الثالث باستعمال نظرية متباينة المثلث.</p>
@@ -436,45 +418,18 @@ ${strat('السبورات البيضاء','تكتب كل طالبة المتبا
 <div style="margin-top:12px">${mcq('c2','تحقق من فهمك')}</div>
 <div class="row" style="margin-top:10px;justify-content:space-between">${timer(300)}${ans('<div class="box g">'+M('13 − 9 &lt; <i>n</i> &lt; 13 + 9')+' ⇐ '+M('4 &lt; <i>n</i> &lt; 22')+' ⇐ العدد <b>22</b> لا يمكن أن يكون قيمة لـ '+M('<i>n</i>')+' (الإجابة D).</div>')}</div>`});
 
-add({id:'s1-ta1',s:S1,k:'eval',t:'تأكد 1 — تعاقب الأدوار',act:'ta1',h:`
-<div class="band b-red">📝 تأكد — صفحة 117 (تعاقب الأدوار)</div>
-${strat('تعاقب الأدوار','تكتب كل طالبة في المجموعة متباينة واحدة ثم تمرّر الورقة لزميلتها، حتى تكتمل المتباينات الثلاث والحكم، وتُرسل المجموعة الحل.')}
-<p class="big" style="font-size:27px;margin-top:12px">حدّدي ما إذا كانت القياسات المعطاة يمكن أن تمثّل أطوال أضلاع مثلث، وإن لم يكن ذلك ممكنًا فوضّحي السبب:</p>
-<div class="box b big"><b>1)</b> ${M('5 cm , 7 cm , 10 cm')}</div>
-${steps([[M('5 + 7 &gt; 10')+' ⇐ '+M('12 &gt; 10')+' ✔','الطالبة الأولى'],[M('5 + 10 &gt; 7')+' ⇐ '+M('15 &gt; 7')+' ✔','الطالبة الثانية'],[M('7 + 10 &gt; 5')+' ⇐ '+M('17 &gt; 5')+' ✔','الطالبة الثالثة'],['<b style="color:var(--grn)">أطوال القطع المستقيمة تكوّن مثلثًا</b>','من متباينة المثلث']])}
-<div style="margin-top:10px">${timer(180)}</div>`});
+add({id:'s1-ice',s:S1,k:'hook',t:'كسر الجمود: مثلث أم لا؟',h:`
+<div class="band b-pink">🎉 كسر الجمود — دقيقتان من الحماس!</div>
+<div class="ice-tabs"><button class="on" data-it="g1">🧍 قفي أو اجلسي</button><button data-it="g2">⚡ سباق المثلث</button></div>
+<div data-ip="g1"><p style="margin-top:0">🧍 <b>قفي</b> إذا كانت الأطوال تكوّن مثلثًا، و🪑 <b>اجلسي</b> إذا لم تكوّن!</p>
+<div class="stmt" id="st"></div>
+<div class="row" style="justify-content:center;margin-top:12px"><span class="chip" style="background:var(--ink)" id="stn"></span><button class="btn y" id="strv">اكشفي ✨</button><button class="btn v" id="stnx">التالي ⬅</button></div></div>
+<div data-ip="g2" hidden><p style="margin-top:0">⚡ أول مجموعة تقول <b>مدى طول الضلع الثالث</b> صحيحًا تكسب 5 نقاط!</p>
+<div class="stmt" id="rc"></div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="btn y" id="rcrv">اكشفي المدى ✨</button><button class="btn v" id="rcnx">سؤال آخر ⬅</button></div>
+<div class="gchips" id="rcgs" style="margin-top:12px"></div></div>`,init:()=>iceB()});
 
-add({id:'s1-diff',s:S1,k:'chk',t:'التعليم المتمايز: مستويات تفكير متدرجة',act:'d1',h:`
-<div class="band b-vio">🌈 التعليم المتمايز — اختاري المستوى المناسب لكِ</div>
-<div class="grid3">
-${lvl('#00b386','#e0fbf3','المستوى 1: أتذكّر وأفهم',`<p><b>تدرب 6)</b> حدّدي ما إذا كانت القياسات الآتية تمثّل أطوال أضلاع مثلث، وإن لم يكن ذلك ممكنًا فوضّحي السبب:</p><p class="big">${M('4 ft , 9 ft , 15 ft')}</p>${ans(M('4 + 9 = 13 &lt; 15')+' ✖ ⇐ <b>لا تمثّل</b> أطوال أضلاع مثلث.')}`)}
-${lvl('#e6b800','#fff8d6','المستوى 2: أطبّق',`<p><b>تدرب 10)</b> اكتبي متباينة تمثّل مدى طول الضلع الثالث في مثلث عُلم طولا ضلعين منه:</p><p class="big">${M('4 ft , 8 ft')}</p>${ans(M('8 − 4 &lt; <i>x</i> &lt; 8 + 4')+' ⇐ '+M('4 &lt; <i>x</i> &lt; 12'))}`)}
-${lvl('#ff2e88','#ffe8f3','المستوى 3: أحلّل وأبتكر',`<p><b>تحدّ (مهارات التفكير العليا):</b> ما مدى القيم الممكنة لمحيط الشكل ${M('<i>ABCDE</i>')} إذا كان ${M('<i>AC</i> = 7 , <i>DC</i> = 9')} ؟ وضّحي إجابتك.</p>
-<svg viewBox="0 0 260 150" style="width:100%;max-width:240px"><polyline points="40,20 220,130 230,20 30,130 40,20" fill="none" stroke="#0091ff" stroke-width="3"/><text x="26" y="18" style="font:italic 700 16px serif">B</text><text x="232" y="18" style="font:italic 700 16px serif">E</text><text x="18" y="146" style="font:italic 700 16px serif">A</text><text x="224" y="146" style="font:italic 700 16px serif">D</text><text x="124" y="66" style="font:italic 700 16px serif">C</text><path d="M80 38l4 10M86 36l4 10M168 96l4 10M174 94l4 10" stroke="#ff2e88" stroke-width="2.5"/><path d="M180 50l8 6M82 104l8 6" stroke="#ff2e88" stroke-width="2.5"/></svg>
-${ans('من العلامات: '+M('<i>BC</i> = <i>CD</i> = 9')+' و '+M('<i>CE</i> = <i>AC</i> = 7')+'<br>في '+M('Δ<i>ABC</i>')+': '+M('2 &lt; <i>AB</i> &lt; 16')+' ، وفي '+M('Δ<i>CDE</i>')+': '+M('2 &lt; <i>DE</i> &lt; 16')+'<br>المحيط = '+M('<i>AB</i> + <i>DE</i> + 9 + 9 + 7 + 7 = <i>AB</i> + <i>DE</i> + 32')+'<br>⇐ '+M('36 &lt; <i>P</i> &lt; 64'))}`)}
-</div>`});
-
-add({id:'s1-fin',s:S1,k:'eval',t:'التقويم الختامي للحصة الأولى',act:'f1',h:`
-<div class="band b-ink">🏁 التقويم الختامي — فردي (استراتيجية التصويت 👍👎)</div>
-${mcq('t4','سؤال ختامي')}`});
-
-add({id:'s1-end',s:S1,k:'eval',t:'إغلاق الحصة الأولى وبطاقة الخروج',init:()=>wireMap(),h:`
-<div style="text-align:center"><h1 style="color:var(--pink)">ليست كل ثلاثة أطوال تصنع مثلثًا… فلنزن قبل أن نرسم ⚖️</h1>
-<div class="grid3" style="text-align:start;margin-top:20px"><div class="box g"><h3>✅ تعلّمتُ</h3>تحديد ما إذا كانت أطوال قطع مستقيمة تكوّن مثلثًا، وتحديد متباينة مدى القيم الممكنة لطول ضلع مثلث بمعلومية طولي الضلعين الآخرين.</div><div class="box y"><h3>🎫 بطاقة الخروج</h3>• ما الذي تعلّمتِه من هذا الدرس؟<br>• ما وجهة نظركِ فيما تعلّمتِ؟<br>• تساؤل لم تتمّ الإجابة عنه.<br>• أحتاج إلى التدريب أكثر على …</div><div class="box b"><h3>📚 الواجب</h3>تدرب وحل المسائل ص 117: (6 ، 7 ، 10 ، 12).</div></div></div>
-${cmap(false)}`});
-
-/* ---------- الحصة الثانية ---------- */
-add({id:'s2-title',s:S2,k:'intro',t:'افتتاحية الحصة الثانية',h:`
-<div style="text-align:center"><span class="chip" style="background:var(--vio)">الباب الرابع: العلاقات في المثلث — الدرس <bdi dir="ltr">4-5</bdi> (تابع)</span>
-<h1 style="font-size:clamp(44px,6vw,80px);margin-top:18px;color:var(--blue)">متباينة المثلث</h1>
-<svg viewBox="0 0 600 220" style="width:min(600px,100%)"><polygon points="70,190 230,30 530,190" fill="#e5f4ff" stroke="#0091ff" stroke-width="6" stroke-linejoin="round"/><path d="M70 190 Q300 120 530 190" fill="none" stroke="#ff2e88" stroke-width="5" stroke-dasharray="12 8"/><text x="250" y="140" style="font:900 30px Tajawal;fill:#ff2e88">المباشر أقصر ✈️</text></svg>
-<div class="box b big" style="display:block;max-width:900px;margin:10px auto">🎯 الهدف الثاني: أُثبت العلاقات في مثلث باستعمال نظرية متباينة المثلث</div></div>`});
-
-add({id:'s2-mem',s:S2,k:'intro',t:'شريط الذكريات: مراجعة الجزء السابق من الدرس',act:'mem2',h:`
-<div class="band b-vio">🎞️ استراتيجية شريط الذكريات — مراجعة الجزء السابق من الدرس</div>
-<div class="grid3">${mcq('e2','لقطة 1')}${mcq('r1','لقطة 2')}<div class="box v"><span class="chip" style="background:var(--vio)">لقطة 3</span><h3>أكملي نظرية متباينة المثلث:</h3><p>مجموع طولي أي ضلعين في مثلث …… طول الضلع الثالث.</p>${ans('<b>أكبر من</b>')}</div></div>`});
-
-add({id:'s2-ct',s:S2,k:'chk',t:'التفكير الناقد: أحمد أم ناصر؟',act:'ct',h:`
+add({id:'s2-ct',s:S1,k:'chk',t:'التفكير الناقد: أحمد أم ناصر؟',act:'ct',h:`
 <div class="band b-org">🤔 التفكير الناقد</div>
 <p class="big" style="font-size:28px">يحاول كلٌّ من أحمد وناصر تحديد ما إذا كانت الأطوال ${M('3 cm , 4 cm , 8 cm')} تمثّل أطوال أضلاع مثلث أم لا. هل أيٌّ منهما إجابته صحيحة؟ وضّحي إجابتك.</p>
 <div class="grid2"><div class="box p" style="text-align:center"><h3>أحمد</h3><div class="big">${M('3 + 4 &lt; 8')}</div>بما أن ${M('3 + 4 &lt; 8')} فإن الأطوال لا تمثّل أطوال أضلاع مثلث من نظرية متباينة المثلث.</div>
@@ -482,7 +437,8 @@ add({id:'s2-ct',s:S2,k:'chk',t:'التفكير الناقد: أحمد أم نا�
 <div style="margin-top:12px">${ans('<div class="box g"><b>أحمد إجابته صحيحة.</b> يجب أن تتحقق المتباينات الثلاث معًا، ويكفي التحقق من أن مجموع <b>أقصر طولين</b> أكبر من الطول الثالث. ناصر تحقق من متباينة واحدة فقط ('+M('4 + 8 &gt; 3')+') وأهمل '+M('3 + 4 &gt; 8')+' وهي غير صحيحة.</div>')}</div>
 <div style="margin-top:10px">${timer(180)}</div>`});
 
-add({id:'s2-ex3',s:S2,k:'ex',t:'مثال 3: استعمال نظرية متباينة المثلث في البرهان',h:`
+add({id:'s2-ex3',s:S1,k:'ex',t:'مثال 3: استعمال نظرية متباينة المثلث في البرهان',h:`
+<div class="band b-red">الهدف الثاني: أُثبت العلاقات في مثلث باستعمال نظرية متباينة المثلث</div>
 <div class="band b-grn">مثال 3 — من واقع الحياة: استعمال نظرية متباينة المثلث في البرهان</div>
 <div class="grid2" style="align-items:start"><div>
 <p style="font-size:24px;margin-top:0"><b style="color:var(--blue)">طيران:</b> المسافة الجوية من الرياض إلى ينبع تساوي المسافة الجوية من الرياض إلى أبها. أثبتي أن الطيران المباشر من الرياض إلى ينبع مرورًا بمدينة بريدة يقطع مسافة أكبر من المسافة المقطوعة عند الطيران من الرياض إلى أبها دون توقّف.</p>
@@ -494,9 +450,9 @@ ${steps([['1) '+M('<i>RY</i> = <i>RA</i>'),'معطى'],['2) '+M('<i>RB</i> + <i>
 <text x="56" y="168">Y</text><text x="104" y="126" style="font:800 18px Tajawal">ينبع</text><text x="200" y="46">B</text><text x="292" y="52" style="font:800 18px Tajawal">بريدة</text><text x="300" y="92">R</text><text x="300" y="118" style="font:800 18px Tajawal">الرياض</text><text x="168" y="304">A</text><text x="256" y="300" style="font:800 18px Tajawal">أبها</text></svg>
 <div class="box v">💡 الطريق المباشر بين مدينتين أقصر دائمًا من الطريق المارّ بمدينة ثالثة ليست على الخط نفسه.</div></div></div>`});
 
-add({id:'s2-r3',s:S2,k:'rem',t:'سؤال معالجة بعد مثال 3',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 3</div>${mcq('r3')}`});
+add({id:'s2-r3',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 3',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 3</div>${mcq('r3')}`});
 
-add({id:'s2-c3',s:S2,k:'chk',t:'تحقق من فهمك 3: برهان ذو عمودين',act:'c3',h:`
+add({id:'s2-c3',s:S1,k:'chk',t:'تحقق من فهمك 3: برهان ذو عمودين',act:'c3',h:`
 <div class="band b-yel">✅ تحقق من فهمك 3 — صفحة 116</div>
 ${strat('فكّر – زاوج – شارك','دقيقة تفكير فردي ⬅ دقيقتان مع زميلتك ⬅ مشاركة البرهان مع الصف وإرساله بالباركود.')}
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:27px"><b>3)</b> اكتبي برهانًا ذا عمودين.</p>
@@ -505,66 +461,37 @@ ${steps([['1) '+M('<i>GL</i> = <i>LK</i>'),'معطى'],['2) '+M('<i>JH</i> + <i>
 <div style="margin-top:10px">${timer(300)}</div></div>
 <div><svg class="fig" viewBox="0 0 420 260"><polygon points="40,130 150,30 360,130" fill="#e9f6ff" stroke="#0091ff" stroke-width="4"/><polyline points="170,130 330,210 360,130" fill="none" stroke="#0091ff" stroke-width="4"/><line x1="100" y1="120" x2="100" y2="140" stroke="#ff2e88" stroke-width="4"/><line x1="244" y1="160" x2="254" y2="178" stroke="#ff2e88" stroke-width="4"/><text x="14" y="138">G</text><text x="140" y="22">H</text><text x="366" y="138">J</text><text x="160" y="160">L</text><text x="320" y="240">K</text></svg></div></div>`});
 
-add({id:'s2-ice',s:S2,k:'hook',t:'كسر الجمود: سباق المدى',h:`
-<div class="band b-pink">🎉 كسر الجمود — سباق المدى ⚡</div>
-<p style="margin-top:0">أول مجموعة تقول <b>مدى طول الضلع الثالث</b> صحيحًا تكسب 5 نقاط!</p>
-<div class="stmt" id="rc"></div>
-<div class="row" style="justify-content:center;margin-top:12px"><button class="btn y" id="rcrv">اكشفي المدى ✨</button><button class="btn v" id="rcnx">سؤال آخر ⬅</button></div>
-<div class="gchips" id="rcgs" style="margin-top:12px"></div>`,init:()=>iceB(true)});
-
-add({id:'s2-ta5',s:S2,k:'eval',t:'تأكد 5: برهان ذو عمودين (السبورات البيضاء)',act:'ta5',h:`
-<div class="band b-red">📝 تأكد (5) — صفحة 117 (السبورات البيضاء)</div>
-<div class="grid2" style="align-items:start"><div><p class="big" style="font-size:27px"><b>5) برهان:</b> اكتبي برهانًا ذا عمودين.</p>
-${given(M(O('XW')+' ≅ '+O('YW')),M('<i>YZ</i> + <i>ZW</i> &gt; <i>XW</i>'))}
-${steps([['1) '+M(O('XW')+' ≅ '+O('YW')),'معطى'],['2) '+M('<i>XW</i> = <i>YW</i>'),'تعريف تطابق القطع المستقيمة'],['3) '+M('<i>YZ</i> + <i>ZW</i> &gt; <i>YW</i>'),'متباينة المثلث في '+M('Δ<i>YZW</i>')],['4) '+M('<i>YZ</i> + <i>ZW</i> &gt; <i>XW</i>')+' ✔','بالتعويض (2 في 3)']])}
-<div style="margin-top:10px">${timer(300)}</div></div>
-<div><svg class="fig" viewBox="0 0 400 260"><polygon points="40,60 230,40 140,230" fill="#e9f6ff" stroke="#0091ff" stroke-width="4"/><polygon points="230,40 360,120 140,230" fill="#fff3fa" stroke="#0091ff" stroke-width="4"/><line x1="82" y1="150" x2="98" y2="140" stroke="#ff2e88" stroke-width="4"/><line x1="178" y1="130" x2="196" y2="140" stroke="#ff2e88" stroke-width="4"/><text x="14" y="60">X</text><text x="226" y="30">Y</text><text x="368" y="128">Z</text><text x="128" y="256">W</text></svg></div></div>`});
-
-add({id:'s2-diff',s:S2,k:'chk',t:'التعليم المتمايز: مستويات تفكير متدرجة',act:'d2',h:`
-<div class="band b-vio">🌈 التعليم المتمايز — اختاري المستوى المناسب لكِ (تدرب وحل المسائل)</div>
+add({id:'s1-diff',s:S1,k:'chk',t:'التعليم المتمايز: مستويات تفكير متدرجة',act:'d1',h:`
+<div class="band b-vio">🌈 التعليم المتمايز — اختاري المستوى المناسب لكِ (تأكد ، تدرب وحل المسائل)</div>
 <div class="grid3">
-${lvl('#00b386','#e0fbf3','المستوى 1: أتذكّر وأفهم',`<p><b>7)</b> حدّدي ما إذا كانت القياسات تمثّل أطوال أضلاع مثلث:</p><p class="big">${M('11 mm , 21 mm , 16 mm')}</p>${ans(M('11 + 16 = 27 &gt; 21')+' ✔ ⇐ <b>تمثّل</b> أطوال أضلاع مثلث.')}`)}
-${lvl('#e6b800','#fff8d6','المستوى 2: أطبّق',`<p><b>22)</b> إذا كانت المجموعة تمثّل أطوال أضلاع مثلث، فاكتبي متباينة تمثّل مدى القيم الممكنة لـ ${M('<i>x</i>')}:</p><p class="big">${M('<i>x</i> + 1 , 5 , 7')}</p>${ans(M('7 − 5 &lt; <i>x</i> + 1 &lt; 7 + 5')+' ⇐ '+M('2 &lt; <i>x</i> + 1 &lt; 12')+' ⇐ '+M('1 &lt; <i>x</i> &lt; 11'))}`)}
-${lvl('#ff2e88','#ffe8f3','المستوى 3: أحلّل وأبرهن',`<p><b>14) برهان:</b> اكتبي برهانًا ذا عمودين.</p><p><b>المعطيات:</b> ${M('∠<i>BCD</i> ≅ ∠<i>CDB</i>')}<br><b>المطلوب:</b> ${M('<i>AB</i> + <i>AD</i> &gt; <i>BC</i>')}</p>
+${lvl('#00b386','#e0fbf3','المستوى 1: أتذكّر وأفهم',`<p>حدّدي ما إذا كانت القياسات تمثّل أطوال أضلاع مثلث، وإن لم يكن ذلك ممكنًا فوضّحي السبب:</p><p><b>تأكد 1)</b> ${M('5 cm , 7 cm , 10 cm')}</p><p><b>تدرب 7)</b> ${M('11 mm , 21 mm , 16 mm')}</p>${ans('<b>1)</b> '+M('5 + 7 = 12 &gt; 10')+' ✔ تمثّل<br><b>7)</b> '+M('11 + 16 = 27 &gt; 21')+' ✔ تمثّل')}`)}
+${lvl('#e6b800','#fff8d6','المستوى 2: أطبّق',`<p><b>تدرب 10)</b> اكتبي متباينة تمثّل مدى طول الضلع الثالث: ${M('4 ft , 8 ft')}</p><p><b>تدرب 22)</b> اكتبي متباينة تمثّل مدى القيم الممكنة لـ ${M('<i>x</i>')}: ${M('<i>x</i> + 1 , 5 , 7')}</p>${ans('<b>10)</b> '+M('4 &lt; <i>x</i> &lt; 12')+'<br><b>22)</b> '+M('2 &lt; <i>x</i> + 1 &lt; 12')+' ⇐ '+M('1 &lt; <i>x</i> &lt; 11'))}`)}
+${lvl('#ff2e88','#ffe8f3','المستوى 3: أحلّل وأبرهن',`<p><b>تدرب 14) برهان:</b> اكتبي برهانًا ذا عمودين.</p><p><b>المعطيات:</b> ${M('∠<i>BCD</i> ≅ ∠<i>CDB</i>')}<br><b>المطلوب:</b> ${M('<i>AB</i> + <i>AD</i> &gt; <i>BC</i>')}</p>
 <svg viewBox="0 0 240 150" style="width:100%;max-width:220px"><polygon points="30,135 90,20 140,135" fill="none" stroke="#0091ff" stroke-width="3"/><polyline points="90,20 210,35 140,135" fill="none" stroke="#0091ff" stroke-width="3"/><text x="16" y="148" style="font:italic 700 16px serif">A</text><text x="84" y="14" style="font:italic 700 16px serif">B</text><text x="214" y="38" style="font:italic 700 16px serif">C</text><text x="140" y="149" style="font:italic 700 16px serif">D</text><path d="M196 52 A18 18 0 0 0 202 34" fill="none" stroke="#ff2e88" stroke-width="2"/><path d="M130 118 A18 18 0 0 1 148 120" fill="none" stroke="#ff2e88" stroke-width="2"/></svg>
 ${ans('1) '+M('∠<i>BCD</i> ≅ ∠<i>CDB</i>')+' (معطى)<br>2) '+M(O('BD')+' ≅ '+O('BC'))+' (عكس نظرية المثلث المتطابق الضلعين)<br>3) '+M('<i>BD</i> = <i>BC</i>')+' (تعريف التطابق)<br>4) '+M('<i>AB</i> + <i>AD</i> &gt; <i>BD</i>')+' (متباينة المثلث في '+M('Δ<i>ABD</i>')+')<br>5) '+M('<i>AB</i> + <i>AD</i> &gt; <i>BC</i>')+' (بالتعويض)')}`)}
 </div>`});
 
-add({id:'s2-tr1',s:S2,k:'eval',t:'تدرب وحل المسائل (12 ، 20)',act:'tr1',h:`
-<div class="band b-red">📝 تدرب وحل المسائل — السبورات البيضاء</div>
-<div class="grid2" style="align-items:start">
-<div class="box b"><b>12)</b> اكتبي متباينة تمثّل مدى طول الضلع الثالث في مثلث عُلم طولا ضلعين من أضلاعه: ${M('2.7 cm , 4.2 cm')} ${ans(M('4.2 − 2.7 &lt; <i>x</i> &lt; 4.2 + 2.7')+' ⇐ '+M('1.5 &lt; <i>x</i> &lt; 6.9'))}</div>
-<div class="box b"><b>20)</b> إذا كانت المجموعة تمثّل أطوال أضلاع مثلث، فاكتبي متباينة تمثّل مدى القيم الممكنة لـ ${M('<i>x</i>')}: ${M('<i>x</i> , 4 , 6')} ${ans(M('6 − 4 &lt; <i>x</i> &lt; 6 + 4')+' ⇐ '+M('2 &lt; <i>x</i> &lt; 10'))}</div></div>
-<div style="margin-top:10px">${timer(240)}</div>`});
+add({id:'s1-fin',s:S1,k:'eval',t:'التقويم الختامي',act:'f1',h:`
+<div class="band b-ink">🏁 التقويم الختامي — فردي (استراتيجية التصويت 👍👎)</div>
+<div class="grid2" style="align-items:start"><div>${mcq('t4','سؤال ختامي 1')}</div><div>${mcq('p33','سؤال ختامي 2')}</div></div>`});
 
-add({id:'s2-tr2',s:S2,k:'eval',t:'تدرب وحل المسائل (15): برهان ذو عمودين',act:'tr2',h:`
-<div class="band b-red">📝 تدرب وحل المسائل (15) — برهان ذو عمودين</div>
-<div class="grid2" style="align-items:start"><div>
-${given(M(O('JL')+' ≅ '+O('LM')),M('<i>KJ</i> + <i>KL</i> &gt; <i>LM</i>'))}
-${steps([['1) '+M(O('JL')+' ≅ '+O('LM')),'معطى'],['2) '+M('<i>JL</i> = <i>LM</i>'),'تعريف تطابق القطع المستقيمة'],['3) '+M('<i>KJ</i> + <i>KL</i> &gt; <i>JL</i>'),'متباينة المثلث في '+M('Δ<i>JKL</i>')],['4) '+M('<i>KJ</i> + <i>KL</i> &gt; <i>LM</i>')+' ✔','بالتعويض (2 في 3)']])}
-<div style="margin-top:10px">${timer(240)}</div></div>
-<div><svg class="fig" viewBox="0 0 360 260"><polyline points="300,20 60,150 200,150 300,20 330,240 200,150" fill="none" stroke="#0091ff" stroke-width="4" stroke-linejoin="round"/><line x1="240" y1="80" x2="256" y2="92" stroke="#ff2e88" stroke-width="4"/><line x1="258" y1="200" x2="274" y2="188" stroke="#ff2e88" stroke-width="4"/><text x="300" y="16">J</text><text x="36" y="160">K</text><text x="196" y="178">L</text><text x="330" y="258">M</text></svg></div></div>`});
-
-add({id:'s2-fin',s:S2,k:'eval',t:'التقويم الختامي للحصة الثانية',act:'f2',h:`
-<div class="band b-ink">🏁 التقويم الختامي — تدريب على اختبار</div>
-${mcq('p33','سؤال ختامي')}`});
-
-add({id:'s2-sum',s:S2,k:'eval',t:'ملخص الدرس (نشاط مطابقة)',h:`
+add({id:'s2-sum',s:S1,k:'eval',t:'ملخص الدرس (نشاط مطابقة)',h:`
 <div class="band b-sky">🧩 ملخص — اضغطي على الخانة الفارغة لتظهر الإجابة</div>
 <table class="tbl"><tr><th>المعطى</th><th>المطلوب</th><th>الإجابة</th></tr>
 ${[[M('8 , 15 , 17'),'هل تكوّن مثلثًا؟','نعم: '+M('23 &gt; 17')],[M('6 , 8 , 14'),'هل تكوّن مثلثًا؟','لا: '+M('14 = 14')],[M('3 , 7'),'مدى الضلع الثالث',M('4 &lt; <i>x</i> &lt; 10')],[M('13 , 9'),'مدى الضلع الثالث',M('4 &lt; <i>n</i> &lt; 22')],[M('<i>RY</i> = <i>RA</i>'),M('<i>RB</i> + <i>BY</i> &gt; <i>RA</i>'),'متباينة المثلث في '+M('Δ<i>RBY</i>')+' ثم التعويض']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="drop" data-a="${esc(r[2])}">؟</td></tr>`).join('')}</table>`,init:()=>document.querySelectorAll('.drop').forEach(d=>d.onclick=()=>{d.innerHTML=d.dataset.a;d.style.background='#d8fbe9'})});
 
-add({id:'s2-mem3',s:S2,k:'eval',t:'شريط الذكريات لبداية الحصة القادمة',act:'mem3',h:`
+add({id:'s2-mem3',s:S1,k:'eval',t:'شريط الذكريات لبداية الحصة القادمة',act:'mem3',h:`
 <div class="band b-vio">🎞️ شريط الذكريات — لبداية الحصة القادمة (مراجعة متباينة المثلث)</div>
 ${memFrames([
  `<h3>هل تكوّن الأطوال ${M('3 , 4 , 8')} مثلثًا؟</h3>${ans('<div class="big" style="color:var(--grn)">لا؛ '+M('3 + 4 = 7 &lt; 8')+'</div>')}`,
  `<h3>طولا ضلعين في مثلث ${M('5')} و ${M('9')} ، ما مدى طول الضلع الثالث؟</h3>${ans('<div class="big" style="color:var(--grn)">'+M('4 &lt; <i>x</i> &lt; 14')+'</div>')}`,
  `<h3>لإثبات ${M('<i>YZ</i> + <i>ZW</i> &gt; <i>XW</i>')} نطبّق متباينة المثلث ثم نستعمل …؟</h3>${ans('<div class="big" style="color:var(--grn)">التعويض (أو خاصية التعدي)</div>')}`])}`});
 
-add({id:'s2-end',s:S2,k:'eval',t:'إغلاق الدرس وبطاقة الخروج',h:`
+add({id:'s2-end',s:S1,k:'eval',t:'إغلاق الدرس وبطاقة الخروج',h:`
 <div style="text-align:center"><h2 style="color:var(--org)">كلُّ شيءٍ بمقدار</h2><div class="ayah">﴿ إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ ﴾ <span class="small">[القمر: 49]</span></div>
 <p class="big" style="margin-top:16px">حتى المثلث لا يقوم إلا إذا كانت أطواله بمقدار: مجموع أي ضلعين أكبر من الثالث.</p>
-<div class="grid3" style="text-align:start"><div class="box g"><h3>✅ تعلّمتُ</h3>تحديد الأطوال التي تكوّن مثلثًا، ومدى طول الضلع الثالث، وكتابة براهين ذات عمودين باستعمال متباينة المثلث.</div><div class="box y"><h3>🏆 المجموعة الفائزة</h3><div id="winner" class="big">—</div></div><div class="box b"><h3>📚 الواجب</h3>تدرب وحل المسائل: (14 ، 15 ، 20 ، 22).</div></div></div>
+<div class="grid3" style="text-align:start"><div class="box g"><h3>✅ تعلّمتُ</h3>تحديد الأطوال التي تكوّن مثلثًا، ومدى طول الضلع الثالث، وكتابة براهين ذات عمودين باستعمال متباينة المثلث.</div><div class="box y"><h3>🏆 المجموعة الفائزة</h3><div id="winner" class="big">—</div></div><div class="box b"><h3>📚 الواجب</h3>تأكد (5) ، تدرب وحل المسائل: (6 ، 12 ، 15 ، 20) ، وتحدّ (مهارات التفكير العليا).</div></div>
+<div class="box p" style="text-align:start;margin-top:14px"><h3 style="margin-top:0">🎫 بطاقة الخروج</h3>• ما الذي تعلّمتِه من هذا الدرس؟ • ما وجهة نظركِ فيما تعلّمتِ؟ • تساؤل لم تتمّ الإجابة عنه. • أحتاج إلى التدريب أكثر على …</div></div>
 ${cmap(true)}`,init:()=>{wireMap();const p=points();const g=[...board.groups].sort((a,b)=>p[b.id]-p[a.id])[0];$('#winner').textContent=g?`${g.name} (${p[g.id]} نقطة)`:'—'}});
 
 /* ===================== تفاعلات هذا الدرس ===================== */
@@ -629,7 +556,7 @@ function iceB(raceOnly){
 let cur=-1;
 function topbar(title,sess){return `<div class="top"><button class="home" id="gohome" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية">🏠</button><span class="t">${title}</span>${sess?`<span class="chip" style="background:${sess==S1?'var(--pink)':'var(--blue)'}">${sess}</span>`:''}${cur>=0?`<span class="num">${cur+1} / ${SL.length}</span><button id="prev" class="ic" aria-label="السابق" title="السابق">→</button><button id="next" class="ic" aria-label="التالي" title="التالي">←</button>`:''}${cur>=0&&SL[cur]&&SL[cur].act?`<button class="ic" id="tbQr" title="باركود هذا النشاط">📲</button><button class="ic" id="tbSubs" title="حلول الطالبات">📥<b id="subCnt">0</b></button>`:''}<button class="ic${lbOpen?' on':''}" id="tbLb" title="لوحة الصدارة">🏆</button><button class="ic" id="tbFs" title="ملء الشاشة">⛶</button><button class="ic" id="sett" title="المجموعات والإعدادات">⚙️</button></div>`}
 let lbOpen=false;
-function renderHome(){cur=-1;const groups=[S1,S2].map(se=>`<h2 style="margin-top:18px">${se==S1?'🌸':'🌊'} ${se}</h2><div class="home-grid">${SL.map((s,i)=>s.s===se?`<button data-go="${i}"><span class="n" style="background:${T[s.k]}">${i+1}</span><span>${s.t}${s.act?' <span title="نشاط بباركود">📲</span>':''}</span></button>`:'').join('')}</div>`).join('');
+function renderHome(){cur=-1;const groups=[S1].map(se=>`<h2 style="margin-top:18px">${se==S1?'🌸':'🌊'} ${se}</h2><div class="home-grid">${SL.map((s,i)=>s.s===se?`<button data-go="${i}"><span class="n" style="background:${T[s.k]}">${i+1}</span><span>${s.t}${s.act?' <span title="نشاط بباركود">📲</span>':''}</span></button>`:'').join('')}</div>`).join('');
  $('#app').innerHTML=topbar('متباينة المثلث — الصفحة الرئيسية')+`<div class="wrap"><div class="slide"><h1 style="color:var(--pink)">📐 متباينة المثلث</h1>
  <p style="margin:-6px 0 14px;font:800 26px Tajawal;color:var(--vio)">إعداد المعلمة: هند العديني</p>
  <div class="row small">${Object.entries({intro:'تمهيد',hook:'تشويق وربط',teach:'شرح وعرض بصري',ex:'مثال',rem:'سؤال معالجة',chk:'تحقق ونشاط',eval:'تقويم وإغلاق'}).map(([k,v])=>`<span class="chip" style="background:${T[k]}">${v}</span>`).join('')}<span>📲 = نشاط بباركود ولوحة صدارة</span></div>${groups}</div></div>`;
