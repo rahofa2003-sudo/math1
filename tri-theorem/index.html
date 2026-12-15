@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متباينة المثلث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرح ومشرق لصف ثانوي — كبير وواضح على شاشة العرض
+   IDEA: سبورة مثلثات ملونة؛ ميزان الأطوال: هل تلتقي القطع؟
+   PICTURE: مثلثات تفاعلية تُسحب رؤوسها ويظهر المركز وملتقى الارتفاعات حيًّا
+   COLOUR/TYPE: وردي فاقع + أزرق سماوي + أصفر شمسي على أبيض؛ Tajawal عريض
+   LAYOUT: شريط علوي للتنقل، شريحة في الوسط، لوحة الصدارة على اليمين في الأنشطة */
+:root{color-scheme:light;--bg:#fff7fb;--card:#ffffff;--ink:#1b1740;--mut:#5a5680;--pink:#ff2e88;--blue:#0091ff;--sky:#00c2e0;--yel:#ffd000;--grn:#00b386;--org:#ff7a00;--vio:#6c3cff;--red:#ff3b3b;--line:#e8e3f5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:600 23px/1.6 Tajawal,Cairo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:6px 16px;font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ink);color:#fff;flex-wrap:wrap}
+.top .t{flex:1;font-weight:900;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{background:#2e2a63;color:#fff;font-size:20px}
+.top .home{background:var(--yel);color:var(--ink);font-size:22px}
+.top .num{font:800 18px Cairo;background:#2e2a63;border-radius:12px;padding:4px 12px}
+.chip{display:inline-block;border-radius:999px;padding:2px 14px;font-weight:800;font-size:18px;color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;max-width:1700px;margin:0 auto}
+.top .ic{font-size:20px;padding:4px 12px;min-height:42px;background:#2e2a63}.top .ic b{font:900 16px Cairo;background:var(--yel);color:var(--ink);border-radius:8px;padding:0 6px;margin-inline-start:4px}.top .ic.on{background:var(--yel);color:var(--ink)}
+.slide{container-type:inline-size;background:var(--card);border-radius:28px;padding:clamp(18px,3vw,40px);box-shadow:0 10px 0 #f0e6fb;border:3px solid var(--line);min-height:calc(100vh - 110px)}
+h1{font:900 clamp(34px,4.4vw,58px)/1.15 Tajawal;margin:0 0 14px;text-wrap:balance}
+h2{font:900 clamp(30px,3.4vw,46px)/1.2 Tajawal;margin:0 0 14px}
+h3{font:900 30px/1.3 Tajawal;margin:8px 0}
+.band{border-radius:20px;padding:14px 22px;color:#fff;font-weight:900;font-size:30px;display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.b-pink{background:var(--pink)}.b-blue{background:var(--blue)}.b-grn{background:var(--grn)}.b-org{background:var(--org)}.b-vio{background:var(--vio)}.b-sky{background:var(--sky)}.b-ink{background:var(--ink)}.b-red{background:var(--red)}
+.b-yel{background:var(--yel);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:center}
+.box{container-type:inline-size}
+@container (max-width:520px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid2>div:has(>.fig),.grid2>div:has(>div>.fig){position:sticky;top:70px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.box{border-radius:20px;padding:16px 20px;border:3px solid var(--line);background:#fff}
+.box.y{background:#fff8d6;border-color:#ffe27a}.box.p{background:#ffe8f3;border-color:#ffb3d4}.box.b{background:#e5f4ff;border-color:#9fd3ff}.box.g{background:#e0fbf3;border-color:#8fe6cc}.box.v{background:#efe9ff;border-color:#c7b6ff}.box.o{background:#fff0e0;border-color:#ffc58f}
+.big{font-size:30px;font-weight:900}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-weight:700;white-space:nowrap}
+.m i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.05;margin:0 3px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.ov{text-decoration:overline}
+.steps .st{display:none;padding:8px 14px;margin:6px 0;border-radius:14px;background:#f4f1ff;font-size:28px}
+.steps .st.on{display:flex;gap:16px;align-items:center;flex-wrap:wrap;animation:pop .35s}
+.steps .st .why{color:var(--blue);font-size:21px;font-weight:800}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn{background:var(--blue);color:#fff}.btn.p{background:var(--pink)}.btn.g{background:var(--grn)}.btn.y{background:var(--yel);color:var(--ink)}.btn.o{background:var(--org)}.btn.v{background:var(--vio)}.btn.k{background:var(--ink)}.btn.w{background:#fff;color:var(--ink);border:3px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fig{width:100%;max-width:560px;height:auto;display:block;margin:auto}
+.fig text{font:italic 700 20px "Times New Roman",serif;fill:var(--ink)}
+.mcq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+.mcq button{background:#fff;border:3px solid var(--line);font-size:26px;text-align:start;display:flex;gap:12px;align-items:center;padding:10px 16px}
+.mcq button b{background:var(--ink);color:#fff;border-radius:10px;padding:0 10px;font-family:Cairo}
+.mcq button.ok{background:#d8fbe9;border-color:var(--grn)}.mcq button.no{background:#ffe1e1;border-color:var(--red)}
+.fb{margin-top:12px;font-size:24px;font-weight:800;min-height:1.5em}
+.flip{perspective:900px;cursor:pointer;min-height:180px}
+.flip .in{position:relative;height:100%;min-height:180px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900}
+.flip .f{font-size:34px;color:#fff}
+.flip .bk{transform:rotateY(180deg);background:#fff;border:4px solid var(--line);font-size:22px}
+.lessons{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:10px 0 18px}
+.lessons button{width:110px;height:110px;border-radius:50%;font:900 34px Cairo;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.lessons button.cur{outline:6px solid var(--yel)}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.home-grid button{display:flex;gap:10px;align-items:center;text-align:start;background:#fff;border:3px solid var(--line);font-size:21px;padding:10px 12px;min-height:72px}
+.home-grid button span.n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:900 20px Cairo}
+.panel{position:fixed;top:66px;left:62px;z-index:46;display:none;flex-direction:column;gap:10px;padding:12px;background:var(--ink);border-radius:20px;width:min(520px,calc(100vw - 74px));max-height:calc(100vh - 80px);overflow-y:auto;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.panel.open{display:flex}
+.panel .ttl{color:var(--yel);font-weight:900;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.panel .ttl button{background:#2e2a63;color:#fff;min-height:36px;padding:2px 12px}
+.panel .lb{display:flex;flex-direction:column;gap:6px}
+.panel .lb-row{grid-template-columns:minmax(0,1fr) auto auto;white-space:normal}.panel .lb-row .ctl button{min-width:32px;padding:0 6px;font-size:17px}
+.panel .side{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.panel .qr{width:110px;padding:3px;cursor:zoom-in}
+.panel .small{color:#c9c4ee;margin:0;font-size:15px}
+.lb-row{display:grid;grid-template-columns:auto auto auto;gap:4px 8px;align-items:center;padding:4px 10px;border-radius:14px;color:#fff;font-weight:900;flex:none;font-size:20px;white-space:nowrap}
+.lb-row .pts{font:900 26px Cairo;background:rgba(255,255,255,.25);border-radius:10px;padding:0 8px}
+.lb-row .ctl{display:flex;gap:4px}
+.lb-row .ctl button{min-height:32px;min-width:36px;padding:0 8px;background:rgba(255,255,255,.3);color:#fff;border-radius:10px;font-size:20px}
+.lb-bar{display:none}
+.qr{background:#fff;border-radius:14px;display:grid;place-items:center;padding:6px}
+.qr svg{width:100%;max-width:230px;height:auto}
+.small{font-size:18px;color:var(--mut);font-weight:700}
+.timer{font:900 46px Cairo;background:var(--ink);color:var(--yel);border-radius:18px;padding:4px 20px;display:inline-block;min-width:170px;text-align:center}
+.strat{background:linear-gradient(90deg,#fff3a6,#ffd6ec);border-radius:20px;padding:12px 18px;border:3px dashed var(--pink)}
+.lvl{border-radius:22px;padding:16px;color:var(--ink)}
+.lvl h3{display:flex;gap:10px;align-items:center}
+.dot{width:26px;height:26px;border-radius:50%;display:inline-block;flex:none}
+.reveal{display:none}.reveal.on{display:block;animation:pop .35s}
+.modal{position:fixed;inset:0;background:rgba(20,16,50,.6);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
+.modal.on{display:flex}
+.modal .mbox{background:#fff;border-radius:26px;padding:22px;width:min(1100px,100%);max-height:none}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.sub{border:3px solid var(--line);border-radius:18px;padding:10px;font-size:20px}
+.sub img{width:100%;border-radius:12px;max-height:300px;object-fit:contain;background:#f5f5f5;cursor:zoom-in}
+.inp{width:100%;border:3px solid var(--line);border-radius:14px;padding:8px 12px;font-size:20px;background:#fff}
+textarea.inp{min-height:110px}
+.tbl{width:100%;border-collapse:separate;border-spacing:6px;font-size:22px}
+.tbl td,.tbl th{background:#f6f2ff;border-radius:12px;padding:10px;text-align:center}
+.tbl th{background:var(--ink);color:#fff}
+.tbl td.drop{min-width:150px;background:#fff;border:3px dashed var(--vio);cursor:pointer}
+.ayah{font:800 clamp(30px,3.6vw,46px)/1.9 "Amiri",Tajawal;color:#1b5e20;text-align:center;background:#effbea;border-radius:22px;padding:18px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.pics figure{margin:0;background:#fff;border:3px solid var(--line);border-radius:20px;padding:8px;text-align:center;font-size:20px}
+.pics svg{width:100%;height:150px}
+.film{display:flex;gap:0;background:#1b1740;padding:22px 10px;border-radius:16px;position:relative;flex-wrap:wrap}
+.film::before,.film::after{content:"";position:absolute;inset-inline:10px;height:10px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 28px);opacity:.8}
+.film::before{top:6px}.film::after{bottom:6px}
+.frame{flex:1 1 300px;background:#fff;margin:6px;border-radius:12px;padding:14px;min-height:260px}
+.vizq{float:left;margin:0 0 10px 14px;display:flex;gap:10px;align-items:center;background:#ecfbff;border:3px dashed var(--sky);border-radius:18px;padding:8px 12px;max-width:340px;font-size:19px}
+.vizq .qr{width:110px;cursor:zoom-in;flex:none}
+@container (max-width:700px){.vizq{float:none}}
+.join{max-width:720px;margin:0 auto;padding:16px}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:16px;z-index:60;display:none;font-size:20px}
+.toast.on{display:block}
+.pics figure{cursor:pointer;position:relative;transition:transform .2s}.pics figure:hover{transform:translateY(-3px)}
+.pics figure.on svg{animation:sway 1.6s ease-in-out infinite;transform-origin:50% 85%}
+.pics figure .bal{position:absolute;top:8px;inset-inline-start:8px;background:var(--grn);color:#fff;border-radius:999px;padding:0 10px;font-size:16px;display:none}
+.pics figure.on .bal{display:block}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+@container (max-width:700px){.lab{grid-template-columns:minmax(0,1fr)}}
+.labstage{position:relative;height:380px;background:linear-gradient(#eef8ff,#fff);border-radius:22px;border:3px solid var(--line);overflow:hidden;perspective:700px;touch-action:none}
+.plate{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.plate svg,.labstage>svg{position:absolute;inset:0;width:100%;height:100%}
+.labmsg{font-size:26px;font-weight:900;min-height:2.6em}
+.ice-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ice-tabs button{background:#f1edff;color:var(--ink)}.ice-tabs button.on{background:var(--vio);color:#fff}
+.gchips{display:flex;gap:8px;flex-wrap:wrap}.gchips button{color:#fff;opacity:.55}.gchips button.on{opacity:1;outline:4px solid var(--ink)}
+.stmt{font-size:34px;font-weight:900;text-align:center;padding:26px;border-radius:24px;background:#fff8d6;border:4px solid #ffe27a;min-height:150px;display:grid;place-items:center}
+.vidgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@container (max-width:700px){.vidgrid{grid-template-columns:minmax(0,1fr)}}
+.vframe{position:relative;padding-top:177.7%;border-radius:20px;overflow:hidden;background:#000;max-height:70vh}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vq{margin:12px 0 0;padding-inline-start:28px;font-size:24px}.vq li{margin-bottom:10px;background:#f4f1ff;border-radius:14px;padding:8px 12px}
+.cmap{margin-top:22px;text-align:center}
+.cm-root{display:inline-block;background:var(--ink);color:#fff;font:900 28px Tajawal;border-radius:20px;padding:10px 26px}
+.cm-br{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin-top:22px;position:relative}
+.cm-br::before{content:"";position:absolute;top:-22px;left:25%;right:25%;height:22px;border:4px solid var(--ink);border-bottom:0;border-radius:16px 16px 0 0}
+.cm-br.one{max-width:760px;margin-inline:auto}.cm-br.one::before{left:50%;right:auto;width:0;border-width:0 0 0 4px;border-radius:0}
+.cm-b{background:var(--bg2);border-radius:24px;padding:14px;border:4px solid var(--c);text-align:start}
+.cm-h{background:var(--c);color:#fff;border-radius:16px;padding:8px 14px;font:900 26px Tajawal;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.cm-h svg{width:110px;height:auto;background:#fff;border-radius:10px}
+.cm-l{list-style:none;margin:10px 0 0;padding:0 0 0 0;border-inline-start:4px dashed var(--c);margin-inline-start:18px}
+.cm-l li{position:relative;padding-inline-start:18px;margin:10px 0}
+.cm-l li::before{content:"";position:absolute;inset-inline-start:0;top:26px;width:16px;border-top:4px dashed var(--c)}
+.cm-n{width:100%;text-align:start;background:#fff;border:3px solid var(--c);font-size:22px;display:block}
+.cm-n .q{color:var(--c);font-weight:900}
+.cm-n .a{display:none;font-weight:700;margin-top:6px;color:var(--ink)}
+.cm-n.on .a{display:block;animation:pop .35s}
+.cm-n.on{background:var(--bg2)}
+.vid{border:4px dashed var(--sky);border-radius:22px;padding:16px;background:#ecfbff}
+.vid video{width:100%;border-radius:14px;max-height:420px;background:#000}
+
+/* ===== شريط أدوات الكتابة ===== */
+#anno{position:fixed;inset:0;z-index:40;pointer-events:none;touch-action:none}
+#anno.on{pointer-events:auto}
+#tb{position:fixed;left:8px;top:64px;max-height:calc(100vh - 70px);overflow-y:auto;z-index:45;display:flex;flex-direction:column;gap:4px;background:#1b1740;border-radius:18px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);user-select:none}
+#tb button{width:42px;height:40px;min-height:0;padding:0;border-radius:12px;background:transparent;color:#fff;font-size:21px;display:grid;place-items:center;position:relative}
+#tb button:hover{background:#2e2a63}
+#tb button.sel{background:var(--yel);color:#1b1740}
+#tb .grip{cursor:grab;font-size:18px;height:26px;color:#9d97d6}
+#tb .sep{height:2px;background:#3a3570;margin:2px 4px;border-radius:2px}
+#tb .cur{width:26px;height:26px;border-radius:50%;border:3px solid #fff}
+#tb.min>*:not(.keep){display:none}
+.pop{position:fixed;z-index:46;background:#1b1740;border-radius:16px;padding:8px;display:none;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.pop.on{display:grid}
+.pop button{width:42px;height:42px;min-height:0;padding:0;border-radius:10px;background:#2e2a63;color:#fff;font-size:20px;display:grid;place-items:center}
+.pop button{border:2px solid #4a4590}.pop button.sel{outline:3px solid var(--yel)}
+.annotxt{position:fixed;z-index:47;font:800 28px Tajawal;border:2px dashed var(--pink);background:rgba(255,255,255,.9);border-radius:8px;padding:2px 8px;min-width:160px}
+#tb button[data-tip]:hover::after{content:attr(data-tip);position:fixed;margin-left:50px;white-space:nowrap;background:#000;color:#fff;font:700 15px Tajawal;padding:3px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="anno"></canvas>
+<div id="tb" role="toolbar" aria-label="أدوات الكتابة">
+ <button class="grip keep" id="tbgrip" data-tip="اسحبي لتحريك الشريط">⠿</button>
+ <button class="keep" id="tbmin" data-tip="إخفاء/إظهار الأدوات">✍️</button>
+ <div class="sep"></div>
+ <button data-tool="mouse" class="sel" data-tip="الماوس (إيقاف الكتابة)">🖱️</button>
+ <button data-tool="pen" data-tip="قلم">✏️</button>
+ <button data-tool="hl" data-tip="قلم تظليل">🖍️</button>
+ <button data-tool="shape" id="tbshape" data-tip="أشكال">⬜</button>
+ <button data-tool="text" data-tip="نص">𝐓</button>
+ <button data-tool="laser" data-tip="مؤشر ليزر">🔴</button>
+ <button data-tool="spot" data-tip="ختم ✔">✔️</button>
+ <button data-tool="eraser" data-tip="ممحاة">🧽</button>
+ <div class="sep"></div>
+ <button id="tbcolor" data-tip="اللون والسُّمك"><span class="cur" id="tbcur"></span></button>
+ <button id="tbundo" data-tip="تراجع">↶</button>
+ <button id="tbredo" data-tip="إعادة">↷</button>
+ <button id="tbclear" data-tip="مسح الكل">🗑️</button>
+</div>
+<div class="pop" id="popc" style="grid-template-columns:repeat(4,42px)"></div>
+<div class="pop" id="pops" style="grid-template-columns:repeat(3,42px)"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="../join.js"></script>
+<script>
+{
+/* ===================== أدوات ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const M=s=>`<span class="m">${s}</span>`;
+const O=s=>`<span class="ov"><i>${s}</i></span>`;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
+const COLORS=['#ff2e88','#0091ff','#00b386','#ff7a00','#6c3cff','#e6b800','#00a3c4','#ff3b3b'];
+
+/* ===================== رسوم ثابتة ===================== */
+function triFig(o){
+  // o.V=[[x,y,'A'],...]; o.M=[mid label opposite vertex i]; o.G centroid label; o.meds indices; o.marks; o.extra
+  const V=o.V, mid=(i)=>{const a=V[(i+1)%3],b=V[(i+2)%3];return[(a[0]+b[0])/2,(a[1]+b[1])/2]};
+  const g=[(V[0][0]+V[1][0]+V[2][0])/3,(V[0][1]+V[1][1]+V[2][1])/3];
+  let s=`<svg class="fig" viewBox="${o.vb||'0 0 420 300'}" role="img" aria-label="شكل">`;
+  s+=`<polygon points="${V.map(v=>v[0]+','+v[1]).join(' ')}" fill="${o.fill||'#e9f6ff'}" stroke="${o.stroke||'#0091ff'}" stroke-width="4"/>`;
+  (o.meds||[]).forEach(i=>{const m=mid(i);s+=`<line x1="${V[i][0]}" y1="${V[i][1]}" x2="${m[0]}" y2="${m[1]}" stroke="${(o.hi||[]).includes(i)?'#ff2e88':'#1b1740'}" stroke-width="${(o.hi||[]).includes(i)?5:3}" ${o.dash?'stroke-dasharray="8 6"':''}/>`});
+  if(o.ticks!==false)(o.meds||[]).forEach((i,k)=>{const a=V[(i+1)%3],b=V[(i+2)%3],m=mid(i);[[a,m],[m,b]].forEach(([p,q])=>{const cx=(p[0]+q[0])/2,cy=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),nx=-dy/L*8,ny=dx/L*8;for(let t=0;t<=k;t++){const ox=dx/L*t*6,oy=dy/L*t*6;s+=`<line x1="${cx+ox-nx}" y1="${cy+oy-ny}" x2="${cx+ox+nx}" y2="${cy+oy+ny}" stroke="#ff2e88" stroke-width="3"/>`}})});
+  V.forEach(v=>{const dx=v[0]-g[0],dy=v[1]-g[1],L=Math.hypot(dx,dy);s+=`<text x="${v[0]+dx/L*20-7}" y="${v[1]+dy/L*20+7}">${v[2]}</text>`});
+  (o.M||[]).forEach((l,i)=>{if(!l)return;const m=mid(i),dx=m[0]-g[0],dy=m[1]-g[1],L=Math.hypot(dx,dy)||1;s+=`<circle cx="${m[0]}" cy="${m[1]}" r="4" fill="#1b1740"/><text x="${m[0]+dx/L*22-7}" y="${m[1]+dy/L*22+7}">${l}</text>`});
+  if(o.G){s+=`<circle cx="${g[0]}" cy="${g[1]}" r="7" fill="#ff2e88"/><text x="${g[0]+8}" y="${g[1]-10}" style="fill:#ff2e88">${o.G}</text>`}
+  s+=(o.extra||'')+'</svg>';return s;
+}
+const FIG={};
+
+/* ===================== أسئلة الاختيار من متعدد (من ملف الدرس) ===================== */
+const qfig=(sides,labs)=>`<svg viewBox="0 0 300 190" style="width:100%;max-width:260px;height:auto"><polygon points="${sides}" fill="#e9f6ff" stroke="#0091ff" stroke-width="4" stroke-linejoin="round"/>${labs}</svg>`;
+const TQ={
+ e2:{src:'مثال 2 ص 116',q:`إذا كان طولا ضلعين في مثلث هما ${M('3 cm , 7 cm')} ، فما أصغر عدد طبيعي يمكن أن يمثّل طول الضلع الثالث؟`,o:[M('3 cm'),M('4 cm'),M('5 cm'),M('10 cm')],a:2,w:M('7 − 3 &lt; <i>x</i> &lt; 7 + 3')+' أي '+M('4 &lt; <i>x</i> &lt; 10')+' ، وأصغر عدد طبيعي أكبر من 4 هو 5.'},
+ c2:{src:'تحقق من فهمك 2',q:`في الشكل المجاور، أيُّ الأعداد الآتية <u>لا يمكن</u> أن يكون قيمة لـ ${M('<i>n</i>')} ؟`,fig:qfig('40,120 260,30 140,170','<text x="140" y="62" style="font:700 18px serif">13 cm</text><text x="210" y="118" style="font:700 18px serif">9 cm</text><text x="40" y="160" style="font:italic 700 18px serif">n cm</text>'),o:[M('7'),M('13'),M('10'),M('22')],a:3,w:M('13 − 9 &lt; <i>n</i> &lt; 13 + 9')+' أي '+M('4 &lt; <i>n</i> &lt; 22')+' ، والعدد 22 لا يقع في هذا المدى.'},
+ t4:{src:'تأكد 4 ص 117',q:`إذا كان طولا ضلعين في مثلث ${M('5 m , 9 m')} ، فما أصغر عدد صحيح يمكن أن يمثّل طول الضلع الثالث فيه؟`,o:[M('5 m'),M('4 m'),M('14 m'),M('6 m')],a:0,w:M('9 − 5 &lt; <i>x</i> &lt; 9 + 5')+' أي '+M('4 &lt; <i>x</i> &lt; 14')+' ، فأصغر عدد صحيح هو 5 (والعدد 4 لا يصلح لأن المتباينة تامة).'},
+ r1:{src:'من تدرب 6 ، 7 ومثال 1',q:'أيُّ مجموعة مما يأتي يمكن أن تمثّل أطوال أضلاع مثلث؟',o:[M('4 , 9 , 15'),M('6 , 8 , 14'),M('11 , 21 , 16'),M('2 , 8 , 11')],a:2,w:'نجمع أقصر طولين ونقارنه بالأطول: '+M('11 + 16 = 27 &gt; 21')+' ✔ ، أما البقية: '+M('13 &lt; 15')+' ، '+M('14 = 14')+' ، '+M('10 &lt; 11')+'.'},
+ r2:{src:'من شكل المدى (3 ، 5)',q:`طولا ضلعين في مثلث ${M('3')} و ${M('5')} ، أيُّ مما يأتي يمكن أن يكون طول الضلع الثالث؟`,o:[M('2'),M('8'),M('6'),M('9')],a:2,w:M('5 − 3 &lt; <i>x</i> &lt; 5 + 3')+' أي '+M('2 &lt; <i>x</i> &lt; 8')+' ، و 6 فقط داخل المدى (2 و 8 يعطيان قطعة مستقيمة لا مثلثًا).'},
+ r3:{src:'تمهيد لتدرب 15',q:`المعطيات: ${M(O('JL')+' ≅ '+O('LM'))} ، المطلوب: ${M('<i>KJ</i> + <i>KL</i> &gt; <i>LM</i>')} . في أيّ مثلث نطبّق نظرية متباينة المثلث أولًا؟`,o:[M('Δ<i>JKL</i>'),M('Δ<i>KLM</i>'),M('Δ<i>JLM</i>'),M('Δ<i>JKM</i>')],a:0,w:'الطرف الأيسر '+M('<i>KJ</i> + <i>KL</i>')+' ضلعان في '+M('Δ<i>JKL</i>')+' ⇐ '+M('<i>KJ</i> + <i>KL</i> &gt; <i>JL</i>')+' ثم نعوّض '+M('<i>JL</i> = <i>LM</i>')+'.'},
+ p33:{src:'تدريب على اختبار 33',q:`إذا كانت ${O('DC')} قطعة متوسطة في ${M('Δ<i>ABC</i>')} وكان ${M('<i>m</i>∠1 &gt; <i>m</i>∠2')} ، فأيّ عبارة مما يأتي <u>غير صحيحة</u>؟`,fig:qfig('20,170 280,170 175,20','<line x1="175" y1="20" x2="150" y2="170" stroke="#0091ff" stroke-width="4"/><text x="128" y="162" style="font:700 18px serif">1</text><text x="158" y="162" style="font:700 18px serif">2</text><text x="6" y="186" style="font:italic 700 18px serif">A</text><text x="282" y="186" style="font:italic 700 18px serif">B</text><text x="168" y="16" style="font:italic 700 18px serif">C</text><text x="144" y="188" style="font:italic 700 18px serif">D</text>'),o:[M('<i>AD</i> = <i>BD</i>'),M('<i>m</i>∠<i>ADC</i> = <i>m</i>∠<i>BCD</i>'),M('<i>AC</i> &gt; <i>BC</i>'),M('<i>m</i>∠1 &gt; <i>m</i>∠<i>B</i>')],a:1,w:'A صحيحة (D منتصف '+O('AB')+')، و D صحيحة (∠1 خارجية لـ '+M('Δ<i>BDC</i>')+')، و C صحيحة (الضلع المقابل للزاوية الأكبر أطول)، أما '+M('<i>m</i>∠<i>ADC</i> = <i>m</i>∠<i>BCD</i>')+' فلا دليل عليها.'}
+};
+function mcq(n,label){const t=TQ[n];const L='ABCD';
+ return `<div class="box ${label?'':'p'}"><div class="row" style="justify-content:space-between"><span class="chip" style="background:var(--pink)">${label||'سؤال معالجة'} — ${t.src}</span></div>
+ <div class="grid2" style="align-items:center"><div class="big" style="font-size:28px">${t.q}</div>${t.fig?`<div>${t.fig}</div>`:''}</div>
+ <div class="mcq" data-q="${n}">${t.o.map((o,i)=>`<button data-i="${i}"><b>${L[i]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`}
+function wireMcq(root){root.querySelectorAll('.mcq').forEach(m=>{const t=TQ[m.dataset.q];m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;m.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));const fb=m.nextElementSibling;if(i===t.a){b.classList.add('ok');fb.innerHTML='✔ أحسنتِ! '+t.w;fb.style.color='var(--grn)'}else{b.classList.add('no');fb.textContent='✖ حاولي مرة أخرى… راجعي الفكرة.';fb.style.color='var(--red)'}})})}
+
+/* ===================== الأنشطة (للباركود وصفحة الطالبة) ===================== */
+const ACTS={
+ mem1:'شريط الذكريات: مراجعة البرهان غير المباشر والمتباينات في المثلث',
+ hk1:'العصف الذهني: الخيوط المجدولة والوسائد المثلثة',
+ c1:'تحقق من فهمك 1 (المواجهة): هل تكوّن الأطوال مثلثًا؟',
+ c2:'تحقق من فهمك 2: أيّ الأعداد لا يمكن أن يكون قيمة لـ n؟',
+ ta1:'تأكد 1 (تعاقب الأدوار): 5 cm , 7 cm , 10 cm',
+ d1:'التعليم المتمايز (الحصة 1): تدرب 6 / تدرب 10 / تحدّ',
+ f1:'التقويم الختامي (الحصة 1): تأكد 4',
+ mem2:'شريط الذكريات: مراجعة الحصة الأولى',
+ ct:'التفكير الناقد: أحمد أم ناصر؟',
+ c3:'تحقق من فهمك 3: برهان ذو عمودين',
+ ta5:'تأكد 5: برهان ذو عمودين',
+ d2:'التعليم المتمايز (الحصة 2): تدرب 7 / تدرب 22 / تدرب 14',
+ tr1:'تدرب وحل المسائل (12 ، 20)',
+ tr2:'تدرب وحل المسائل (15): برهان ذو عمودين',
+ f2:'التقويم الختامي (الحصة 2): تدريب على اختبار 33',
+ mem3:'شريط الذكريات للحصة القادمة'
+};
+/* ===================== حالة اللوحة والتخزين ===================== */
+const LSK='tri-ineq-thm-board-v1';
+let board={groups:[],manual:{},awards:{},pointsFrom:0,subsFrom:0,base:'',links:{},videos:{}};
+let subs=[];let netState='off';
+const NTFY='https://ntfy.sh/',TOPIC=x=>'te45-Vb6Mx9Rq2Kp-'+x;
+const b64e=x=>btoa(unescape(encodeURIComponent(x))),b64d=x=>decodeURIComponent(escape(atob(x)));
+const rid=n=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=crypto.getRandomValues(new Uint8Array(n));let r='';for(const x of a)r+=c[x%c.length];return r};
+const Q=new URLSearchParams(location.search),BASE=location.origin+location.pathname,ONLINE=location.protocol==='https:';
+const STU=!!(Q.get('a')||Q.get('j')||Q.get('v'));
+let SESS=null;try{SESS=localStorage.getItem('te.sess')}catch(e){}if(!SESS||!/^[A-Z0-9]{4,12}$/.test(SESS)){SESS=rid(6);try{localStorage.setItem('te.sess',SESS)}catch(e){}}
+function norm(d){const b=Object.assign({groups:[],manual:{},awards:{},pointsFrom:0,subsFrom:0,base:'',links:{},videos:{}},d||{});if(!Array.isArray(b.groups))b.groups=[];return b}
+try{const s=localStorage.getItem(LSK);if(s)board=norm(JSON.parse(s))}catch(e){}
+function saveBoard(){try{localStorage.setItem(LSK,JSON.stringify(board))}catch(e){}
+ try{pubGroups()}catch(e){}}
+function points(){const p={};board.groups.forEach(g=>p[g.id]=+board.manual[g.id]||0);
+ subs.forEach(s=>{const a=s.ans||{};Object.keys(a).forEach(k=>{const e=a[k];if(!e||!(e.ts>board.pointsFrom))return;const gid=e.group;if(!(gid in p))return;p[gid]+=5+(+board.awards[s.uid+':'+k]||0)+mcqBonus(e)})});return p}
+function mcqBonus(e){let n=0;if(e&&e.c&&typeof e.c==='object')for(const q in e.c){if(TQ[q]&&TQ[q].a===e.c[q])n+=5}return n}
+function stuPoints(){const m=new Map();subs.forEach(s=>{const a=s.ans||{};let t=0,k=0;for(const x in a){const e=a[x];if(!e||!(e.ts>board.pointsFrom))continue;t+=5+(+board.awards[s.uid+':'+x]||0)+mcqBonus(e);k++}if(k)m.set(s.uid,{name:s.name,pts:t,n:k})});return [...m.values()].sort((a,b)=>b.pts-a.pts)}
+function groupOf(id){return board.groups.find(g=>g.id===id)}
+
+/* ===================== الشرائح ===================== */
+const S1='الحصة الأولى',S2='الحصة الثانية';
+const T={intro:'#6c3cff',hook:'#ff7a00',teach:'#0091ff',ex:'#00b386',rem:'#ff2e88',chk:'#e6b800',eval:'#ff3b3b'};
+const strat=(name,how)=>`<div class="strat"><b style="color:var(--pink)">🎯 استراتيجية التحقق: ${name}</b><div style="font-size:21px">${how}</div></div>`;
+const timer=(sec)=>`<div class="row"><span class="timer" data-sec="${sec}">${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}</span><button class="btn g tgo">▶ ابدئي</button><button class="btn w trs">↺</button></div>`;
+const steps=(arr)=>`<div class="steps">${arr.map(([a,w])=>`<div class="st"><span>${a}</span>${w?`<span class="why">${w}</span>`:''}</div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn v nxt">الخطوة التالية ⬅</button><button class="btn w all">اعرضي الحل كاملًا</button></div>`;
+const ans=(html,lbl='اكشفي الإجابة')=>`<button class="btn y rv">${lbl}</button><div class="reveal">${html}</div>`;
+const flips=(list)=>`<div class="grid2">${list.map(([a,b,c])=>`<div class="flip" tabindex="0"><div class="in"><div class="f" style="background:${c}">${a}</div><div class="bk">${b}</div></div></div>`).join('')}</div><p class="small">اضغطي على البطاقة لتظهر الإجابة.</p>`;
+const LESSONS=[['4-1','المنصفات في المثلث','الأعمدة المنصفة تلتقي في مركز الدائرة الخارجية، ومنصفات الزوايا تلتقي في مركز الدائرة الداخلية.'],['4-2','القطع المتوسطة والارتفاعات في المثلث','القطع المتوسطة تلتقي في مركز المثلث (نقطة الاتزان) والارتفاعات تلتقي في ملتقى الارتفاعات.'],['4-3','المتباينات في المثلث','الزاوية الأكبر تقابل الضلع الأطول، والضلع الأطول يقابل الزاوية الأكبر.'],['4-4','البرهان غير المباشر','نفترض أن المطلوب خطأ ثم نصل إلى تناقض، فيكون المطلوب صحيحًا.'],['4-5','متباينة المثلث','مجموع طولي أي ضلعين في المثلث أكبر من طول الضلع الثالث.'],['4-6','المتباينات في مثلثين','نظرية المفصلة: الزاوية المحصورة الأكبر تقابل الضلع الثالث الأطول.']];
+const LCOL=['#6c3cff','#ff2e88','#0091ff','#00b386','#ff7a00','#e6b800'];
+const memFrames=(items)=>`<div class="film">${items.map((x,i)=>`<div class="frame"><span class="chip" style="background:${COLORS[i]}">لقطة ${i+1}</span>${x}</div>`).join('')}</div>`;
+const lvl=(c,bg,title,body)=>`<div class="lvl" style="background:${bg}"><h3><span class="dot" style="background:${c}"></span>${title}</h3>${body}</div>`;
+const video=(k)=>`<div class="vid" data-vid="${k}"><h3>🎬 مكان الفيديو</h3><div class="vout"></div><div class="row" style="margin-top:8px"><input class="inp vurl" placeholder="الصقي رابط الفيديو هنا (يوتيوب أو غيره)" style="flex:1 1 300px"><button class="btn vsave">حفظ الرابط</button><label class="btn w" style="display:inline-flex;align-items:center">📁 فيديو من جهازك<input type="file" accept="video/*" class="vfile" hidden></label></div></div>`;
+const given=(g,r)=>`<div class="box y"><b>المعطيات:</b> ${g}<br><b>المطلوب:</b> ${r}</div>`;
+const thmFig=`<svg class="fig" viewBox="0 0 420 260" role="img" aria-label="المثلث PQR"><polygon points="50,230 110,60 380,40" fill="#f4fbff" stroke="none"/><line x1="50" y1="230" x2="110" y2="60" stroke="#ff3b3b" stroke-width="6"/><line x1="110" y1="60" x2="380" y2="40" stroke="#00a3c4" stroke-width="6"/><line x1="50" y1="230" x2="380" y2="40" stroke="#00b386" stroke-width="6"/><text x="28" y="252">P</text><text x="96" y="46">Q</text><text x="386" y="40">R</text></svg>`;
+const ineqs=`<div style="font-size:34px;line-height:1.8">${M('<i style="color:#ff3b3b">PQ</i> + <i style="color:#00a3c4">QR</i> &gt; <i style="color:#00b386">PR</i>')}<br>${M('<i style="color:#00a3c4">QR</i> + <i style="color:#00b386">PR</i> &gt; <i style="color:#ff3b3b">PQ</i>')}<br>${M('<i style="color:#00b386">PR</i> + <i style="color:#ff3b3b">PQ</i> &gt; <i style="color:#00a3c4">QR</i>')}</div>`;
+const pillow=(a,b,c,ok)=>{const S=22,L=20,R=L+c*S,x=(a*a-b*b+c*c)/(2*c),h2=a*a-x*x;let s=`<svg viewBox="0 0 220 120" style="width:100%;max-width:340px">`;
+ if(ok&&h2>0){const P=[L+x*S,100-Math.sqrt(h2)*S];s+=`<polygon points="${L},100 ${R},100 ${P[0]},${P[1]}" fill="#ffd6e8" stroke="#ff2e88" stroke-width="5" stroke-linejoin="round"/><text x="${(L+P[0])/2-24}" y="${(100+P[1])/2}" style="font:700 15px serif;direction:ltr">${a} in.</text><text x="${(R+P[0])/2+6}" y="${(100+P[1])/2}" style="font:700 15px serif;direction:ltr">${b} in.</text>`}
+ else{s+=`<line x1="${L}" y1="100" x2="${R}" y2="100" stroke="#ff2e88" stroke-width="5"/><line x1="${L}" y1="88" x2="${L+a*S}" y2="88" stroke="#0091ff" stroke-width="6" stroke-linecap="round"/><line x1="${R}" y1="76" x2="${R-b*S}" y2="76" stroke="#00b386" stroke-width="6" stroke-linecap="round"/><text x="${L}" y="70" style="font:700 15px serif;direction:ltr">${a} in.</text><text x="${R-34}" y="62" style="font:700 15px serif;direction:ltr">${b} in.</text><text x="${L+a*S+6}" y="40" style="font:800 15px Tajawal;fill:#ff3b3b">فجوة!</text>`}
+ return s+`<text x="${(L+R)/2-16}" y="118" style="font:700 15px serif;direction:ltr">${c} in.</text></svg>`};
+
+const SL=[];
+const add=(o)=>SL.push(o);
+
+/* ---------- الحصة الأولى ---------- */
+add({id:'s1-title',s:S1,k:'intro',t:'افتتاحية الحصة الأولى',h:`
+<div style="text-align:center"><div class="box g" style="display:inline-block;font-size:26px;font-weight:900">اللهم علّمنا ما ينفعنا، وانفعنا بما علّمتنا، وزدنا علمًا</div><br>
+<span class="chip" style="background:var(--vio);margin-top:14px">الباب الرابع: العلاقات في المثلث — الدرس <bdi dir="ltr">4-5</bdi></span>
+<h1 style="font-size:clamp(44px,6vw,80px);margin-top:18px;color:var(--pink)">متباينة المثلث</h1>
+<svg viewBox="0 0 640 230" style="width:min(640px,100%)"><polygon points="80,200 250,40 560,200" fill="#fff3fa" stroke="#ff2e88" stroke-width="6" stroke-linejoin="round"/><text x="135" y="115" style="font:italic 800 34px serif;fill:#0091ff">a</text><text x="410" y="110" style="font:italic 800 34px serif;fill:#00b386">b</text><text x="310" y="228" style="font:italic 800 34px serif;fill:#ff7a00">c</text><text x="250" y="160" style="font:italic 900 40px serif;fill:#1b1740;direction:ltr">a + b &gt; c</text></svg></div>
+<div class="grid3" style="margin-top:10px">
+ <div class="box v"><h3>📌 فيما سبق</h3>درستُ خصائص المتباينات وتطبيقها على العلاقات بين زوايا المثلث وأضلاعه.</div>
+ <div class="box b"><h3>🎯 والآن</h3>• أستعمل نظرية متباينة المثلث لأعيّن الأطوال التي تكوّن مثلثًا.<br>• أُثبت العلاقات في مثلث باستعمال نظرية متباينة المثلث.</div>
+ <div class="box y"><h3>🗂️ خطة الدرس</h3><span class="chip" style="background:var(--red)">التركيز</span> <span class="chip" style="background:var(--grn)">التدريس</span> <span class="chip" style="background:#e6b800">التدريب</span> <span class="chip" style="background:var(--blue)">التقويم</span><p class="small" style="margin:8px 0 0">حصتان: الأولى للهدف الأول، والثانية للهدف الثاني.</p></div>
+</div>`});
+
+add({id:'s1-mem',s:S1,k:'intro',t:'شريط الذكريات: مراجعة الدروس السابقة',act:'mem1',h:`
+<div class="band b-vio">🎞️ استراتيجية شريط الذكريات — تعلّمنا في الدروس السابقة</div>
+${memFrames([
+ `<h3>ما الافتراض الذي نبدأ به برهانًا غير مباشر لإثبات أن ${M('<i>x</i> &gt; 3')} ؟</h3>${ans('<div class="big" style="color:var(--grn)">'+M('<i>x</i> ≤ 3')+'</div>')}`,
+ `<h3>في ${M('Δ<i>ABC</i>')} إذا كان ${M('<i>AB</i> &gt; <i>BC</i>')} ، فأيّ الزاويتين أكبر: ${M('∠<i>C</i>')} أم ${M('∠<i>A</i>')} ؟</h3>${ans('<div class="big" style="color:var(--grn)">'+M('∠<i>C</i>')+' ؛ لأنها تقابل الضلع الأطول '+O('AB')+'.</div>')}`,
+ `<h3>أكملي: ${M('<i>a</i> &gt; <i>b</i>')} و ${M('<i>b</i> &gt; <i>c</i>')} ⇐ … ؟</h3>${ans('<div class="big" style="color:var(--grn)">'+M('<i>a</i> &gt; <i>c</i>')+' (خاصية التعدي) — سنحتاجها في براهين اليوم!</div>')}`])}
+<p class="small">تمسح الطالبات الباركود وترسل كل واحدة إجابتها (أو صورة حلها) لتظهر عندك.</p>`});
+
+add({id:'s1-vert',s:S1,k:'intro',t:'الترابط الرأسي لدروس الفصل',h:`
+<div class="band b-blue">🧭 الترابط الرأسي — الفصل الرابع: العلاقات في المثلث</div>
+<p>اضغطي على رقم الدرس ليظهر اسمه وفكرته الأساسية:</p>
+<div class="lessons">${LESSONS.map((l,i)=>`<button class="lsn ${i==4?'cur':''}" data-i="${i}" style="background:${LCOL[i]}">${l[0]}</button>`).join('')}</div>
+<div class="box y lsnout" style="min-height:140px;font-size:28px"><span class="small">⬆ اختاري درسًا</span></div>
+<div class="grid3" style="margin-top:14px"><div class="box v"><b>قبل:</b> خصائص المتباينات، المتباينات في المثلث (الزاوية الخارجية، الضلع والزاوية)، البرهان غير المباشر.</div><div class="box p"><b>الآن:</b> متباينة المثلث: متى تكوّن ثلاثة أطوال مثلثًا؟ ومدى طول الضلع الثالث، وبراهين باستعمالها.</div><div class="box g"><b>بعد:</b> المتباينات في مثلثين (نظرية المفصلة) ثم الأشكال الرباعية.</div></div>`});
+
+add({id:'s1-browse',s:S1,k:'intro',t:'القراءة الصامتة لاستنتاج الأهداف',h:`
+<div class="band b-org">📖 القراءة الصامتة — تلميذاتي النجيبة: من خلال قراءة سريعة للدرس، ما أهدافنا لدرس اليوم؟</div>
+<div class="row" style="justify-content:space-between"><p style="margin:0">تصفّحي صفحات الدرس في الكتاب (114 – 117) خلال دقيقتين، واضغطي على كل بطاقة لتري ماذا وجدتِ:</p>${timer(120)}</div>
+${flips([['📐 النظرية','نظرية متباينة المثلث: مجموع طولي أي ضلعين أكبر من طول الضلع الثالث','var(--pink)'],['🔺 مثال 1','تعيين الأطوال التي تكوّن مثلثًا','var(--blue)'],['📏 مثال 2','تعيين مدى القيم الممكنة لطول الضلع الثالث','var(--grn)'],['✈️ مثال 3','استعمال نظرية متباينة المثلث في البرهان (من واقع الحياة)','var(--org)']])}
+<div style="margin-top:12px">${ans(`<div class="grid2"><div class="box b big">🎯 الهدف الأول: أستعمل نظرية متباينة المثلث لأعيّن الأطوال التي تكوّن مثلثًا.</div><div class="box g big">🎯 الهدف الثاني: أُثبت العلاقات في مثلث باستعمال نظرية متباينة المثلث.</div></div>`,'اكشفي الأهداف ✨')}</div>`});
+
+add({id:'s1-hook',s:S1,k:'hook',t:'العصف الذهني: الخيوط والوسائد المثلثة',act:'hk1',h:`
+<div class="band b-org">🧠 العصف الذهني — لماذا؟</div>
+<div class="ayah" style="font-size:clamp(26px,3vw,38px)">﴿ وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ (٧) أَلَّا تَطْغَوْا فِي الْمِيزَانِ ﴾ <span class="small">[الرحمن: 7 – 8]</span></div>
+<p style="font-size:24px">يريد أحد المصممين أن يستعمل قطع الخيوط المجدولة المتبقية من أحد أعماله لتزيين وسائد مثلثة الشكل. ولتقليل الإهدار أراد أن يستعمل القطع دون قصّها، فاختار ثلاث قطع عشوائيًّا وحاول أن يشكّل مثلثًا. هذه محاولتان:</p>
+<div class="grid2"><div class="box p" style="text-align:center"><b>المحاولة الأولى</b>${pillow(3,3,8,false)}</div><div class="box g" style="text-align:center"><b>المحاولة الثانية</b>${pillow(3,6,8,true)}</div></div>
+<div class="grid2" style="margin-top:12px">
+<div class="box b">① ما أطوال قطع الخيوط الثلاث في كل محاولة؟ ${ans('الأولى: '+M('3 , 3 , 8')+' — الثانية: '+M('3 , 6 , 8'))}</div>
+<div class="box b">② ما مجموع أقصر طولين في كل محاولة؟ ${ans('الأولى: '+M('3 + 3 = 6')+' — الثانية: '+M('3 + 6 = 9'))}</div>
+<div class="box b">③ كيف تقارنين هذا المجموع بطول الخيط الثالث؟ ${ans('الأولى: '+M('6 &lt; 8')+' فلم يتكوّن مثلث — الثانية: '+M('9 &gt; 8')+' فتكوّن مثلث.')}</div>
+<div class="box b">④ ضعي تخمينًا حول العلاقة بين الضلعين القصيرين والضلع الثالث. ${ans('<b>مجموع طولي الضلعين القصيرين يجب أن يكون أكبر من طول الضلع الثالث</b> حتى يتكوّن مثلث. والآية تذكّرنا: الكون قائم على الميزان، وفي الرياضيات نزن الأطوال لنعرف هل تكوّن مثلثًا.')}</div></div>`});
+
+add({id:'s1-viz',viz:1,s:S1,k:'teach',t:'عرض بصري تفاعلي (الاستقراء): هل تلتقي القطع؟',h:`
+<div class="band b-blue">🔎 الاستقراء — عرض بصري: غيّري الأطوال وراقبي هل يتكوّن مثلث</div>
+<div class="lab"><div><svg id="straw" class="fig" viewBox="0 0 600 360" style="max-width:680px;background:#f9fbff;border-radius:20px"></svg></div>
+<div><div class="row"><label class="big" style="color:#0091ff">a = <input type="range" min="1" max="14" value="5" id="sa"> <b id="sav"></b></label></div>
+<div class="row"><label class="big" style="color:#00b386">b = <input type="range" min="1" max="14" value="7" id="sb"> <b id="sbv"></b></label></div>
+<div class="row"><label class="big" style="color:#ff2e88">c = <input type="range" min="1" max="14" value="10" id="sc"> <b id="scv"></b></label></div>
+<div id="strawout" class="box b" style="font-size:24px;margin-top:8px"></div>
+<div class="row" style="margin-top:8px"><button class="btn p" data-sp="3,3,8"><span class="m">3 , 3 , 8</span></button><button class="btn g" data-sp="3,6,8"><span class="m">3 , 6 , 8</span></button><button class="btn o" data-sp="6,8,14"><span class="m">6 , 8 , 14</span></button><button class="btn v" data-sp="5,7,10"><span class="m">5 , 7 , 10</span></button></div></div></div>`,init:()=>strawLab()});
+
+add({id:'s1-link',s:S1,k:'hook',t:'الربط بالحياة والوطن والمواد الأخرى',h:`
+<div class="band b-grn">🔗 الربط</div>
+<div class="grid3">
+<div class="box b"><h3>🌍 بالحياة</h3>• الطريق المستقيم بين نقطتين أقصر من أي طريق يمرّ بنقطة ثالثة.<br>• المصمّم وقطع الخيوط والوسائد المثلثة.<br>• النجّار لا يستطيع صنع إطار مثلث من ألواح لا تحقق المتباينة.</div>
+<div class="box g"><h3>🇸🇦 بالوطن</h3>• رحلة جوية من الرياض إلى ينبع مرورًا ببريدة أطول من الرحلة المباشرة (مثال 3).<br>• مخطّطو الطرق في المملكة يختصرون المسافات بالطرق المباشرة بين المدن.</div>
+<div class="box o"><h3>📚 بالمواد الأخرى</h3>• <b>الفيزياء:</b> مجموع متجهين لا يزيد طوله على مجموع طوليهما.<br>• <b>الجغرافيا:</b> حساب المسافات بين المدن على الخريطة.<br>• <b>التربية الإسلامية:</b> الميزان والعدل ﴿ وَوَضَعَ الْمِيزَانَ ﴾.</div>
+</div>`});
+
+add({id:'s1-thm',s:S1,k:'teach',t:'نظرية متباينة المثلث',h:`
+<div class="band b-red">الهدف الأول: أستعمل نظرية متباينة المثلث لأعيّن الأطوال التي تكوّن مثلثًا</div>
+<div class="box y big" style="text-align:center;font-size:32px">💡 نظرية متباينة المثلث: مجموع طولي أي ضلعين في مثلث أكبر من طول الضلع الثالث.</div>
+<div class="grid2" style="margin-top:12px"><div>${thmFig}</div><div><h3>أمثلة:</h3>${ineqs}</div></div>
+<div class="box o" style="margin-top:12px">🪧 <b>إرشادات للدراسة:</b> إذا كان مجموع أقصر طولين أكبر من طول الضلع الثالث، فإن الأطوال الثلاثة تمثّل أطوال أضلاع مثلث. (لا داعي لكتابة المتباينات الثلاث كلها.)</div>`});
+
+add({id:'s1-ex1',s:S1,k:'ex',t:'مثال 1: تعيين الأطوال التي تكوّن مثلثًا',h:`
+<div class="band b-grn">مثال 1 — تعيين الأطوال التي تكوّن مثلثًا (صفحة 115)</div>
+<p class="big" style="font-size:27px">حدّدي ما إذا كانت القياسات المعطاة يمكن أن تمثّل أطوال أضلاع مثلث في كلٍّ من السؤالين الآتيين، وإذا لم يكن ذلك ممكنًا فوضّحي السبب:</p>
+<div class="grid2" style="align-items:start">
+<div class="box b"><b>a)</b> ${M('8 in , 15 in , 17 in')}
+${steps([['أقصر طولين: '+M('8')+' و '+M('15'),'نرتّب الأطوال'],[M('8 + 15 ≟ 17'),'نجمع أقصر طولين'],[M('23 &gt; 17')+' ✔','نقارن بالطول الأكبر'],['<b style="color:var(--grn)">الأطوال تمثّل أطوال أضلاع مثلث</b>','نظرية متباينة المثلث']])}</div>
+<div class="box b"><b>b)</b> ${M('6 m , 8 m , 14 m')}
+${steps([[M('6 + 8 ≟ 14'),'نجمع أقصر طولين'],[M('14 ≯ 14')+' ✖','المجموع يساوي الطول الثالث وليس أكبر منه'],['<b style="color:var(--red)">الأطوال لا تمثّل أطوال أضلاع مثلث</b>','لا تحقق متباينة المثلث']])}</div></div>`});
+
+add({id:'s1-r1',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 1',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 1</div>${mcq('r1')}`});
+
+add({id:'s1-c1',s:S1,k:'chk',t:'تحقق من فهمك 1',act:'c1',h:`
+<div class="band b-yel">✅ تحقق من فهمك 1 — التقويم الذاتي</div>
+${strat('المواجهة (اكشف أوراقك — Showdown)','تحل كل طالبة بصمت وتقلب ورقتها، وعند إشارة المعلمة تكشف الطالبات أوراقهن معًا ويتحققن من الحلول، ثم تُرسل الحلول بالباركود.')}
+<p class="big" style="font-size:27px;margin-top:12px">حدّدي ما إذا كانت القياسات المعطاة يمكن أن تمثّل أطوال أضلاع مثلث، وإذا لم يكن ذلك ممكنًا فوضّحي السبب:</p>
+<div class="grid2">
+<div class="box b"><b>1A)</b> ${M('15 cm , 16 cm , 30 cm')} ${ans(M('15 + 16 = 31 &gt; 30')+' ✔<br><b style="color:var(--grn)">أطوال القطع المستقيمة تكوّن مثلثًا</b> (تحقق متباينة المثلث).')}</div>
+<div class="box b"><b>1B)</b> ${M('2 ft , 8 ft , 11 ft')} ${ans(M('2 + 8 = 10 &lt; 11')+' ✖<br><b style="color:var(--red)">أطوال القطع المستقيمة لا تكوّن مثلثًا</b> لأنها لا تحقق متباينة المثلث.')}</div></div>
+<div style="margin-top:10px">${timer(300)}</div>`});
+
+add({id:'s1-ice',s:S1,k:'hook',t:'كسر الجمود: مثلث أم لا؟',h:`
+<div class="band b-pink">🎉 كسر الجمود — دقيقتان من الحماس!</div>
+<div class="ice-tabs"><button class="on" data-it="g1">🧍 قفي أو اجلسي</button><button data-it="g2">⚡ سباق المثلث</button></div>
+<div data-ip="g1"><p style="margin-top:0">🧍 <b>قفي</b> إذا كانت الأطوال تكوّن مثلثًا، و🪑 <b>اجلسي</b> إذا لم تكوّن!</p>
+<div class="stmt" id="st"></div>
+<div class="row" style="justify-content:center;margin-top:12px"><span class="chip" style="background:var(--ink)" id="stn"></span><button class="btn y" id="strv">اكشفي ✨</button><button class="btn v" id="stnx">التالي ⬅</button></div></div>
+<div data-ip="g2" hidden><p style="margin-top:0">⚡ أول مجموعة تقول <b>مدى طول الضلع الثالث</b> صحيحًا تكسب 5 نقاط!</p>
+<div class="stmt" id="rc"></div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="btn y" id="rcrv">اكشفي المدى ✨</button><button class="btn v" id="rcnx">سؤال آخر ⬅</button></div>
+<div class="gchips" id="rcgs" style="margin-top:12px"></div></div>`,init:()=>iceB()});
+
+add({id:'s1-range',viz:1,s:S1,k:'teach',t:'عرض تفاعلي: مدى القيم الممكنة لطول الضلع الثالث',h:`
+<div class="band b-blue">📏 متباينة مدى القيم الممكنة لطول الضلع في المثلث</div>
+<p style="margin-top:0">عندما يُعلم طولا ضلعين في مثلث، يمكن تحديد مدى القيم الممكنة لطول الضلع الثالث باستعمال نظرية متباينة المثلث.</p>
+<div class="grid2" style="align-items:start"><div><svg id="rng" class="fig" viewBox="0 0 460 300" style="max-width:600px;background:#f9fbff;border-radius:20px"></svg>
+<label class="big" style="display:block;margin-top:6px">افتحي الزاوية بين الضلعين 3 و 5: <input type="range" min="0" max="180" value="70" id="rngA" style="width:100%"></label></div>
+<div><div id="rngout" class="box b" style="font-size:26px"></div>
+<div class="box y" style="margin-top:12px;text-align:center;font-size:26px">نفرض أن طول الضلع الثالث ${M('<i>x</i>')}<br><b style="color:var(--blue)">الفرق بين طولي الضلعين الآخرين</b> ${M('&gt; <i>x</i> &gt;')} <b style="color:var(--pink)">مجموع طولي الضلعين الآخرين</b></div>
+${ans('<div class="box g big" style="margin-top:8px">'+M('5 − 3 &lt; <i>x</i> &lt; 5 + 3')+' أي '+M('2 &lt; <i>x</i> &lt; 8')+'</div>','اكتبي المتباينة للضلعين 3 و 5')}</div></div>`,init:()=>rangeLab()});
+
+add({id:'s1-ex2',s:S1,k:'ex',t:'مثال 2: تعيين القيم الممكنة لطول الضلع',h:`
+<div class="band b-grn">مثال 2 — اختيار من متعدد (صفحة 116)</div>
+${mcq('e2','مثال 2')}
+<div class="box v" style="margin-top:12px"><h3 style="margin-top:0">✍️ الحل خطوة بخطوة</h3>
+${steps([['نفرض أن طول الضلع الثالث '+M('<i>x</i>'),''],[M('7 − 3 &lt; <i>x</i> &lt; 7 + 3'),'الفرق &lt; الضلع الثالث &lt; المجموع'],[M('4 &lt; <i>x</i> &lt; 10'),'بالتبسيط'],['أصغر عدد طبيعي أكبر من 4 هو '+M('5')+' ⇐ الإجابة <b>C</b>','4 مستبعد لأن المتباينة تامة'],['🔁 تحقق: '+M('3 + 5 = 8 &gt; 7')+' ✔','نظرية متباينة المثلث']])}</div>`});
+
+add({id:'s1-r2',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 2',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 2</div>${mcq('r2')}`});
+
+add({id:'s1-c2',s:S1,k:'chk',t:'تحقق من فهمك 2',act:'c2',h:`
+<div class="band b-yel">✅ تحقق من فهمك 2</div>
+${strat('السبورات البيضاء','تكتب كل طالبة المتباينة والإجابة على سبورتها الصغيرة وترفعها عند انتهاء الوقت، ثم تختار الإجابة وترسلها بالباركود.')}
+<div style="margin-top:12px">${mcq('c2','تحقق من فهمك')}</div>
+<div class="row" style="margin-top:10px;justify-content:space-between">${timer(300)}${ans('<div class="box g">'+M('13 − 9 &lt; <i>n</i> &lt; 13 + 9')+' ⇐ '+M('4 &lt; <i>n</i> &lt; 22')+' ⇐ العدد <b>22</b> لا يمكن أن يكون قيمة لـ '+M('<i>n</i>')+' (الإجابة D).</div>')}</div>`});
+
+add({id:'s1-ta1',s:S1,k:'eval',t:'تأكد 1 — تعاقب الأدوار',act:'ta1',h:`
+<div class="band b-red">📝 تأكد — صفحة 117 (تعاقب الأدوار)</div>
+${strat('تعاقب الأدوار','تكتب كل طالبة في المجموعة متباينة واحدة ثم تمرّر الورقة لزميلتها، حتى تكتمل المتباينات الثلاث والحكم، وتُرسل المجموعة الحل.')}
+<p class="big" style="font-size:27px;margin-top:12px">حدّدي ما إذا كانت القياسات المعطاة يمكن أن تمثّل أطوال أضلاع مثلث، وإن لم يكن ذلك ممكنًا فوضّحي السبب:</p>
+<div class="box b big"><b>1)</b> ${M('5 cm , 7 cm , 10 cm')}</div>
+${steps([[M('5 + 7 &gt; 10')+' ⇐ '+M('12 &gt; 10')+' ✔','الطالبة الأولى'],[M('5 + 10 &gt; 7')+' ⇐ '+M('15 &gt; 7')+' ✔','الطالبة الثانية'],[M('7 + 10 &gt; 5')+' ⇐ '+M('17 &gt; 5')+' ✔','الطالبة الثالثة'],['<b style="color:var(--grn)">أطوال القطع المستقيمة تكوّن مثلثًا</b>','من متباينة المثلث']])}
+<div style="margin-top:10px">${timer(180)}</div>`});
+
+add({id:'s1-diff',s:S1,k:'chk',t:'التعليم المتمايز: مستويات تفكير متدرجة',act:'d1',h:`
+<div class="band b-vio">🌈 التعليم المتمايز — اختاري المستوى المناسب لكِ</div>
+<div class="grid3">
+${lvl('#00b386','#e0fbf3','المستوى 1: أتذكّر وأفهم',`<p><b>تدرب 6)</b> حدّدي ما إذا كانت القياسات الآتية تمثّل أطوال أضلاع مثلث، وإن لم يكن ذلك ممكنًا فوضّحي السبب:</p><p class="big">${M('4 ft , 9 ft , 15 ft')}</p>${ans(M('4 + 9 = 13 &lt; 15')+' ✖ ⇐ <b>لا تمثّل</b> أطوال أضلاع مثلث.')}`)}
+${lvl('#e6b800','#fff8d6','المستوى 2: أطبّق',`<p><b>تدرب 10)</b> اكتبي متباينة تمثّل مدى طول الضلع الثالث في مثلث عُلم طولا ضلعين منه:</p><p class="big">${M('4 ft , 8 ft')}</p>${ans(M('8 − 4 &lt; <i>x</i> &lt; 8 + 4')+' ⇐ '+M('4 &lt; <i>x</i> &lt; 12'))}`)}
+${lvl('#ff2e88','#ffe8f3','المستوى 3: أحلّل وأبتكر',`<p><b>تحدّ (مهارات التفكير العليا):</b> ما مدى القيم الممكنة لمحيط الشكل ${M('<i>ABCDE</i>')} إذا كان ${M('<i>AC</i> = 7 , <i>DC</i> = 9')} ؟ وضّحي إجابتك.</p>
+<svg viewBox="0 0 260 150" style="width:100%;max-width:240px"><polyline points="40,20 220,130 230,20 30,130 40,20" fill="none" stroke="#0091ff" stroke-width="3"/><text x="26" y="18" style="font:italic 700 16px serif">B</text><text x="232" y="18" style="font:italic 700 16px serif">E</text><text x="18" y="146" style="font:italic 700 16px serif">A</text><text x="224" y="146" style="font:italic 700 16px serif">D</text><text x="124" y="66" style="font:italic 700 16px serif">C</text><path d="M80 38l4 10M86 36l4 10M168 96l4 10M174 94l4 10" stroke="#ff2e88" stroke-width="2.5"/><path d="M180 50l8 6M82 104l8 6" stroke="#ff2e88" stroke-width="2.5"/></svg>
+${ans('من العلامات: '+M('<i>BC</i> = <i>CD</i> = 9')+' و '+M('<i>CE</i> = <i>AC</i> = 7')+'<br>في '+M('Δ<i>ABC</i>')+': '+M('2 &lt; <i>AB</i> &lt; 16')+' ، وفي '+M('Δ<i>CDE</i>')+': '+M('2 &lt; <i>DE</i> &lt; 16')+'<br>المحيط = '+M('<i>AB</i> + <i>DE</i> + 9 + 9 + 7 + 7 = <i>AB</i> + <i>DE</i> + 32')+'<br>⇐ '+M('36 &lt; <i>P</i> &lt; 64'))}`)}
+</div>`});
+
+add({id:'s1-fin',s:S1,k:'eval',t:'التقويم الختامي للحصة الأولى',act:'f1',h:`
+<div class="band b-ink">🏁 التقويم الختامي — فردي (استراتيجية التصويت 👍👎)</div>
+${mcq('t4','سؤال ختامي')}`});
+
+add({id:'s1-end',s:S1,k:'eval',t:'إغلاق الحصة الأولى وبطاقة الخروج',init:()=>wireMap(),h:`
+<div style="text-align:center"><h1 style="color:var(--pink)">ليست كل ثلاثة أطوال تصنع مثلثًا… فلنزن قبل أن نرسم ⚖️</h1>
+<div class="grid3" style="text-align:start;margin-top:20px"><div class="box g"><h3>✅ تعلّمتُ</h3>تحديد ما إذا كانت أطوال قطع مستقيمة تكوّن مثلثًا، وتحديد متباينة مدى القيم الممكنة لطول ضلع مثلث بمعلومية طولي الضلعين الآخرين.</div><div class="box y"><h3>🎫 بطاقة الخروج</h3>• ما الذي تعلّمتِه من هذا الدرس؟<br>• ما وجهة نظركِ فيما تعلّمتِ؟<br>• تساؤل لم تتمّ الإجابة عنه.<br>• أحتاج إلى التدريب أكثر على …</div><div class="box b"><h3>📚 الواجب</h3>تدرب وحل المسائل ص 117: (6 ، 7 ، 10 ، 12).</div></div></div>
+${cmap(false)}`});
+
+/* ---------- الحصة الثانية ---------- */
+add({id:'s2-title',s:S2,k:'intro',t:'افتتاحية الحصة الثانية',h:`
+<div style="text-align:center"><span class="chip" style="background:var(--vio)">الباب الرابع: العلاقات في المثلث — الدرس <bdi dir="ltr">4-5</bdi> (تابع)</span>
+<h1 style="font-size:clamp(44px,6vw,80px);margin-top:18px;color:var(--blue)">متباينة المثلث</h1>
+<svg viewBox="0 0 600 220" style="width:min(600px,100%)"><polygon points="70,190 230,30 530,190" fill="#e5f4ff" stroke="#0091ff" stroke-width="6" stroke-linejoin="round"/><path d="M70 190 Q300 120 530 190" fill="none" stroke="#ff2e88" stroke-width="5" stroke-dasharray="12 8"/><text x="250" y="140" style="font:900 30px Tajawal;fill:#ff2e88">المباشر أقصر ✈️</text></svg>
+<div class="box b big" style="display:block;max-width:900px;margin:10px auto">🎯 الهدف الثاني: أُثبت العلاقات في مثلث باستعمال نظرية متباينة المثلث</div></div>`});
+
+add({id:'s2-mem',s:S2,k:'intro',t:'شريط الذكريات: مراجعة الجزء السابق من الدرس',act:'mem2',h:`
+<div class="band b-vio">🎞️ استراتيجية شريط الذكريات — مراجعة الجزء السابق من الدرس</div>
+<div class="grid3">${mcq('e2','لقطة 1')}${mcq('r1','لقطة 2')}<div class="box v"><span class="chip" style="background:var(--vio)">لقطة 3</span><h3>أكملي نظرية متباينة المثلث:</h3><p>مجموع طولي أي ضلعين في مثلث …… طول الضلع الثالث.</p>${ans('<b>أكبر من</b>')}</div></div>`});
+
+add({id:'s2-ct',s:S2,k:'chk',t:'التفكير الناقد: أحمد أم ناصر؟',act:'ct',h:`
+<div class="band b-org">🤔 التفكير الناقد</div>
+<p class="big" style="font-size:28px">يحاول كلٌّ من أحمد وناصر تحديد ما إذا كانت الأطوال ${M('3 cm , 4 cm , 8 cm')} تمثّل أطوال أضلاع مثلث أم لا. هل أيٌّ منهما إجابته صحيحة؟ وضّحي إجابتك.</p>
+<div class="grid2"><div class="box p" style="text-align:center"><h3>أحمد</h3><div class="big">${M('3 + 4 &lt; 8')}</div>بما أن ${M('3 + 4 &lt; 8')} فإن الأطوال لا تمثّل أطوال أضلاع مثلث من نظرية متباينة المثلث.</div>
+<div class="box b" style="text-align:center"><h3>ناصر</h3><div class="big">${M('4 + 8 &gt; 3')}</div>بما أن ${M('4 + 8 &gt; 3')} فإن الأطوال تمثّل أطوال أضلاع مثلث من نظرية متباينة المثلث.</div></div>
+<div style="margin-top:12px">${ans('<div class="box g"><b>أحمد إجابته صحيحة.</b> يجب أن تتحقق المتباينات الثلاث معًا، ويكفي التحقق من أن مجموع <b>أقصر طولين</b> أكبر من الطول الثالث. ناصر تحقق من متباينة واحدة فقط ('+M('4 + 8 &gt; 3')+') وأهمل '+M('3 + 4 &gt; 8')+' وهي غير صحيحة.</div>')}</div>
+<div style="margin-top:10px">${timer(180)}</div>`});
+
+add({id:'s2-ex3',s:S2,k:'ex',t:'مثال 3: استعمال نظرية متباينة المثلث في البرهان',h:`
+<div class="band b-grn">مثال 3 — من واقع الحياة: استعمال نظرية متباينة المثلث في البرهان</div>
+<div class="grid2" style="align-items:start"><div>
+<p style="font-size:24px;margin-top:0"><b style="color:var(--blue)">طيران:</b> المسافة الجوية من الرياض إلى ينبع تساوي المسافة الجوية من الرياض إلى أبها. أثبتي أن الطيران المباشر من الرياض إلى ينبع مرورًا بمدينة بريدة يقطع مسافة أكبر من المسافة المقطوعة عند الطيران من الرياض إلى أبها دون توقّف.</p>
+${given(M('<i>RY</i> = <i>RA</i>'),M('<i>RB</i> + <i>BY</i> &gt; <i>RA</i>'))}
+${steps([['1) '+M('<i>RY</i> = <i>RA</i>'),'معطى'],['2) '+M('<i>RB</i> + <i>BY</i> &gt; <i>RY</i>'),'نظرية متباينة المثلث في '+M('Δ<i>RBY</i>')],['3) '+M('<i>RB</i> + <i>BY</i> &gt; <i>RA</i>')+' ✔','بالتعويض (1 في 2)']])}</div>
+<div><svg class="fig" viewBox="0 0 380 330" role="img" aria-label="خريطة"><path d="M20 120 Q60 60 140 40 L300 30 Q360 60 370 160 L340 300 Q200 320 150 300 Q80 240 20 120z" fill="#f5ecd2" stroke="#d6c08f" stroke-width="2"/><path d="M0 130 Q40 220 120 320 L0 330z" fill="#bfe3f2"/>
+<polygon points="90,140 220,60 290,95" fill="none" stroke="#1b1740" stroke-width="4"/><line x1="290" y1="95" x2="190" y2="290" stroke="#ff2e88" stroke-width="5"/><line x1="90" y1="140" x2="290" y2="95" stroke="#0091ff" stroke-width="5" stroke-dasharray="10 6"/>
+<circle cx="90" cy="140" r="8" fill="#00b386"/><circle cx="220" cy="60" r="8" fill="#ff7a00"/><circle cx="290" cy="95" r="8" fill="#6c3cff"/><circle cx="190" cy="290" r="8" fill="#ff2e88"/>
+<text x="56" y="168">Y</text><text x="104" y="126" style="font:800 18px Tajawal">ينبع</text><text x="200" y="46">B</text><text x="292" y="52" style="font:800 18px Tajawal">بريدة</text><text x="300" y="92">R</text><text x="300" y="118" style="font:800 18px Tajawal">الرياض</text><text x="168" y="304">A</text><text x="256" y="300" style="font:800 18px Tajawal">أبها</text></svg>
+<div class="box v">💡 الطريق المباشر بين مدينتين أقصر دائمًا من الطريق المارّ بمدينة ثالثة ليست على الخط نفسه.</div></div></div>`});
+
+add({id:'s2-r3',s:S2,k:'rem',t:'سؤال معالجة بعد مثال 3',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 3</div>${mcq('r3')}`});
+
+add({id:'s2-c3',s:S2,k:'chk',t:'تحقق من فهمك 3: برهان ذو عمودين',act:'c3',h:`
+<div class="band b-yel">✅ تحقق من فهمك 3 — صفحة 116</div>
+${strat('فكّر – زاوج – شارك','دقيقة تفكير فردي ⬅ دقيقتان مع زميلتك ⬅ مشاركة البرهان مع الصف وإرساله بالباركود.')}
+<div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:27px"><b>3)</b> اكتبي برهانًا ذا عمودين.</p>
+${given(M('<i>GL</i> = <i>LK</i>'),M('<i>JH</i> + <i>GH</i> &gt; <i>JK</i>'))}
+${steps([['1) '+M('<i>GL</i> = <i>LK</i>'),'معطى'],['2) '+M('<i>JH</i> + <i>GH</i> &gt; <i>GJ</i>'),'متباينة المثلث في '+M('Δ<i>GHJ</i>')],['3) '+M('<i>GJ</i> = <i>GL</i> + <i>LJ</i>'),'مسلّمة جمع القطع المستقيمة'],['4) '+M('<i>GJ</i> = <i>LK</i> + <i>LJ</i>'),'بالتعويض (1 في 3)'],['5) '+M('<i>LK</i> + <i>LJ</i> &gt; <i>JK</i>'),'متباينة المثلث في '+M('Δ<i>LJK</i>')],['6) '+M('<i>JH</i> + <i>GH</i> &gt; <i>LK</i> + <i>LJ</i>'),'بالتعويض (4 في 2)'],['7) '+M('<i>JH</i> + <i>GH</i> &gt; <i>JK</i>')+' ✔','خاصية التعدي (5 ، 6)']])}
+<div style="margin-top:10px">${timer(300)}</div></div>
+<div><svg class="fig" viewBox="0 0 420 260"><polygon points="40,130 150,30 360,130" fill="#e9f6ff" stroke="#0091ff" stroke-width="4"/><polyline points="170,130 330,210 360,130" fill="none" stroke="#0091ff" stroke-width="4"/><line x1="100" y1="120" x2="100" y2="140" stroke="#ff2e88" stroke-width="4"/><line x1="244" y1="160" x2="254" y2="178" stroke="#ff2e88" stroke-width="4"/><text x="14" y="138">G</text><text x="140" y="22">H</text><text x="366" y="138">J</text><text x="160" y="160">L</text><text x="320" y="240">K</text></svg></div></div>`});
+
+add({id:'s2-ice',s:S2,k:'hook',t:'كسر الجمود: سباق المدى',h:`
+<div class="band b-pink">🎉 كسر الجمود — سباق المدى ⚡</div>
+<p style="margin-top:0">أول مجموعة تقول <b>مدى طول الضلع الثالث</b> صحيحًا تكسب 5 نقاط!</p>
+<div class="stmt" id="rc"></div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="btn y" id="rcrv">اكشفي المدى ✨</button><button class="btn v" id="rcnx">سؤال آخر ⬅</button></div>
+<div class="gchips" id="rcgs" style="margin-top:12px"></div>`,init:()=>iceB(true)});
+
+add({id:'s2-ta5',s:S2,k:'eval',t:'تأكد 5: برهان ذو عمودين (السبورات البيضاء)',act:'ta5',h:`
+<div class="band b-red">📝 تأكد (5) — صفحة 117 (السبورات البيضاء)</div>
+<div class="grid2" style="align-items:start"><div><p class="big" style="font-size:27px"><b>5) برهان:</b> اكتبي برهانًا ذا عمودين.</p>
+${given(M(O('XW')+' ≅ '+O('YW')),M('<i>YZ</i> + <i>ZW</i> &gt; <i>XW</i>'))}
+${steps([['1) '+M(O('XW')+' ≅ '+O('YW')),'معطى'],['2) '+M('<i>XW</i> = <i>YW</i>'),'تعريف تطابق القطع المستقيمة'],['3) '+M('<i>YZ</i> + <i>ZW</i> &gt; <i>YW</i>'),'متباينة المثلث في '+M('Δ<i>YZW</i>')],['4) '+M('<i>YZ</i> + <i>ZW</i> &gt; <i>XW</i>')+' ✔','بالتعويض (2 في 3)']])}
+<div style="margin-top:10px">${timer(300)}</div></div>
+<div><svg class="fig" viewBox="0 0 400 260"><polygon points="40,60 230,40 140,230" fill="#e9f6ff" stroke="#0091ff" stroke-width="4"/><polygon points="230,40 360,120 140,230" fill="#fff3fa" stroke="#0091ff" stroke-width="4"/><line x1="82" y1="150" x2="98" y2="140" stroke="#ff2e88" stroke-width="4"/><line x1="178" y1="130" x2="196" y2="140" stroke="#ff2e88" stroke-width="4"/><text x="14" y="60">X</text><text x="226" y="30">Y</text><text x="368" y="128">Z</text><text x="128" y="256">W</text></svg></div></div>`});
+
+add({id:'s2-diff',s:S2,k:'chk',t:'التعليم المتمايز: مستويات تفكير متدرجة',act:'d2',h:`
+<div class="band b-vio">🌈 التعليم المتمايز — اختاري المستوى المناسب لكِ (تدرب وحل المسائل)</div>
+<div class="grid3">
+${lvl('#00b386','#e0fbf3','المستوى 1: أتذكّر وأفهم',`<p><b>7)</b> حدّدي ما إذا كانت القياسات تمثّل أطوال أضلاع مثلث:</p><p class="big">${M('11 mm , 21 mm , 16 mm')}</p>${ans(M('11 + 16 = 27 &gt; 21')+' ✔ ⇐ <b>تمثّل</b> أطوال أضلاع مثلث.')}`)}
+${lvl('#e6b800','#fff8d6','المستوى 2: أطبّق',`<p><b>22)</b> إذا كانت المجموعة تمثّل أطوال أضلاع مثلث، فاكتبي متباينة تمثّل مدى القيم الممكنة لـ ${M('<i>x</i>')}:</p><p class="big">${M('<i>x</i> + 1 , 5 , 7')}</p>${ans(M('7 − 5 &lt; <i>x</i> + 1 &lt; 7 + 5')+' ⇐ '+M('2 &lt; <i>x</i> + 1 &lt; 12')+' ⇐ '+M('1 &lt; <i>x</i> &lt; 11'))}`)}
+${lvl('#ff2e88','#ffe8f3','المستوى 3: أحلّل وأبرهن',`<p><b>14) برهان:</b> اكتبي برهانًا ذا عمودين.</p><p><b>المعطيات:</b> ${M('∠<i>BCD</i> ≅ ∠<i>CDB</i>')}<br><b>المطلوب:</b> ${M('<i>AB</i> + <i>AD</i> &gt; <i>BC</i>')}</p>
+<svg viewBox="0 0 240 150" style="width:100%;max-width:220px"><polygon points="30,135 90,20 140,135" fill="none" stroke="#0091ff" stroke-width="3"/><polyline points="90,20 210,35 140,135" fill="none" stroke="#0091ff" stroke-width="3"/><text x="16" y="148" style="font:italic 700 16px serif">A</text><text x="84" y="14" style="font:italic 700 16px serif">B</text><text x="214" y="38" style="font:italic 700 16px serif">C</text><text x="140" y="149" style="font:italic 700 16px serif">D</text><path d="M196 52 A18 18 0 0 0 202 34" fill="none" stroke="#ff2e88" stroke-width="2"/><path d="M130 118 A18 18 0 0 1 148 120" fill="none" stroke="#ff2e88" stroke-width="2"/></svg>
+${ans('1) '+M('∠<i>BCD</i> ≅ ∠<i>CDB</i>')+' (معطى)<br>2) '+M(O('BD')+' ≅ '+O('BC'))+' (عكس نظرية المثلث المتطابق الضلعين)<br>3) '+M('<i>BD</i> = <i>BC</i>')+' (تعريف التطابق)<br>4) '+M('<i>AB</i> + <i>AD</i> &gt; <i>BD</i>')+' (متباينة المثلث في '+M('Δ<i>ABD</i>')+')<br>5) '+M('<i>AB</i> + <i>AD</i> &gt; <i>BC</i>')+' (بالتعويض)')}`)}
+</div>`});
+
+add({id:'s2-tr1',s:S2,k:'eval',t:'تدرب وحل المسائل (12 ، 20)',act:'tr1',h:`
+<div class="band b-red">📝 تدرب وحل المسائل — السبورات البيضاء</div>
+<div class="grid2" style="align-items:start">
+<div class="box b"><b>12)</b> اكتبي متباينة تمثّل مدى طول الضلع الثالث في مثلث عُلم طولا ضلعين من أضلاعه: ${M('2.7 cm , 4.2 cm')} ${ans(M('4.2 − 2.7 &lt; <i>x</i> &lt; 4.2 + 2.7')+' ⇐ '+M('1.5 &lt; <i>x</i> &lt; 6.9'))}</div>
+<div class="box b"><b>20)</b> إذا كانت المجموعة تمثّل أطوال أضلاع مثلث، فاكتبي متباينة تمثّل مدى القيم الممكنة لـ ${M('<i>x</i>')}: ${M('<i>x</i> , 4 , 6')} ${ans(M('6 − 4 &lt; <i>x</i> &lt; 6 + 4')+' ⇐ '+M('2 &lt; <i>x</i> &lt; 10'))}</div></div>
+<div style="margin-top:10px">${timer(240)}</div>`});
+
+add({id:'s2-tr2',s:S2,k:'eval',t:'تدرب وحل المسائل (15): برهان ذو عمودين',act:'tr2',h:`
+<div class="band b-red">📝 تدرب وحل المسائل (15) — برهان ذو عمودين</div>
+<div class="grid2" style="align-items:start"><div>
+${given(M(O('JL')+' ≅ '+O('LM')),M('<i>KJ</i> + <i>KL</i> &gt; <i>LM</i>'))}
+${steps([['1) '+M(O('JL')+' ≅ '+O('LM')),'معطى'],['2) '+M('<i>JL</i> = <i>LM</i>'),'تعريف تطابق القطع المستقيمة'],['3) '+M('<i>KJ</i> + <i>KL</i> &gt; <i>JL</i>'),'متباينة المثلث في '+M('Δ<i>JKL</i>')],['4) '+M('<i>KJ</i> + <i>KL</i> &gt; <i>LM</i>')+' ✔','بالتعويض (2 في 3)']])}
+<div style="margin-top:10px">${timer(240)}</div></div>
+<div><svg class="fig" viewBox="0 0 360 260"><polyline points="300,20 60,150 200,150 300,20 330,240 200,150" fill="none" stroke="#0091ff" stroke-width="4" stroke-linejoin="round"/><line x1="240" y1="80" x2="256" y2="92" stroke="#ff2e88" stroke-width="4"/><line x1="258" y1="200" x2="274" y2="188" stroke="#ff2e88" stroke-width="4"/><text x="300" y="16">J</text><text x="36" y="160">K</text><text x="196" y="178">L</text><text x="330" y="258">M</text></svg></div></div>`});
+
+add({id:'s2-fin',s:S2,k:'eval',t:'التقويم الختامي للحصة الثانية',act:'f2',h:`
+<div class="band b-ink">🏁 التقويم الختامي — تدريب على اختبار</div>
+${mcq('p33','سؤال ختامي')}`});
+
+add({id:'s2-sum',s:S2,k:'eval',t:'ملخص الدرس (نشاط مطابقة)',h:`
+<div class="band b-sky">🧩 ملخص — اضغطي على الخانة الفارغة لتظهر الإجابة</div>
+<table class="tbl"><tr><th>المعطى</th><th>المطلوب</th><th>الإجابة</th></tr>
+${[[M('8 , 15 , 17'),'هل تكوّن مثلثًا؟','نعم: '+M('23 &gt; 17')],[M('6 , 8 , 14'),'هل تكوّن مثلثًا؟','لا: '+M('14 = 14')],[M('3 , 7'),'مدى الضلع الثالث',M('4 &lt; <i>x</i> &lt; 10')],[M('13 , 9'),'مدى الضلع الثالث',M('4 &lt; <i>n</i> &lt; 22')],[M('<i>RY</i> = <i>RA</i>'),M('<i>RB</i> + <i>BY</i> &gt; <i>RA</i>'),'متباينة المثلث في '+M('Δ<i>RBY</i>')+' ثم التعويض']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="drop" data-a="${esc(r[2])}">؟</td></tr>`).join('')}</table>`,init:()=>document.querySelectorAll('.drop').forEach(d=>d.onclick=()=>{d.innerHTML=d.dataset.a;d.style.background='#d8fbe9'})});
+
+add({id:'s2-mem3',s:S2,k:'eval',t:'شريط الذكريات لبداية الحصة القادمة',act:'mem3',h:`
+<div class="band b-vio">🎞️ شريط الذكريات — لبداية الحصة القادمة (مراجعة متباينة المثلث)</div>
+${memFrames([
+ `<h3>هل تكوّن الأطوال ${M('3 , 4 , 8')} مثلثًا؟</h3>${ans('<div class="big" style="color:var(--grn)">لا؛ '+M('3 + 4 = 7 &lt; 8')+'</div>')}`,
+ `<h3>طولا ضلعين في مثلث ${M('5')} و ${M('9')} ، ما مدى طول الضلع الثالث؟</h3>${ans('<div class="big" style="color:var(--grn)">'+M('4 &lt; <i>x</i> &lt; 14')+'</div>')}`,
+ `<h3>لإثبات ${M('<i>YZ</i> + <i>ZW</i> &gt; <i>XW</i>')} نطبّق متباينة المثلث ثم نستعمل …؟</h3>${ans('<div class="big" style="color:var(--grn)">التعويض (أو خاصية التعدي)</div>')}`])}`});
+
+add({id:'s2-end',s:S2,k:'eval',t:'إغلاق الدرس وبطاقة الخروج',h:`
+<div style="text-align:center"><h2 style="color:var(--org)">كلُّ شيءٍ بمقدار</h2><div class="ayah">﴿ إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ ﴾ <span class="small">[القمر: 49]</span></div>
+<p class="big" style="margin-top:16px">حتى المثلث لا يقوم إلا إذا كانت أطواله بمقدار: مجموع أي ضلعين أكبر من الثالث.</p>
+<div class="grid3" style="text-align:start"><div class="box g"><h3>✅ تعلّمتُ</h3>تحديد الأطوال التي تكوّن مثلثًا، ومدى طول الضلع الثالث، وكتابة براهين ذات عمودين باستعمال متباينة المثلث.</div><div class="box y"><h3>🏆 المجموعة الفائزة</h3><div id="winner" class="big">—</div></div><div class="box b"><h3>📚 الواجب</h3>تدرب وحل المسائل: (14 ، 15 ، 20 ، 22).</div></div></div>
+${cmap(true)}`,init:()=>{wireMap();const p=points();const g=[...board.groups].sort((a,b)=>p[b.id]-p[a.id])[0];$('#winner').textContent=g?`${g.name} (${p[g.id]} نقطة)`:'—'}});
+
+/* ===================== تفاعلات هذا الدرس ===================== */
+function cmap(full){
+ const B=[{c:'#ff2e88',bg:'#ffe8f3',h:'نظرية متباينة المثلث',fig:`<svg viewBox="0 0 220 120"><polygon points="20,105 80,20 200,105" fill="#ffe8f3" stroke="#ff2e88" stroke-width="4"/><text x="110" y="92" text-anchor="middle" style="font:italic 800 26px serif;direction:ltr">a+b&gt;c</text></svg>`,n:[
+   ['نص النظرية','مجموع طولي أي ضلعين في مثلث أكبر من طول الضلع الثالث.'],
+   ['هل تكوّن مثلثًا؟','نجمع <b>أقصر طولين</b>: إذا كان المجموع أكبر من الطول الثالث فهي تكوّن مثلثًا.'],
+   ['المساواة','إذا كان المجموع <b>يساوي</b> الطول الثالث فلا يتكوّن مثلث (قطعة مستقيمة).'],
+   ['مدى الضلع الثالث','الفرق '+M('&gt; <i>x</i> &gt;')+' المجموع.']]},
+  {c:'#00a37a',bg:'#e0fbf3',h:'البرهان باستعمالها',fig:`<svg viewBox="0 0 220 120"><polygon points="20,100 110,15 200,100" fill="#e0fbf3" stroke="#00b386" stroke-width="4"/><line x1="110" y1="15" x2="110" y2="100" stroke="#00b386" stroke-width="3"/></svg>`,n:[
+   ['الخطوة الأساسية','نختار المثلث الذي يحوي الضلعين المجموعين ونطبّق عليه المتباينة.'],
+   ['ثم','نستعمل <b>التعويض</b> بالمعطيات أو مسلّمة جمع القطع المستقيمة.'],
+   ['وأحيانًا','نستعمل <b>خاصية التعدي</b> للمتباينات (تحقق من فهمك 3).'],
+   ['من الحياة','الطريق المباشر أقصر من الطريق المارّ بنقطة ثالثة (مثال 3).']]}];
+ const list=full?B:[B[0]];
+ return `<div class="cmap" data-cmap><div class="row" style="justify-content:center;gap:10px"><div class="cm-root">🗺️ ${full?'متباينة المثلث وتطبيقاتها':'متباينة المثلث'}</div><button class="btn y" data-cmall>اكشفي الكل ✨</button><button class="btn w" data-cmhide>إخفاء</button></div>
+ <p class="small" style="margin:6px 0 0">اضغطي على كل فرع لتتذكري المعلومة قبل كشفها</p>
+ <div class="cm-br ${full?'':'one'}" style="--n:${list.length}">${list.map(b=>`<div class="cm-b" style="--c:${b.c};--bg2:${b.bg}"><div class="cm-h"><span>${b.h}</span>${b.fig}</div><ul class="cm-l">${b.n.map(x=>`<li><button class="cm-n"><span class="q">${x[0]} ❓</span><div class="a">${x[1]}</div></button></li>`).join('')}</ul></div>`).join('')}</div></div>`}
+function wireMap(){document.querySelectorAll('[data-cmap]').forEach(m=>{m.querySelectorAll('.cm-n').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ m.querySelector('[data-cmall]').onclick=()=>m.querySelectorAll('.cm-n').forEach(b=>b.classList.add('on'));
+ m.querySelector('[data-cmhide]').onclick=()=>m.querySelectorAll('.cm-n').forEach(b=>b.classList.remove('on'))})}
+function strawLab(){
+ const svg=document.getElementById('straw');if(!svg)return;const root=svg.closest('.slide');
+ const A=root.querySelector('#sa'),B=root.querySelector('#sb'),C=root.querySelector('#sc');
+ function draw(){const a=+A.value,b=+B.value,c=+C.value,S=Math.min(36,520/Math.max(c,a,b,1)),y=300,L=300-c*S/2,R=300+c*S/2;
+  root.querySelector('#sav').textContent=a;root.querySelector('#sbv').textContent=b;root.querySelector('#scv').textContent=c;
+  const x=(a*a-b*b+c*c)/(2*c),h2=a*a-x*x,ok=a+b>c&&a+c>b&&b+c>a;
+  let s=`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#ff2e88" stroke-width="9" stroke-linecap="round"/>`;
+  if(ok&&h2>0){const P=[L+x*S,y-Math.sqrt(h2)*S];s=`<polygon points="${L},${y} ${R},${y} ${P[0]},${P[1]}" fill="#fff3fa"/>`+s+`<line x1="${L}" y1="${y}" x2="${P[0]}" y2="${P[1]}" stroke="#0091ff" stroke-width="9" stroke-linecap="round"/><line x1="${R}" y1="${y}" x2="${P[0]}" y2="${P[1]}" stroke="#00b386" stroke-width="9" stroke-linecap="round"/><circle cx="${P[0]}" cy="${P[1]}" r="9" fill="#ffd000" stroke="#1b1740" stroke-width="3"/>`}
+  else{const ya=y-30,yb=y-60;s+=`<line x1="${L}" y1="${ya}" x2="${L+a*S}" y2="${ya}" stroke="#0091ff" stroke-width="9" stroke-linecap="round"/><line x1="${R}" y1="${yb}" x2="${R-b*S}" y2="${yb}" stroke="#00b386" stroke-width="9" stroke-linecap="round"/>`;
+   if(a+b<=c)s+=`<text x="${(L+a*S+R-b*S)/2}" y="${y-90}" text-anchor="middle" style="font:900 26px Tajawal;fill:#ff3b3b">${a+b===c?'تلتقيان على الضلع نفسه — لا ارتفاع!':'فجوة! القطعتان لا تلتقيان'}</text>`;
+   else s+=`<text x="300" y="${y-100}" text-anchor="middle" style="font:900 26px Tajawal;fill:#ff3b3b">قطعة طويلة جدًّا!</text>`}
+  svg.innerHTML=s;
+  const chk=(p,q,r,n1,n2,n3)=>`${M(n1+' + '+n2+' &gt; '+n3)} : ${M(p+' + '+q+' = '+(p+q)+(p+q>r?' &gt; ':p+q===r?' = ':' &lt; ')+r)} ${p+q>r?'<span style="color:var(--grn)">✔</span>':'<span style="color:var(--red)">✖</span>'}`;
+  root.querySelector('#strawout').innerHTML=`${chk(a,b,c,'<i>a</i>','<i>b</i>','<i>c</i>')}<br>${chk(a,c,b,'<i>a</i>','<i>c</i>','<i>b</i>')}<br>${chk(b,c,a,'<i>b</i>','<i>c</i>','<i>a</i>')}<br><b style="color:${ok?'var(--grn)':'var(--red)'}">${ok?'🎉 تكوّن مثلثًا':'✖ لا تكوّن مثلثًا'}</b>`}
+ [A,B,C].forEach(i=>i.oninput=draw);
+ root.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const v=b.dataset.sp.split(',');A.value=v[0];B.value=v[1];C.value=v[2];draw()});
+ draw()}
+function rangeLab(){
+ const svg=document.getElementById('rng');if(!svg)return;const root=svg.closest('.slide'),I=root.querySelector('#rngA');
+ function draw(){const t=+I.value*Math.PI/180,S=50,V=[160,240],E=[V[0]+5*S,V[1]],P=[V[0]+3*S*Math.cos(t),V[1]-3*S*Math.sin(t)],x=Math.sqrt(34-30*Math.cos(t));
+  const deg=+I.value,flat=deg===0||deg===180;
+  let s=`<line x1="${V[0]}" y1="${V[1]}" x2="${E[0]}" y2="${E[1]}" stroke="#0091ff" stroke-width="7" stroke-linecap="round"/><line x1="${V[0]}" y1="${V[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#00b386" stroke-width="7" stroke-linecap="round"/><line x1="${P[0]}" y1="${P[1]}" x2="${E[0]}" y2="${E[1]}" stroke="#ff2e88" stroke-width="5" stroke-dasharray="10 7"/>`;
+  s+=`<text x="${(V[0]+E[0])/2}" y="${V[1]+30}" style="font:italic 800 24px serif;fill:#0091ff">5</text><text x="${(V[0]+P[0])/2-20}" y="${(V[1]+P[1])/2-6}" style="font:italic 800 24px serif;fill:#00b386">3</text><text x="${(P[0]+E[0])/2+6}" y="${(P[1]+E[1])/2-8}" style="font:italic 800 24px serif;fill:#ff2e88">x</text><circle cx="${V[0]}" cy="${V[1]}" r="8" fill="#ffd000" stroke="#1b1740" stroke-width="3"/>`;
+  svg.innerHTML=s;
+  root.querySelector('#rngout').innerHTML=`الزاوية = ${M(deg+'°')}<br>${M('<i>x</i> ≈ '+x.toFixed(2))}<br>`+(flat?`<b style="color:var(--red)">${deg===0?M('<i>x</i> = 5 − 3 = 2'):M('<i>x</i> = 5 + 3 = 8')} — انطبق الضلعان: قطعة مستقيمة وليس مثلثًا!</b>`:`<b style="color:var(--grn)">مثلث ✔ — لاحظي: ${M('2 &lt; <i>x</i> &lt; 8')} دائمًا</b>`)}
+ I.oninput=draw;draw()}
+function iceB(raceOnly){
+ const root=$('#slide');root.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-it]').forEach(x=>x.classList.toggle('on',x===b));root.querySelectorAll('[data-ip]').forEach(p=>p.hidden=p.dataset.ip!==b.dataset.it)});
+ if(!raceOnly){
+  const L=[[M('3 , 4 , 5'),1],[M('1 , 2 , 3'),0],[M('5 , 5 , 9'),1],[M('2 , 3 , 7'),0],[M('6 , 6 , 6'),1],[M('4 , 4 , 8'),0]];
+  let k=0;const show=()=>{$('#st').innerHTML=`<div>${L[k][0]}</div>`;$('#st').style.background='#fff8d6';$('#stn').textContent=(k+1)+' / '+L.length};
+  $('#strv').onclick=()=>{const ok=L[k][1];$('#st').innerHTML+=`<div style="font-size:28px;color:${ok?'var(--grn)':'var(--red)'}">${ok?'✔ تكوّن مثلثًا — قفي 🧍':'✖ لا تكوّن مثلثًا — اجلسي 🪑'}</div>`;$('#st').style.background=ok?'#d8fbe9':'#ffe1e1'};
+  $('#stnx').onclick=()=>{k=(k+1)%L.length;show()};show()}
+ const R=[[M('6 , 10'),M('4 &lt; <i>x</i> &lt; 16')],[M('2 , 9'),M('7 &lt; <i>x</i> &lt; 11')],[M('8 , 8'),M('0 &lt; <i>x</i> &lt; 16')],[M('5 , 12'),M('7 &lt; <i>x</i> &lt; 17')],[M('1.5 , 4'),M('2.5 &lt; <i>x</i> &lt; 5.5')],[M('11 , 20'),M('9 &lt; <i>x</i> &lt; 31')]];
+ let r=0,given=false;const rs=()=>{given=false;$('#rc').innerHTML='طولا ضلعين: '+R[r][0];$('#rc').style.background='#fff8d6';chips()};
+ function chips(){const c=$('#rcgs');c.innerHTML=board.groups.length?board.groups.map(g=>`<button data-g="${esc(g.id)}" style="background:${esc(g.color)}">+5 ${esc(g.name)}</button>`).join(''):'<span class="small">أضيفي المجموعات من 🏆 أو ⚙️ لتُحسب النقاط</span>';
+  c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(given){toast('النقاط أُعطيت لهذا السؤال');return}given=true;const g=board.groups.find(z=>z.id===b.dataset.g);if(!g)return;board.manual[g.id]=(+board.manual[g.id]||0)+5;saveBoard();renderPanel();toast('+5 لـ '+g.name)})}
+ $('#rcrv').onclick=()=>{$('#rc').innerHTML='طولا ضلعين: '+R[r][0]+`<div style="font-size:34px;color:var(--pink)">${R[r][1]}</div>`;$('#rc').style.background='#ffe8f3'};
+ $('#rcnx').onclick=()=>{r=(r+1)%R.length;rs()};rs()}
+/* ===================== التنقل والعرض ===================== */
+let cur=-1;
+function topbar(title,sess){return `<div class="top"><button class="home" id="gohome" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية">🏠</button><span class="t">${title}</span>${sess?`<span class="chip" style="background:${sess==S1?'var(--pink)':'var(--blue)'}">${sess}</span>`:''}${cur>=0?`<span class="num">${cur+1} / ${SL.length}</span><button id="prev" class="ic" aria-label="السابق" title="السابق">→</button><button id="next" class="ic" aria-label="التالي" title="التالي">←</button>`:''}${cur>=0&&SL[cur]&&SL[cur].act?`<button class="ic" id="tbQr" title="باركود هذا النشاط">📲</button><button class="ic" id="tbSubs" title="حلول الطالبات">📥<b id="subCnt">0</b></button>`:''}<button class="ic${lbOpen?' on':''}" id="tbLb" title="لوحة الصدارة">🏆</button><button class="ic" id="tbFs" title="ملء الشاشة">⛶</button><button class="ic" id="sett" title="المجموعات والإعدادات">⚙️</button></div>`}
+let lbOpen=false;
+function renderHome(){cur=-1;const groups=[S1,S2].map(se=>`<h2 style="margin-top:18px">${se==S1?'🌸':'🌊'} ${se}</h2><div class="home-grid">${SL.map((s,i)=>s.s===se?`<button data-go="${i}"><span class="n" style="background:${T[s.k]}">${i+1}</span><span>${s.t}${s.act?' <span title="نشاط بباركود">📲</span>':''}</span></button>`:'').join('')}</div>`).join('');
+ $('#app').innerHTML=topbar('متباينة المثلث — الصفحة الرئيسية')+`<div class="wrap"><div class="slide"><h1 style="color:var(--pink)">📐 متباينة المثلث</h1>
+ <p style="margin:-6px 0 14px;font:800 26px Tajawal;color:var(--vio)">إعداد المعلمة: هند العديني</p>
+ <div class="row small">${Object.entries({intro:'تمهيد',hook:'تشويق وربط',teach:'شرح وعرض بصري',ex:'مثال',rem:'سؤال معالجة',chk:'تحقق ونشاط',eval:'تقويم وإغلاق'}).map(([k,v])=>`<span class="chip" style="background:${T[k]}">${v}</span>`).join('')}<span>📲 = نشاط بباركود ولوحة صدارة</span></div>${groups}</div></div>`;
+ wireTop();$('#app').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))}
+function go(i){if(i<0||i>=SL.length)return;cur=i;const s=SL[i];
+ $('#app').innerHTML=topbar(s.t,s.s)+`<div class="wrap ${s.act?'act':''}"><section class="slide" id="slide">${s.h}</section><aside class="panel${lbOpen?' open':''}" id="panel"></aside></div>`;
+ wireTop();const root=$('#slide');if(s.viz)vizCard(root,s);wireMcq(root);wireCommon(root);if(s.init)try{s.init()}catch(e){console.error(e)}
+ renderPanel();window.scrollTo(0,0)}
+function wireTop(){const tp=$('.top');if(tp&&joinBtn)tp.insertBefore(joinBtn,$('#sett'));$('#gohome').onclick=renderHome;$('#sett').onclick=openSettings;
+ $('#tbLb').onclick=()=>{lbOpen=!lbOpen;const pn=$('#panel');if(pn)pn.classList.toggle('open',lbOpen);$('#tbLb').classList.toggle('on',lbOpen);if(lbOpen&&!pn)toast('افتحي شريحة لعرض لوحة الصدارة')};
+ $('#tbFs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+ const tq=$('#tbQr');if(tq)tq.onclick=()=>showActQr(SL[cur].act);const ts=$('#tbSubs');if(ts)ts.onclick=()=>openSubs(SL[cur].act);const p=$('#prev'),n=$('#next');if(p)p.onclick=()=>go(cur-1);if(n)n.onclick=()=>go(cur+1)}
+function wireCommon(root){
+ root.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.toggle('on')});
+ root.querySelectorAll('.flip').forEach(f=>{const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+ root.querySelectorAll('.steps').forEach(st=>{const ctr=st.nextElementSibling;ctr.querySelector('.nxt').onclick=()=>{const n=st.querySelector('.st:not(.on)');if(n)n.classList.add('on')};ctr.querySelector('.all').onclick=()=>st.querySelectorAll('.st').forEach(x=>x.classList.add('on'))});
+ root.querySelectorAll('.lsn').forEach(b=>b.onclick=()=>{const l=LESSONS[+b.dataset.i];const o=root.querySelector('.lsnout');o.style.background=LCOL[+b.dataset.i]+'22';o.innerHTML=`<span class="chip" style="background:${LCOL[+b.dataset.i]}">الدرس ${l[0]}</span><h3>${l[1]}</h3><div>💡 ${l[2]}</div>`});
+ root.querySelectorAll('.timer').forEach(t=>{let left=+t.dataset.sec,h=0;const show=()=>{t.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');t.style.color=left<=10?'#ff3b3b':''};const row=t.parentElement;
+  row.querySelector('.tgo').onclick=e=>{if(h){clearInterval(h);h=0;e.target.textContent='▶ ابدئي';return}e.target.textContent='⏸ إيقاف';h=setInterval(()=>{left--;show();if(left<=0){clearInterval(h);h=0;e.target.textContent='▶ ابدئي';toast('⏰ انتهى الوقت!')}},1000)};
+  row.querySelector('.trs').onclick=()=>{clearInterval(h);h=0;left=+t.dataset.sec;show();row.querySelector('.tgo').textContent='▶ ابدئي'}});
+ root.querySelectorAll('.vid').forEach(v=>{const k=v.dataset.vid,out=v.querySelector('.vout'),inp=v.querySelector('.vurl');
+  const show=()=>{const u=board.videos[k]||'';inp.value=u;const yt=(u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];out.innerHTML=yt?`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:/^https:\/\//.test(u)?`<div class="row"><a class="btn p" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(u)}" target="_blank" rel="noopener">▶ شغّلي الفيديو</a><div class="qr" style="width:150px">${qrSvg(u)}</div><span class="small">أو امسحي الباركود لمشاهدته على الجوال</span></div>`:'<p class="small">لم يُضف رابط بعد — الصقي الرابط واضغطي حفظ.</p>'};show();
+  v.querySelector('.vsave').onclick=()=>{const u=inp.value.trim();if(u&&!/^https:\/\//.test(u)){toast('الرابط يجب أن يبدأ بـ https://');return}board.videos[k]=u;saveBoard();show();toast('حُفظ رابط الفيديو')};
+  v.querySelector('.vfile').onchange=e=>{const f=e.target.files[0];if(!f)return;out.innerHTML=`<video controls src="${URL.createObjectURL(f)}"></video>`}});
+}
+document.addEventListener('keydown',e=>{if(STU||/^#view-/.test(location.hash))return;if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if($('#modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
+ if(e.key==='ArrowLeft')go(cur<0?0:cur+1);else if(e.key==='ArrowRight'&&cur>0)go(cur-1);else if(e.key==='Home')renderHome()});
+
+/* ===================== الباركود ===================== */
+function qrSvg(text){try{if(typeof qrcode!=='function')return'<span class="small">جارٍ تحميل الباركود…</span>';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return'<span class="small">تعذّر إنشاء الباركود</span>'}}
+function actLink(act){return BASE+'?a='+act+'&s='+SESS}
+
+/* ===================== لوحة الصدارة (على اليمين) ===================== */
+function showActQr(act){const link=actLink(act);if(!ONLINE){toast('افتحي الدرس من رابطه على الإنترنت ليعمل الباركود');return}
+ openModal(`<div style="text-align:center"><h2>${esc(ACTS[act])}</h2><div class="qr" style="max-width:300px;margin:auto">${qrSvg(link)}</div><p class="small" style="direction:ltr">${esc(link)}</p><button class="btn k" data-close>إغلاق</button></div>`,true)}
+function renderPanel(){const act=cur>=0&&SL[cur]?SL[cur].act:null;
+ if(act){const c=$('#subCnt');if(c)c.textContent=subs.filter(s=>{const e=(s.ans||{})[act];return e&&e.ts>board.subsFrom}).length}
+ const pn=$('#panel');if(!pn||cur<0)return;const p=points();
+ const sorted=[...board.groups].sort((a,b)=>p[b.id]-p[a.id]);
+ pn.innerHTML=`<div class="ttl"><span>🏆 لوحة الصدارة</span><button id="lbx" aria-label="إغلاق">✖</button></div><div class="lb">${sorted.length?sorted.map((g,i)=>`<div class="lb-row" style="background:${esc(g.color)}"><span>${['🥇','🥈','🥉'][i]||'⭐'} ${esc(g.name)}</span><span class="pts">${p[g.id]}</span><div class="ctl"><button data-pm="${esc(g.id)}" data-v="1">+1</button><button data-pm="${esc(g.id)}" data-v="5">+5</button><button data-pm="${esc(g.id)}" data-v="10">+10</button><button data-pm="${esc(g.id)}" data-v="-1">−1</button></div></div>`).join(''):`<button class="btn g" id="quickg">➕ إضافة 4 مجموعات</button>`}</div>
+ <div class="side">${stuTop()}${act&&ONLINE?`<div class="qr" id="qrbox" title="تكبير الباركود">${qrSvg(actLink(act))}</div>`:''}</div>`;
+ $('#lbx').onclick=()=>{lbOpen=false;pn.classList.remove('open');const b=$('#tbLb');if(b)b.classList.remove('on')};
+ pn.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const id=b.dataset.pm;board.manual[id]=(+board.manual[id]||0)+(+b.dataset.v);saveBoard();renderPanel()});
+ const q=$('#quickg');if(q)q.onclick=()=>{['المجموعة الوردية','المجموعة الزرقاء','المجموعة الخضراء','المجموعة البرتقالية'].forEach((n,i)=>board.groups.push({id:'g'+Date.now().toString(36)+i,name:n,color:COLORS[i]}));saveBoard();renderPanel()};
+ const qb=$('#qrbox');if(qb)qb.onclick=()=>showActQr(act)}
+function stuTop(){const b=stuPoints().slice(0,3);return `<div class="small" style="color:#fff;min-width:150px;font-size:16px;line-height:1.35">${netState==='live'?'🟢':'🟠'} ${b.length?b.map((r,i)=>['🥇','🥈','🥉'][i]+' '+esc(r.name)+' <b>'+r.pts+'</b>').join('<br>'):'بانتظار أول حل…'}</div>`}
+function openModal(html,big){$('#mbox').innerHTML=html;$('#modal').classList.add('on');$('#mbox').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);if(big){const s=$('#mbox svg');if(s){s.style.width='100%';s.style.maxWidth='340px'}}}
+function closeModal(){$('#modal').classList.remove('on');if(cur>=0)renderPanel()}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function openSubs(act){const list=subs.filter(s=>{const e=(s.ans||{})[act];return e&&e.ts>board.subsFrom}).sort((a,b)=>a.ans[act].ts-b.ans[act].ts);
+ const body=list.length?`<div class="subs">${list.map(s=>{const e=s.ans[act],g=groupOf(e.group),key=s.uid+':'+act,aw=+board.awards[key]||0,img=/^https:\/\/ntfy\.sh\//.test(e.img||'')?e.img:'';return `<div class="sub" style="border-color:${g?esc(g.color):'var(--line)'}"><b>${esc(e.name||s.name||'طالبة')}</b> <span class="chip" style="background:${g?esc(g.color):'#888'}">${g?esc(g.name):'بدون مجموعة'}</span>${e.c?`<div class="small">اختيارات: ${Object.keys(e.c).map(q=>'سؤال '+esc(q)+': '+('ABCD'[e.c[q]]||'?')+(TQ[q]&&TQ[q].a===e.c[q]?' ✔':' ✖')).join(' ، ')}</div>`:''}${e.text?`<div style="white-space:pre-wrap;margin:6px 0">${esc(e.text)}</div>`:''}${img?`<img src="${img}" alt="صورة الحل" data-zoom="${img}">`:''}<div class="row" style="margin-top:6px"><button class="btn g" data-aw="${esc(key)}" data-v="10">✔ صحيحة +10</button><button class="btn y" data-aw="${esc(key)}" data-v="20">⭐ مميزة +20</button><button class="btn w" data-aw="${esc(key)}" data-v="0">✖ 0</button></div><div class="small">النقاط: 5 للمشاركة + ${aw}${mcqBonus(e)?' + '+mcqBonus(e)+' للاختيارات الصحيحة':''}</div></div>`}).join('')}</div>`:'<p class="big">لم تصل حلول بعد… ⏳</p>';
+ openModal(`<div class="row" style="justify-content:space-between"><h2 style="margin:0">📥 ${esc(ACTS[act])}</h2><button class="btn k" data-close>إغلاق ✖</button></div>${netState!=='live'?'<p class="small">جارٍ الاتصال لاستقبال الحلول…</p>':''}${body}`);
+ $('#mbox').querySelectorAll('[data-aw]').forEach(b=>b.onclick=()=>{board.awards[b.dataset.aw]=+b.dataset.v;saveBoard();openSubs(act)});
+ $('#mbox').querySelectorAll('[data-zoom]').forEach(i=>i.onclick=()=>openModal(`<img src="${i.dataset.zoom}" style="width:100%;border-radius:16px"><div style="text-align:center;margin-top:10px"><button class="btn k" id="backsubs">رجوع</button></div>`)||($('#backsubs').onclick=()=>openSubs(act)))}
+
+/* ===================== الإعدادات ===================== */
+function openSettings(){const g=board.groups;
+ openModal(`<div class="row" style="justify-content:space-between"><h2 style="margin:0">⚙️ المجموعات والإعدادات</h2><button class="btn k" data-close>إغلاق ✖</button></div>
+ <div class="grid2"><div class="box"><h3>👭 المجموعات</h3><div id="glist">${g.map((x,i)=>`<div class="row" style="margin:6px 0"><input type="color" value="${esc(x.color)}" data-gc="${i}" style="width:54px;height:44px;border:0"><input class="inp" value="${esc(x.name)}" data-gn="${i}" style="flex:1"><button class="btn w" data-gd="${i}" aria-label="حذف">🗑️</button></div>`).join('')||'<p class="small">لا توجد مجموعات.</p>'}</div>
+ <div class="row"><input class="inp" id="newg" placeholder="اسم مجموعة جديدة" style="flex:1"><button class="btn g" id="addg">➕ إضافة</button></div></div>
+ <div class="box"><h3>🔄 إعادة الضبط</h3><div class="row"><button class="btn o" id="zero">تصفير لوحة الصدارة</button><button class="btn p" id="newl">بدء درس جديد</button></div><p class="small">«تصفير» يجعل نقاط كل المجموعات صفرًا. «درس جديد» يصفّر النقاط ويخفي حلول الطالبات السابقة.</p><div id="confirm"></div></div>
+ <div class="box b" style="grid-column:1/-1"><h3>📱 دخول الطالبات</h3><p style="margin:0">رمز الحصة الحالية: <b dir="ltr">${esc(SESS)}</b> — الطالبات المتصلات: <b>${joinKit?joinKit.count():0}</b></p><p class="small">الطالبة تمسح باركود الدخول (زر 📱 في الأعلى)، تكتب اسمها وتختار مجموعتها، وتنتظر حتى تصلين إلى نشاط فيظهر على جوالها. «بدء درس جديد» يغيّر رمز الحصة.</p><button class="btn p" id="openjoin">📱 عرض باركود الدخول</button></div></div>`);
+ const m=$('#mbox');
+ m.querySelectorAll('[data-gn]').forEach(i=>i.onchange=()=>{g[+i.dataset.gn].name=i.value.trim()||'مجموعة';saveBoard()});
+ m.querySelectorAll('[data-gc]').forEach(i=>i.onchange=()=>{g[+i.dataset.gc].color=i.value;saveBoard()});
+ m.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{g.splice(+b.dataset.gd,1);saveBoard();openSettings()});
+ $('#addg').onclick=()=>{const n=$('#newg').value.trim();if(!n)return;g.push({id:'g'+Date.now().toString(36),name:n,color:COLORS[g.length%COLORS.length]});saveBoard();openSettings()};
+ const ask=(msg,fn)=>{$('#confirm').innerHTML=`<div class="box p" style="margin-top:8px">${msg}<div class="row"><button class="btn p" id="yes">نعم</button><button class="btn w" id="no">إلغاء</button></div></div>`;$('#yes').onclick=()=>{fn();saveBoard();$('#confirm').innerHTML='';toast('تم ✔')};$('#no').onclick=()=>$('#confirm').innerHTML=''};
+ $('#zero').onclick=()=>ask('تصفير نقاط جميع المجموعات؟',()=>{board.manual={};board.awards={};board.pointsFrom=Date.now()});
+ $('#newl').onclick=()=>ask('بدء درس جديد: تصفير النقاط وتغيير رمز الحصة والباركودات؟',()=>{board.manual={};board.awards={};board.pointsFrom=board.subsFrom=Date.now();newSession()});
+ $('#openjoin').onclick=()=>{closeModal();joinKit&&joinKit.open()}}
+
+
+function vizLink(s){return BASE+'?v='+s.id}
+function vizCard(root,s){const box=document.createElement('div');box.className='vizq';const l=vizLink(s);
+ box.innerHTML=ONLINE?`<div class="qr" title="تكبير">${qrSvg(l)}</div><div><b>📱 جرّبي العرض على جوالك</b><div class="small">امسحي الباركود واسحبي الرؤوس بنفسكِ</div></div>`:`<div class="small">📱 افتحي الدرس من رابطه على الإنترنت ليظهر باركود العرض</div>`;
+ root.prepend(box);const q=box.querySelector('.qr');if(q)q.onclick=()=>openModal(`<div style="text-align:center"><h2>📱 ${esc(s.t)}</h2><div class="qr" style="max-width:340px;margin:auto">${qrSvg(l)}</div><button class="btn k" data-close>إغلاق</button></div>`,true)}
+function renderView(id){const i=SL.findIndex(x=>x.id===id&&x.viz);if(i<0){$('#app').innerHTML='<div class="join"><h1>العرض غير موجود</h1></div>';return}const s=SL[i];cur=-2;
+ $('#app').innerHTML=`<div class="top"><span class="t">📱 ${esc(s.t)}</span></div><div class="wrap"><section class="slide" id="slide" style="min-height:0">${s.h}</section></div>`;
+ const root=$('#slide');wireMcq(root);wireCommon(root);try{s.init&&s.init()}catch(e){console.error(e)}}
+/* ===================== الشبكة: ntfy (بدون حساب) ===================== */
+function newSession(){SESS=rid(6);try{localStorage.setItem('te.sess',SESS)}catch(e){}lastG='';listen();pubGroups();if(cur>=0)go(cur)}
+let lastG='';
+function pubGroups(){if(!ONLINE||STU)return;const g=JSON.stringify(board.groups.map(x=>({id:x.id,name:x.name})));if(g===lastG)return;lastG=g;
+ fetch(NTFY+TOPIC(SESS)+'-g?message='+encodeURIComponent('G:'+b64e(g)),{method:'POST'}).then(r=>{if(!r.ok)lastG=''}).catch(()=>{lastG=''})}
+let es=null;const raw=new Map();
+function listen(){if(!ONLINE)return;if(es)es.close();raw.clear();subs=[];netState='off';
+ es=new EventSource(NTFY+TOPIC(SESS)+'/sse?since=all');
+ es.onopen=()=>{netState='live';refresh()};es.onerror=()=>{netState='retry';refresh()};
+ es.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(x){return}
+  if(o.event!=='message'||raw.has(o.id)||typeof o.message!=='string'||o.message.indexOf('MD:')!==0)return;
+  let m;try{m=JSON.parse(b64d(o.message.slice(3)))}catch(x){return}
+  if(!m||m.s!==SESS||!ACTS[m.a]||typeof m.d!=='string'||!/^[A-Za-z0-9]{4,24}$/.test(m.d))return;
+  const url=o.attachment&&typeof o.attachment.url==='string'&&o.attachment.url.indexOf('https://ntfy.sh/')===0?o.attachment.url:'';
+  const c={};if(m.c&&typeof m.c==='object')for(const q in m.c){if(TQ[q]&&Number.isInteger(m.c[q]))c[q]=m.c[q]}
+  raw.set(o.id,{a:m.a,d:m.d,n:String(m.n||'طالبة').slice(0,40),g:String(m.g||'').slice(0,40),txt:String(m.txt||'').slice(0,700),c:Object.keys(c).length?c:null,img:url,ts:(+o.time||0)*1000});
+  clearTimeout(listen.h);listen.h=setTimeout(rebuild,150)}}
+function rebuild(){const by={};[...raw.values()].sort((a,b)=>a.ts-b.ts).forEach(m=>{const x=by[m.d]||(by[m.d]={uid:m.d,name:m.n,ans:{}});x.name=m.n;x.ans[m.a]={name:m.n,group:m.g,text:m.txt,img:m.img,c:m.c,ts:m.ts}});subs=Object.values(by);
+ if(!$('#modal').classList.contains('on'))refresh()}
+const sleep=ms=>new Promise(z=>setTimeout(z,ms));
+async function sendSub(S,body,blob){const url=NTFY+TOPIC(S)+'?message='+encodeURIComponent('MD:'+b64e(JSON.stringify(body)))+(blob?'&filename=hal.jpg':'');
+ for(let tr=0;tr<6;tr++){try{const r=await fetch(url,{method:'POST',body:blob||undefined});if(r.ok)return true;
+  if(r.status===429){await sleep(Math.min((+r.headers.get('Retry-After')||5)*1000,15000)+Math.random()*2000);continue}if(r.status<500)return false}catch(e){}await sleep(1500+tr*1000)}return false}
+async function compress(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
+ for(let t=0;t<6;t++){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  for(const q of [.72,.6,.5]){const d=c.toDataURL('image/jpeg',q);if(d.length<850000)return d}sc*=.75}throw new Error('big')}finally{URL.revokeObjectURL(url)}}
+const toBlob=d=>{const bin=atob(d.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:'text/plain'})};
+
+/* ===================== صفحة الطالبة ===================== */
+const STRIP='.rv,.reveal,.strat,.timer,.steps,.vizq,.fb,.lsnout';
+async function loadGroups(S){try{const r=await fetch(NTFY+TOPIC(S)+'-g/json?poll=1&since=all');const t=await r.text();let g=[];
+ t.trim().split('\n').forEach(l=>{try{const o=JSON.parse(l);if(o.event==='message'&&typeof o.message==='string'&&o.message.indexOf('G:')===0){const v=JSON.parse(b64d(o.message.slice(2)));if(Array.isArray(v))g=v}}catch(e){}});
+ return g.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string').slice(0,20)}catch(e){return[]}}
+function stuAct(act,S,target,joined){const s=SL.find(x=>x.act===act);const host=target||$('#app');
+ if(!s||!S){host.innerHTML='<div class="join"><div class="slide" style="min-height:0"><h2>امسحي الباركود من شاشة المعلمة</h2></div></div>';return}
+ let dev=null;try{dev=localStorage.getItem('ip.dev')}catch(e){}if(!dev){dev=rid(10);try{localStorage.setItem('ip.dev',dev)}catch(e){}}
+ const sentKey='ip.sent.'+S+'.'+act;let photo=null,picks={};
+ const wrap=document.createElement('div');wrap.className='join';
+ wrap.innerHTML=`<div class="slide" style="min-height:0;padding:16px"><div class="stuq">${s.h}</div>
+ <div class="box y" style="margin-top:14px"><h3 style="margin-top:0">✍️ أرسلي حلّك</h3>
+ <label style="display:${joined?'none':'block'}">اسمكِ<input class="inp" id="jn" maxlength="40"></label>
+ <label>مجموعتكِ<select class="inp" id="jg"><option value="">— اختاري —</option></select></label>
+ <label>إجابتكِ<textarea class="inp" id="jt" maxlength="600" placeholder="اكتبي خطوات الحل والإجابة"></textarea></label>
+ <label class="btn w" style="display:flex;align-items:center;justify-content:center;margin:8px 0">📷 صوّري الحل وأرفقيه<input type="file" accept="image/*" id="jf" hidden></label><div id="jprev"></div>
+ <button class="btn p" id="js" style="width:100%;font-size:24px">إرسال ✈️</button><div id="jmsg" class="fb" role="status"></div></div></div>`;
+ host.innerHTML='';host.appendChild(wrap);
+ const q=wrap.querySelector('.stuq');q.querySelectorAll(STRIP).forEach(x=>x.remove());
+ q.querySelectorAll('.nxt').forEach(b=>{const r=b.closest('.row');if(r)r.remove()});
+ q.querySelectorAll('.tgo,.trs').forEach(b=>{const r=b.closest('.row');if(r)r.remove()});
+ q.querySelectorAll('.mcq').forEach(m=>{m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;m.querySelectorAll('button').forEach(x=>x.classList.remove('ok'));b.classList.add('ok');picks[m.dataset.q]=+b.dataset.i})});
+ wireCommon(q);
+ const nm=wrap.querySelector('#jn'),gs=wrap.querySelector('#jg'),msg=wrap.querySelector('#jmsg'),btn=wrap.querySelector('#js');
+ let me={};try{me=JSON.parse(localStorage.getItem('ip.me')||'{}')}catch(e){}
+ nm.value=me.name||(joined&&localStorage.getItem('ip.name')||'')||'';
+ loadGroups(S).then(g=>{g.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;if(me.group===x.id)o.selected=true;gs.appendChild(o)});if(!g.length)gs.closest('label').style.display='none'});
+ try{if(localStorage.getItem(sentKey)){msg.textContent='✔ أرسلتِ حلّك لهذا النشاط. يمكنكِ الإرسال مرة أخرى للتعديل.';msg.style.color='var(--grn)';btn.textContent='إرسال تعديل'}}catch(e){}
+ wrap.querySelector('#jf').onchange=async e=>{const f=e.target.files[0];if(!f)return;msg.textContent='جارٍ تجهيز الصورة…';msg.style.color='';
+  try{photo=await compress(f);wrap.querySelector('#jprev').innerHTML=`<img src="${photo}" alt="صورة الحل" style="width:100%;border-radius:14px">`;msg.textContent=''}catch(x){msg.textContent='تعذّر قراءة الصورة، جرّبي صورة أخرى.'}};
+ btn.onclick=async()=>{const name=(nm.value||'').trim()||(joined?(localStorage.getItem('ip.name')||''):''),txt=wrap.querySelector('#jt').value.trim(),group=gs.value;
+  if(!name){msg.textContent='اكتبي اسمكِ أولًا';msg.style.color='var(--red)';return}
+  if(!txt&&!photo&&!Object.keys(picks).length){msg.textContent='اختاري إجابة أو اكتبي الحل أو أرفقي صورة';msg.style.color='var(--red)';return}
+  try{localStorage.setItem('ip.me',JSON.stringify({name,group}))}catch(e){}
+  btn.disabled=true;btn.textContent='جارٍ الإرسال…';msg.textContent='';
+  const ok=await sendSub(S,{s:S,a:act,d:dev,n:name,g:group,txt,c:Object.keys(picks).length?picks:null},photo?toBlob(photo):null);
+  btn.disabled=false;
+  if(ok){try{localStorage.setItem(sentKey,'1')}catch(e){}msg.textContent='✔ وصل حلّك! اسمكِ ونقاطكِ يظهران الآن على شاشة المعلمة 🌟';msg.style.color='var(--grn)';btn.textContent='إرسال تعديل'}
+  else{msg.textContent='تعذّر الإرسال. تأكدي من الإنترنت ثم اضغطي إرسال مرة أخرى.';msg.style.color='var(--red)';btn.textContent='إرسال ✈️'}}}
+function joinPage(S){$('#app').innerHTML='';const box=document.createElement('div');$('#app').appendChild(box);
+ let dev=null;try{dev=localStorage.getItem('ip.dev')}catch(e){}if(!dev){dev=rid(10);try{localStorage.setItem('ip.dev',dev)}catch(e){}}
+ if(!window.JoinKit){box.innerHTML='<div class="join"><h2>تعذّر التحميل، أعيدي فتح الرابط</h2></div>';return}
+ JoinKit.student({session:S,prefix:'md',topic:TOPIC,title:'متباينة المثلث',shell:()=>box,dev:()=>dev,
+  getName:()=>{try{return localStorage.getItem('ip.name')||''}catch(e){return''}},setName:n=>{try{localStorage.setItem('ip.name',n)}catch(e){}},
+  renderAct:(id,target)=>{if(!ACTS[id])return false;stuAct(id,S,target,true);return true}})}
+
+/* ===================== بدء التشغيل ===================== */
+let joinKit=null,joinBtn=null;
+function route(){const v=Q.get('v'),a=Q.get('a'),j=Q.get('j'),S=(Q.get('s')||'').replace(/[^A-Z0-9]/gi,'').slice(0,12).toUpperCase();
+ if(v)return renderView(v);if(j)return joinPage(S);if(a)return stuAct(a,S,null,false);
+ const h=location.hash||'';if(h.startsWith('#view-'))return renderView(h.slice(6));if(cur<0)renderHome()}
+route();
+if(!STU){listen();pubGroups();
+ if(ONLINE&&window.JoinKit){joinKit=JoinKit.teacher({topic:TOPIC,base:BASE,session:()=>SESS,qr:(el,t)=>{el.innerHTML=qrSvg(t)},label:'📱',
+  mount:b=>{joinBtn=b;b.title='باركود دخول الطالبات وعددهن';b.style.cssText='font:inherit;font-weight:800;font-size:20px;background:#ff2e88;min-height:42px;padding:4px 12px;box-shadow:none';const tp=$('.top');if(tp)tp.insertBefore(b,$('#sett'))},
+  cur:()=>cur>=0&&SL[cur]&&SL[cur].act?SL[cur].act:'',closed:()=>[]})}
+ else if(!ONLINE)toast('افتحي الدرس من رابطه على الإنترنت ليعمل الباركود والإرسال')}
+window.__curSlide=()=>cur;window.__toast=toast;
+function refresh(){if(STU)return;if(cur>=0)renderPanel()}
+}
+
+/* ===================== شريط أدوات الكتابة (مثل زووم) ===================== */
+{
+ const cv=document.getElementById('anno'),ctx=cv.getContext('2d'),tb=document.getElementById('tb');
+ const PAL=['#ff2e88','#ff3b3b','#ff7a00','#ffd000','#00b386','#0091ff','#6c3cff','#1b1740','#ffffff','#8b4513','#00c2e0','#000000'];
+ const SIZES=[3,6,10,16];
+ let tool='mouse',color='#ff2e88',size=6,shape='rect',drawing=null,laser=[],store={},redo={},lastKey='';
+ const key=()=>location.hash.startsWith('#view-')||location.hash.startsWith('#join-')?'x':(typeof window.__curSlide==='function'?String(window.__curSlide()):'h');
+ const list=()=>store[key()]||(store[key()]=[]);
+ function fit(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';ctx.setTransform(d,0,0,d,0,0);draw()}
+ const P=e=>[e.clientX+scrollX,e.clientY+scrollY];
+ function path(o){const sx=scrollX,sy=scrollY;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=o.c;ctx.fillStyle=o.c;ctx.lineWidth=o.w;
+  if(o.t==='hl'){ctx.globalAlpha=.35;ctx.lineWidth=o.w*3}
+  if(o.t==='pen'||o.t==='hl'){ctx.beginPath();o.p.forEach((q,i)=>i?ctx.lineTo(q[0]-sx,q[1]-sy):ctx.moveTo(q[0]-sx,q[1]-sy));if(o.p.length===1)ctx.lineTo(o.p[0][0]-sx+.1,o.p[0][1]-sy);ctx.stroke()}
+  else if(o.t==='shape'){const [a,b]=o.p,x1=a[0]-sx,y1=a[1]-sy,x2=b[0]-sx,y2=b[1]-sy;ctx.beginPath();
+   if(o.s==='rect')ctx.rect(x1,y1,x2-x1,y2-y1);
+   else if(o.s==='ellipse')ctx.ellipse((x1+x2)/2,(y1+y2)/2,Math.abs(x2-x1)/2,Math.abs(y2-y1)/2,0,0,7);
+   else if(o.s==='tri'){ctx.moveTo((x1+x2)/2,y1);ctx.lineTo(x2,y2);ctx.lineTo(x1,y2);ctx.closePath()}
+   else{ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);if(o.s==='arrow'){const an=Math.atan2(y2-y1,x2-x1),h=10+o.w*2;ctx.moveTo(x2,y2);ctx.lineTo(x2-h*Math.cos(an-.45),y2-h*Math.sin(an-.45));ctx.moveTo(x2,y2);ctx.lineTo(x2-h*Math.cos(an+.45),y2-h*Math.sin(an+.45))}}
+   ctx.stroke()}
+  else if(o.t==='text'){ctx.font=`800 ${14+o.w*3}px Tajawal,sans-serif`;ctx.textBaseline='top';ctx.direction='rtl';ctx.textAlign='right';o.v.split('\n').forEach((l,i)=>ctx.fillText(l,o.p[0][0]-sx,o.p[0][1]-sy+i*(18+o.w*3)))}
+  else if(o.t==='spot'){ctx.font=`900 ${30+o.w*4}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.v,o.p[0][0]-sx,o.p[0][1]-sy)}
+  ctx.restore()}
+ function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);list().forEach(path);if(drawing)path(drawing);
+  const now=performance.now();laser=laser.filter(q=>now-q[2]<700);
+  if(laser.length){ctx.save();ctx.lineCap='round';for(let i=1;i<laser.length;i++){const a=laser[i-1],b=laser[i],al=1-(now-b[2])/700;ctx.strokeStyle=`rgba(255,40,40,${al})`;ctx.lineWidth=8*al+2;ctx.beginPath();ctx.moveTo(a[0]-scrollX,a[1]-scrollY);ctx.lineTo(b[0]-scrollX,b[1]-scrollY);ctx.stroke()}
+   const l=laser[laser.length-1];ctx.fillStyle='#ff2020';ctx.shadowColor='#ff2020';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(l[0]-scrollX,l[1]-scrollY,8,0,7);ctx.fill();ctx.restore();requestAnimationFrame(draw)}}
+ const near=(o,x,y)=>{const r=14+(o.w||0);if(o.t==='text'||o.t==='spot'){const q=o.p[0];return Math.abs(q[0]-x)<200&&Math.abs(q[1]-y)<50}
+  const pts=o.t==='shape'?[o.p[0],o.p[1],[o.p[0][0],o.p[1][1]],[o.p[1][0],o.p[0][1]],[(o.p[0][0]+o.p[1][0])/2,(o.p[0][1]+o.p[1][1])/2]]:o.p;
+  for(let i=0;i<pts.length;i++){if(Math.hypot(pts[i][0]-x,pts[i][1]-y)<r)return true;if(i&&o.t!=='shape'){const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/L));if(Math.hypot(a[0]+dx*t-x,a[1]+dy*t-y)<r)return true}}return false};
+ function push(o){list().push(o);redo[key()]=[];draw()}
+ cv.addEventListener('pointerdown',e=>{const [x,y]=P(e);cv.setPointerCapture(e.pointerId);
+  if(tool==='pen'||tool==='hl')drawing={t:tool,c:color,w:size,p:[[x,y]]};
+  else if(tool==='shape')drawing={t:'shape',s:shape,c:color,w:size,p:[[x,y],[x,y]]};
+  else if(tool==='eraser'){const l=list();for(let i=l.length-1;i>=0;i--)if(near(l[i],x,y)){redoPush(l.splice(i,1)[0],true);break}draw()}
+  else if(tool==='laser'){laser.push([x,y,performance.now()]);draw()}
+  else if(tool==='spot'){const o={t:'spot',v:'✔',c:color,w:size,p:[[x,y]]};push(o);undoLog.push({k:key(),o})}
+  else if(tool==='text'){const ta=document.createElement('textarea');ta.className='annotxt';ta.style.left=Math.max(8,e.clientX-200)+'px';ta.style.top=(e.clientY-10)+'px';ta.style.color=color;ta.dir='rtl';ta.rows=1;document.body.appendChild(ta);setTimeout(()=>ta.focus(),0);
+   const done=()=>{const v=ta.value.trim(),r=ta.getBoundingClientRect();ta.remove();if(v){const o={t:'text',v,c:color,w:size,p:[[r.right-10+scrollX,r.top+4+scrollY]]};push(o);undoLog.push({k:key(),o})}};
+   ta.addEventListener('blur',done);ta.addEventListener('keydown',k=>{if(k.key==='Enter'&&!k.shiftKey){k.preventDefault();ta.blur()}if(k.key==='Escape'){ta.value='';ta.blur()}})}
+ });
+ function redoPush(o,erased){/* erase is undoable */list().__er=(list().__er||[]);(redo[key()]=redo[key()]||[]);undoLog.push({k:key(),o,erased:true})}
+ const undoLog=[];
+ cv.addEventListener('pointermove',e=>{const [x,y]=P(e);
+  if(tool==='laser'&&(e.buttons||e.pointerType==='mouse')){laser.push([x,y,performance.now()]);if(laser.length===1||laser.length>60)laser=laser.slice(-60);draw();return}
+  if(!drawing)return;if(drawing.t==='shape')drawing.p[1]=[x,y];else drawing.p.push([x,y]);draw()});
+ cv.addEventListener('pointerup',()=>{if(drawing){const o=drawing;drawing=null;if(o.t==='shape'&&Math.hypot(o.p[1][0]-o.p[0][0],o.p[1][1]-o.p[0][1])<4){draw();return}push(o);undoLog.push({k:key(),o})}});
+ function undo(){const k=key();for(let i=undoLog.length-1;i>=0;i--){const u=undoLog[i];if(u.k!==k)continue;undoLog.splice(i,1);const l=list();
+   if(u.erased)l.push(u.o);else{const j=l.lastIndexOf(u.o);if(j>=0)l.splice(j,1)}(redo[k]=redo[k]||[]).push(u);draw();return}
+  const l=list();if(l.length){const o=l.pop();(redo[k]=redo[k]||[]).push({k,o});draw()}}
+ function redoF(){const k=key(),r=redo[k]||[];const u=r.pop();if(!u)return;const l=list();if(u.erased){const j=l.lastIndexOf(u.o);if(j>=0)l.splice(j,1)}else l.push(u.o);undoLog.push(u);draw()}
+ function setTool(t){tool=t;tb.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('sel',b.dataset.tool===t));cv.classList.toggle('on',t!=='mouse');
+  cv.style.cursor={pen:'crosshair',hl:'crosshair',shape:'crosshair',text:'text',eraser:'cell',laser:'none',spot:'pointer'}[t]||'default';closePops()}
+ const popc=document.getElementById('popc'),pops=document.getElementById('pops');
+ function closePops(){popc.classList.remove('on');pops.classList.remove('on')}
+ function place(pop,btn){const r=btn.getBoundingClientRect();pop.style.left=(r.right+8)+'px';pop.style.top=Math.max(8,Math.min(innerHeight-pop.offsetHeight-8,r.top))+'px'}
+ function renderPops(){popc.innerHTML=PAL.map(c=>`<button data-c="${c}" class="${c===color?'sel':''}" style="background:${c}" aria-label="لون"></button>`).join('')+SIZES.map(w=>`<button data-w="${w}" class="${w===size?'sel':''}" aria-label="سمك"><span style="width:${w+4}px;height:${w+4}px;border-radius:50%;background:${color};display:block"></span></button>`).join('');
+  pops.innerHTML=[['rect','⬜'],['ellipse','⭕'],['tri','🔺'],['line','／'],['arrow','➚']].map(([k,i])=>`<button data-s="${k}" class="${k===shape?'sel':''}">${i}</button>`).join('');
+  document.getElementById('tbcur').style.background=color}
+ popc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)color=b.dataset.c;if(b.dataset.w)size=+b.dataset.w;renderPops();if(tool==='mouse')setTool('pen');closePops()};
+ pops.onclick=e=>{const b=e.target.closest('button');if(!b)return;shape=b.dataset.s;document.getElementById('tbshape').textContent={rect:'⬜',ellipse:'⭕',tri:'🔺',line:'／',arrow:'➚'}[shape];renderPops();setTool('shape')};
+ tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='tbshape'){setTool('shape');renderPops();pops.classList.add('on');popc.classList.remove('on');place(pops,b);return}
+  if(b.dataset.tool){setTool(b.dataset.tool);return}
+  if(b.id==='tbcolor'){renderPops();const on=!popc.classList.contains('on');closePops();if(on){popc.classList.add('on');place(popc,b)}return}
+  if(b.id==='tbundo')undo();if(b.id==='tbredo')redoF();
+  if(b.id==='tbclear'){const l=list();if(l.length){l.forEach(o=>undoLog.push({k:key(),o,erased:true}));store[key()]=[];draw();(window.__toast||(()=>{}))('مُسحت الكتابة — ↶ للتراجع')}}
+  if(b.id==='tbmin'){tb.classList.toggle('min');if(tb.classList.contains('min'))setTool('mouse')}});
+ // سحب الشريط
+ const grip=document.getElementById('tbgrip');let dg=null;
+ grip.addEventListener('pointerdown',e=>{const r=tb.getBoundingClientRect();dg=[e.clientX-r.left,e.clientY-r.top];grip.setPointerCapture(e.pointerId)});
+ grip.addEventListener('pointermove',e=>{if(!dg)return;tb.style.left=Math.max(0,Math.min(innerWidth-70,e.clientX-dg[0]))+'px';tb.style.top=Math.max(0,Math.min(innerHeight-80,e.clientY-dg[1]))+'px';closePops()});
+ grip.addEventListener('pointerup',()=>dg=null);
+ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='Escape'&&tool!=='mouse'){setTool('mouse');e.stopImmediatePropagation()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redoF():undo()}},true);
+ addEventListener('resize',fit);addEventListener('scroll',()=>draw(),{passive:true});
+ // إعادة الرسم عند تغيير الشريحة
+ new MutationObserver(()=>{const k=key();if(k!==lastKey){lastKey=k;drawing=null;draw()}}).observe(document.getElementById('app'),{childList:true});
+ // إخفاء الشريط في صفحات الطالبات
+ const vis=()=>{const st=/[?&](j|a|v)=/.test(location.search);tb.style.display=st?'none':'';if(st)setTool('mouse')};addEventListener('hashchange',vis);vis();
+ renderPops();fit();
+}
+</script>
+</body>
+</html>
