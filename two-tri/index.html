@@ -278,7 +278,7 @@ const ix=(a,b,c,d)=>{const d1=[b[0]-a[0],b[1]-a[1]],d2=[d[0]-c[0],d[1]-c[1]],den
 function G(o){
  const P=o.P,ks=Object.keys(P),cx=ks.reduce((s,k)=>s+P[k][0],0)/ks.length,cy=ks.reduce((s,k)=>s+P[k][1],0)/ks.length;
  const tx=(x,y,t,st='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" direction="ltr" style="${st}">${t}</text>`;
- const vb=o.vb.split(' ').map(Number);let s=`<svg class="fig" viewBox="${vb[0]-24} ${vb[1]-24} ${vb[2]+48} ${vb[3]+48}" role="img" aria-label="شكل" style="${o.st||''}">`;
+ const vb=o.vb.split(' ').map(Number);let s=`<svg class="fig" viewBox="${vb[0]-34} ${vb[1]-36} ${vb[2]+68} ${vb[3]+66}" role="img" aria-label="شكل" style="${o.st||''}">`;
  (o.fill||[]).forEach(([pts,c])=>{s+=`<polygon points="${pts.split('').map(k=>P[k].join(',')).join(' ')}" fill="${c}"/>`});
  s+=hlUnder(o,P);
  (o.seg||[]).forEach(x=>{const [ab,c,w,d]=typeof x==='string'?[x]:x;const a=P[ab[0]],b=P[ab[1]];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c||'#0091ff'}" stroke-width="${w||4}" stroke-linecap="round" ${d?'stroke-dasharray="9 7"':''}/>`});
@@ -287,52 +287,105 @@ function G(o){
  (o.tick||[]).forEach(([ab,n,c])=>{const a=P[ab[0]],b=P[ab[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy*9,ny=ux*9,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
   for(let t=0;t<n;t++){const o2=(t-(n-1)/2)*7;s+=`<line x1="${mx+ux*o2-nx}" y1="${my+uy*o2-ny}" x2="${mx+ux*o2+nx}" y2="${my+uy*o2+ny}" stroke="${c||'#ff2e88'}" stroke-width="3"/>`}});
  s+=hlOver(o,P);
- (o.side||[]).forEach(([ab,t,d,c])=>{const a=P[ab[0]],b=P[ab[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);s+=tx((a[0]+b[0])/2-dy/L*d,(a[1]+b[1])/2+dx/L*d,t,`font:700 20px 'Times New Roman',serif;fill:${c||'#1b1740'}`)});
+ (o.side||[]).forEach(([ab,t,d,c])=>{const a=P[ab[0]],b=P[ab[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(ab.length>2){const q=P[ab[2]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,nx=-dy/L,ny=dx/L;d=Math.abs(d)*(((q[0]-mx)*nx+(q[1]-my)*ny)>0?-1:1)}s+=tx((a[0]+b[0])/2-dy/L*d,(a[1]+b[1])/2+dx/L*d,t,`font:700 20px 'Times New Roman',serif;fill:${c||'#1b1740'}`)});
  (o.at||[]).forEach(([x,y,t,c,f])=>{s+=tx(x,y,t,`font:${f||"700 19px 'Times New Roman',serif"};fill:${c||'#1b1740'}`)});
  ks.forEach(k=>{if(o.hide&&o.hide.includes(k))return;const p=P[k],off=(o.nm||{})[k];let dx,dy;if(off){dx=off[0];dy=off[1]}else{const vx=p[0]-cx,vy=p[1]-cy,L=Math.hypot(vx,vy)||1;dx=vx/L*20;dy=vy/L*20}s+=tx(p[0]+dx,p[1]+dy,k,"font:italic 700 22px 'Times New Roman',serif")});
  (o.dot||[]).forEach(k=>{s+=`<circle cx="${P[k][0]}" cy="${P[k][1]}" r="5" fill="#1b1740"/>`});
  s+=(o.extra||'')+hlHit(o,P)+'</svg>';return o.hl?hlWrap(o,s):s}
 const deg=d=>d+'°';
-/* نظرية 4.12 */
-const T12=(()=>{const A=[40,165],C=pp(A,130,0),B=pp(A,165,43),F=[260,165],H=pp(F,130,0),Gp=pp(F,165,30);
- return G({vb:'0 0 440 200',P:{A,B,C,F,G:Gp,H},hl:[{v:'A',a:'B',b:'C'},{v:'F',a:'G',b:'H'}],fill:[['ABC','#fff3f8'],['FGH','#eaf7ff']],seg:['AB','AC',['BC','#ff3b3b',7],'FG','FH',['GH','#00a3c4',7]],tick:[['AB',1],['FG',1],['AC',2],['FH',2]],at:[[A[0]+46,A[1]-16,'43°','#ff3b3b'],[F[0]+50,F[1]-12,'30°','#00a3c4']]})})();
-/* نظرية 4.13 */
-const T13=(()=>{const R=[150,95],P=pp(R,110,168),Q=pp(R,115,38),L=[160,230],J=pp(L,110,180),K=pp(L,115,72);
- return G({vb:'0 0 330 270',P:{P,Q,R,J,K,L},hl:[{v:'R',a:'P',b:'Q'},{v:'L',a:'J',b:'K'}],fill:[['PQR','#fff3f8'],['JKL','#eaf7ff']],seg:['PR','RQ',['PQ','#ff3b3b',7],'JL','LK',['JK','#00a3c4',7]],tick:[['PR',1],['JL',1],['RQ',2],['LK',2]],side:[['PQ','12',-16,'#ff3b3b'],['JK','8',-16,'#00a3c4']],nm:{R:[4,22],L:[8,20]}})})();
-/* مثال 1 */
-const FX1a=G({vb:'0 0 340 190',hl:[{v:'Z',a:'W',b:'X'},{v:'Z',a:'Y',b:'X'}],P:{W:[25,25],X:[170,40],Y:[315,22],Z:[170,165]},seg:['WX','XY','WZ','YZ','XZ'],tick:[['WZ',1],['YZ',1]],at:[[150,128,'51°'],[194,128,'55°']]});
-const FX1b=G({vb:'0 0 260 160',hl:[{v:'F',a:'B',b:'C'},{v:'C',a:'D',b:'F'}],P:{B:[45,25],C:[215,25],D:[190,130],F:[20,130]},seg:['BC','CD','DF','FB','FC'],tick:[['FB',1],['CD',1]],side:[['BC','3.6',-16],['FD','3',-16]]});
-/* تحقق 1 */
-const FC1a=G({vb:'0 0 410 185',hl:[{v:'L',a:'J',b:'K'},{v:'P',a:'M',b:'Q'}],P:{J:[25,150],K:[140,25],L:[180,150],M:[225,55],P:[375,40],Q:[320,160]},seg:['JK','KL','LJ','MP','PQ','QM'],side:[['KL','12',-16],['JL','15',-16],['MP','15',-16],['PQ','12',-16]],at:[[160,128,'72°'],[352,70,'61°']]});
-const FC1b=G({vb:'0 0 330 190',hl:[{v:'R',a:'S',b:'T'},{v:'R',a:'V',b:'T'}],P:{R:[30,85],S:[175,40],T:[300,85],V:[150,165]},seg:['RS','ST','TV','VR','RT'],side:[['RS','8',-16],['ST','6',-16],['RV','8',16],['VT','11',16]]});
-/* تأكد 1 ، 2 */
-const FT1=G({vb:'0 0 300 190',hl:[{v:'C',a:'A',b:'B'},{v:'D',a:'G',b:'E'}],P:{A:[60,25],B:[40,160],C:[135,160],D:[165,25],E:[270,25],G:[245,160]},seg:['AB','BC','CA','DE','EG','GD'],side:[['AB','3.2',16],['BC','4',-16],['AC','5',-14],['DE','4',-14],['EG','3',-14],['DG','5',14]]});
-const FT2=G({vb:'0 0 260 220',hl:[{v:'K',a:'J',b:'L'},{v:'L',a:'K',b:'M'}],P:{J:[25,80],K:[175,25],L:[110,160],M:[230,200]},seg:['JK','JL','KL','LM','KM'],side:[['JK','6',-16],['LM','6',16]],at:[[155,58,'47°'],[132,145,'81°']]});
-/* مثال 3 ، تحقق 3 ، تأكد 4 ، 5 */
-const FX3=G({vb:'0 0 330 200',hl:[{v:'H',a:'J',b:'E',n:M('(6<i>x</i> + 15)°')},{v:'H',a:'E',b:'G',n:M('65°')}],P:{E:[175,25],G:[300,95],H:[175,150],J:[30,140]},seg:['JE','EG','GH','HJ','EH'],side:[['JE','11',-16],['EG','9',-16]],tick:[['JH',1],['HG',1]],at:[[200,128,'65°'],[110,178,'(6x + 15)°']]});
-const FC3=(()=>{const a=[25,30],b=[20,160],c=[335,22],d=[305,150],o=ix(a,d,b,c);return G({vb:'0 0 360 185',hl:[{v:'b',a:'a',b:'o',n:M('68°'),sn:M('47')},{v:'c',a:'o',b:'d',n:M('55°'),sn:M('5<i>x</i> + 2')}],P:{a,b,c,d,o},hide:['a','b','c','d','o'],seg:['ad','bc','ab','cd'],tick:[['ab',1],['cd',1]],at:[[95,45,'47'],[100,152,'50'],[235,32,'50'],[250,152,'5x + 2'],[48,122,'68°'],[300,62,'55°']]})})();
-const FT4=G({vb:'0 0 300 220',hl:[{v:'A',a:'B',b:'C',n:M('(2<i>x</i> − 7)°'),sn:M('4')},{v:'A',a:'C',b:'D',n:M('41°'),sn:M('5')}],P:{A:[20,110],B:[150,15],C:[280,110],D:[150,205]},hide:['A','B','C','D'],seg:['AB','BC','CD','DA','AC'],tick:[['AB',1],['AD',1]],side:[['BC','4',-16],['CD','5',-16]],at:[[95,92,'(2x − 7)°'],[70,128,'41°']]});
-const FT5=G({vb:'0 0 300 230',hl:[{v:'T',a:'U',b:'V',n:M('27°'),sn:M('3<i>x</i> − 5')},{v:'T',a:'V',b:'W',n:M('37°'),sn:M('2<i>x</i> + 3')}],P:{T:[265,20],U:[95,60],V:[40,215],W:[250,135]},hide:['T','U','V','W'],seg:['TU','UV','VW','WT','TV'],tick:[['TU',1],['TW',1]],side:[['UV','3x − 5',30],['VW','2x + 3',26]],at:[[214,40,'27°'],[240,60,'37°']]});
-const F25=G({vb:'0 0 300 240',hl:[{v:'T',a:'L',b:'B',n:M('(5<i>x</i> − 14)°'),sn:M('14')},{v:'T',a:'B',b:'R',n:M('46°'),sn:M('15')}],P:{T:[200,35],L:[55,95],B:[110,215],R:[255,150]},hide:['T','L','B','R'],seg:['TL','LB','BR','RT','TB'],side:[['TL','12',-16],['TR','12',-16],['LB','14',16],['BR','15',16]],at:[[175,92,'46°'],[240,18,'(5x − 14)°']],extra:'<path d="M222 26 Q205 40 186 60" fill="none" stroke="#1b1740" stroke-width="2" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1b1740"/></marker></defs>'});
+/* ===== أدوات الإنشاء الدقيق: كل شكل مبني من قياساته الحقيقية ثم يُحجَّم ===== */
+const c3=(A,B,ra,rb,side)=>{const dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy),a=(ra*ra-rb*rb+d*d)/(2*d),h=Math.sqrt(Math.max(0,ra*ra-a*a)),mx=A[0]+a*dx/d,my=A[1]+a*dy/d;return [mx-side*h*dy/d,my+side*h*dx/d]};
+const pa=(P,len,deg)=>[P[0]+len*Math.cos(deg*Math.PI/180),P[1]-len*Math.sin(deg*Math.PI/180)];
+function fit(P,w,h){const ks=Object.keys(P),xs=ks.map(k=>P[k][0]),ys=ks.map(k=>P[k][1]),x0=Math.min(...xs),y0=Math.min(...ys),bw=Math.max(...xs)-x0||1,bh=Math.max(...ys)-y0||1,sc=Math.min(w/bw,h/bh),ox=(w-bw*sc)/2,oy=(h-bh*sc)/2;
+ const Q={};ks.forEach(k=>Q[k]=[+(ox+(P[k][0]-x0)*sc).toFixed(1),+(oy+(P[k][1]-y0)*sc).toFixed(1)]);return Q}
+/* موضع نص الزاوية على منصّفها */
+const angAt=(P,v,a,b,r,t,c)=>{const V=P[v],A=P[a],B=P[b],u1=[A[0]-V[0],A[1]-V[1]],u2=[B[0]-V[0],B[1]-V[1]],l1=Math.hypot(...u1),l2=Math.hypot(...u2),m=[u1[0]/l1+u2[0]/l2,u1[1]/l1+u2[1]/l2],lm=Math.hypot(...m)||1;return [V[0]+m[0]/lm*r,V[1]+m[1]/lm*r,t,c]};
+const arcOf=(v,a,b,r,c)=>[v,a,b,r,c||'#1b1740'];
+
+/* نظرية 4.12: AB=FG ، AC=FH ، ∠A=43° ، ∠F=30° */
+const T12=(()=>{const A=[0,0],C=[130,0],B=pa(A,165,43),F=[230,0],H=[360,0],Gp=pa(F,165,30),P=fit({A,B,C,F,G:Gp,H},440,170);
+ return G({vb:'0 0 440 170',P,hl:[{v:'A',a:'B',b:'C'},{v:'F',a:'G',b:'H'}],fill:[['ABC','#fff3f8'],['FGH','#eaf7ff']],seg:['AB','AC',['BC','#ff3b3b',7],'FG','FH',['GH','#00a3c4',7]],tick:[['AB',1],['FG',1],['AC',2],['FH',2]],arc:[arcOf('A','B','C',30,'#ff3b3b'),arcOf('F','G','H',30,'#00a3c4')],at:[angAt(P,'A','B','C',54,'43°','#ff3b3b'),angAt(P,'F','G','H',56,'30°','#00a3c4')]})})();
+/* نظرية 4.13: PR=JL=5 ، RQ=LK=8 ، PQ=12 ، JK=8 */
+const T13=(()=>{const R=[0,0],P=[-5,0],Q=c3(P,R,12,8,-1),L=[14,0],J=[9,0],K=c3(J,L,8,8,-1);const S=fit({P,Q,R,J,K,L},330,150);
+ return G({vb:'0 0 330 150',P:S,hl:[{v:'R',a:'P',b:'Q'},{v:'L',a:'J',b:'K'}],fill:[['PQR','#fff3f8'],['JKL','#eaf7ff']],seg:['PR','RQ',['PQ','#ff3b3b',7],'JL','LK',['JK','#00a3c4',7]],tick:[['PR',1],['JL',1],['RQ',2],['LK',2]],side:[['PQR','12',16,'#ff3b3b'],['JKL','8',16,'#00a3c4']],nm:{R:[0,22],L:[0,22],P:[-16,8],J:[-16,8]}})})();
+/* مثال 1a: ZW=ZY ، ∠WZX=51° ، ∠YZX=55° */
+const FX1a=(()=>{const Z=[0,0],X=[0,-125],W=pa(Z,190,90+51),Y=pa(Z,190,90-55),P=fit({W,X,Y,Z},320,170);
+ return G({vb:'0 0 320 170',P,hl:[{v:'Z',a:'W',b:'X'},{v:'Z',a:'Y',b:'X'}],seg:['WX','XY','WZ','YZ','XZ'],tick:[['WZ',1],['YZ',1]],arc:[arcOf('Z','W','X',26),arcOf('Z','X','Y',34)],at:[angAt(P,'Z','W','X',48,'51°'),angAt(P,'Z','X','Y',52,'55°')]})})();
+/* مثال 1b: BF=DC=2 ، FC مشترك=4.4 ، BC=3.6 ، FD=3 */
+const FX1b=(()=>{const F=[0,0],C=pa(F,4.4,25),B=c3(F,C,2,3.6,-1),D=c3(F,C,3,2,1),P=fit({B,C,D,F},260,140);
+ return G({vb:'0 0 260 140',P,hl:[{v:'F',a:'B',b:'C'},{v:'C',a:'D',b:'F'}],seg:['BC','CD','DF','FB','FC'],tick:[['FB',1],['CD',1]],side:[['BCF','3.6',16],['FDC','3',16]]})})();
+/* تحقق 1A: KL=12 ، JL=15 ، ∠L=72° | MP=15 ، PQ=12 ، ∠P=61° */
+const FC1a=(()=>{const L=[0,0],J=[-15,0],K=pa(L,12,108),Pp=[24,-12],M=pa(Pp,15,185),Q=pa(Pp,12,185+61),P=fit({J,K,L,M,P:Pp,Q},410,170);
+ return G({vb:'0 0 410 170',P,hl:[{v:'L',a:'J',b:'K'},{v:'P',a:'M',b:'Q'}],seg:['JK','KL','LJ','MP','PQ','QM'],side:[['KLJ','12',16],['JLK','15',16],['MPQ','15',16],['PQM','12',16]],arc:[arcOf('L','J','K',24),arcOf('P','M','Q',24)],at:[angAt(P,'L','J','K',44,'72°'),angAt(P,'P','M','Q',44,'61°')]})})();
+/* تحقق 1B: RS=RV=8 ، ST=6 ، VT=11 ، RT مشترك=12 */
+const FC1b=(()=>{const R=[0,0],T=[12,0],S=c3(R,T,8,6,-1),V=c3(R,T,8,11,1),P=fit({R,S,T,V},320,175);
+ return G({vb:'0 0 320 175',P,hl:[{v:'R',a:'S',b:'T'},{v:'R',a:'V',b:'T'}],seg:['RS','ST','TV','VR','RT'],side:[['RST','8',16],['STR','6',16],['RVT','8',16],['VTR','11',16]]})})();
+/* تأكد 1: AB=3.2 ، BC=4 ، AC=5 | DE=4 ، EG=3 ، DG=5 */
+const FT1=(()=>{const B=[0,0],C=[4,0],A=c3(B,C,3.2,5,-1),D=[5.5,A[1]],E=[9.5,A[1]],Gp=c3(D,E,5,3,1),P=fit({A,B,C,D,E,G:Gp},300,170);
+ return G({vb:'0 0 300 170',P,hl:[{v:'C',a:'A',b:'B'},{v:'D',a:'G',b:'E'}],seg:['AB','BC','CA','DE','EG','GD'],side:[['ABC','3.2',18],['BCA','4',16],['ACB','5',14],['DEG','4',14],['EGD','3',14],['DGE','5',14]]})})();
+/* تأكد 2: JK=LM=6 ، KL مشترك=7 ، ∠JKL=47° ، ∠KLM=81° */
+const FT2=(()=>{const K=[0,0],L=pa(K,7,-118),J=pa(K,6,-118-47),M=pa(L,6,62-81),P=fit({J,K,L,M},250,210);
+ return G({vb:'0 0 250 210',P,hl:[{v:'K',a:'J',b:'L'},{v:'L',a:'K',b:'M'}],seg:['JK','JL','KL','LM','KM'],side:[['JKL','6',16],['LMK','6',16]],arc:[arcOf('K','J','L',26),arcOf('L','K','M',26)],at:[angAt(P,'K','J','L',48,'47°'),angAt(P,'L','K','M',46,'81°')]})})();
+/* مثال 3: JH=HG=6 ، EH≈9.7 ، ∠EHG=65° ⇒ EG=9 ، JE=11 */
+const FX3=(()=>{const H=[0,0],E=[0,-9.71],Gp=pa(H,6,90-65),J=c3(H,E,6,11,-1),P=fit({E,G:Gp,H,J},320,170);
+ return G({vb:'0 0 320 170',P,hl:[{v:'H',a:'J',b:'E',n:M('(6<i>x</i> + 15)°')},{v:'H',a:'E',b:'G',n:M('65°')}],seg:['JE','EG','GH','HJ','EH'],side:[['JEH','11',16],['EGH','9',16]],tick:[['JH',1],['HG',1]],arc:[arcOf('H','E','G',24),['H','J','E',30,'#1b1740']],at:[angAt(P,'H','E','G',44,'65°'),angAt(P,'H','J','E',58,'(6x + 15)°')],extra:''})})();
+/* تحقق 3 (فراشة): الضلعان 50 والضلعان المعلّمان متطابقان ، 68° يقابلها 47 ، 55° يقابلها 5x+2 */
+const FC3=(()=>{const b=[0,0],o=pa(b,50,22),t=47*Math.sin(31.6*Math.PI/180)/Math.sin(68*Math.PI/180),a=pa(b,t,90),c=pa(o,50,22),d=pa(o,41,Math.atan2(-(o[1]-a[1]),o[0]-a[0])*180/Math.PI),P=fit({a,b,c,d,o},340,160);
+ return G({vb:'0 0 340 160',P,hide:['a','b','c','d','o'],hl:[{v:'b',a:'a',b:'o',n:M('68°'),sn:M('47')},{v:'c',a:'o',b:'d',n:M('55°'),sn:M('5<i>x</i> + 2')}],seg:['ad','bc','ab','cd'],tick:[['ab',1],['cd',1]],side:[['aob','47',16],['boa','50',16],['ocd','50',16],['odc','5x + 2',18]],arc:[arcOf('b','a','o',24),arcOf('c','o','d',24)],at:[angAt(P,'b','a','o',44,'68°'),angAt(P,'c','o','d',44,'55°')]})})();
+/* تأكد 4: AB=AD=4.5 ، AC=7.43 ، ∠CAD=41° ⇒ CD=5 ، BC=4 */
+const FT4=(()=>{const A=[0,0],C=[7.43,0],B=c3(A,C,4.5,4,-1),D=c3(A,C,4.5,5,1),P=fit({A,B,C,D},300,200);
+ return G({vb:'0 0 300 200',P,hide:['A','B','C','D'],hl:[{v:'A',a:'B',b:'C',n:M('(2<i>x</i> − 7)°'),sn:M('4')},{v:'A',a:'C',b:'D',n:M('41°'),sn:M('5')}],seg:['AB','BC','CD','DA','AC'],tick:[['AB',1],['AD',1]],side:[['BCA','4',16],['CDA','5',16]],at:[angAt(P,'A','B','C',78,'(2x − 7)°'),angAt(P,'A','C','D',62,'41°')]})})();
+/* تأكد 5: TU=TW=4 ، TV=8 ، ∠UTV=27° ، ∠VTW=37° */
+const FT5=(()=>{const T=[0,0],V=pa(T,8,235),U=pa(T,4,235-27),W=pa(T,4,235+37),P=fit({T,U,V,W},260,220);
+ return G({vb:'0 0 260 220',P,hide:['T','U','V','W'],hl:[{v:'T',a:'U',b:'V',n:M('27°'),sn:M('3<i>x</i> − 5')},{v:'T',a:'V',b:'W',n:M('37°'),sn:M('2<i>x</i> + 3')}],seg:['TU','UV','VW','WT','TV'],tick:[['TU',1],['TW',1]],side:[['UVT','3x − 5',32],['VWT','2x + 3',32]],at:[angAt(P,'T','U','V',62,'27°'),angAt(P,'T','V','W',58,'37°')]})})();
+/* تدريب على اختبار 25: TL=TR=12 ، TB≈20.6 ، ∠BTR=46° ⇒ BR=15 ، LB=14 */
+const F25=(()=>{const T=[0,0],B=pa(T,20.6,250),R=pa(T,12,250+46),L=c3(T,B,12,14,1),P=fit({T,L,B,R},280,220);
+ return G({vb:'0 0 280 220',P,hide:['T','L','B','R'],hl:[{v:'T',a:'L',b:'B',n:M('(5<i>x</i> − 14)°'),sn:M('14')},{v:'T',a:'B',b:'R',n:M('46°'),sn:M('15')}],seg:['TL','LB','BR','RT','TB'],side:[['TLB','12',16],['TRB','12',16],['LBT','14',16],['BRT','15',16]],at:[angAt(P,'T','B','R',58,'46°'),[P.T[0]-30,P.T[1]-22,'(5x − 14)°']]})})();
 /* الحصة الثانية */
-const FX4=G({vb:'0 0 260 210',hl:[{v:'A',a:'E',b:'D'},{v:'A',a:'E',b:'B'}],P:{A:[45,55],B:[235,20],D:[225,145],E:[30,185]},seg:['AB','AD','AE','EB','ED'],tick:[['AB',1],['AD',1]]});
-const FC4=G({vb:'0 0 360 220',hl:[{v:'Q',a:'R',b:'S',n:M('∠1')},{v:'S',a:'Q',b:'T',n:M('∠2')}],P:{R:[25,25],Q:[190,45],T:[335,62],S:[205,195]},seg:['RQ','QT','RS','QS','TS'],tick:[['RQ',1],['ST',1]],at:[[180,70,'1'],[216,165,'2']]});
-const FX5=(()=>{const T=[150,120],Z=[40,145],X=pp(T,115,12),S=[115,20],W=[178,15],R=[164,178],Y=[136,190];return G({vb:'0 0 300 220',hl:[{v:'T',a:'S',b:'Z'},{v:'T',a:'W',b:'X'}],P:{S,W,X,Z,Y,R,T},seg:['ZX','SR','WY','SZ','WX','ZY','XR'],nm:{T:[16,12],Y:[-12,14],R:[12,14]}})})();
-const FC5=G({vb:'0 0 330 220',hl:[{v:'K',a:'J',b:'N',n:M('∠1')},{v:'K',a:'M',b:'N',n:M('∠2')}],P:{J:[25,30],K:[165,30],M:[305,30],N:[235,200]},seg:['JM','JN','KN','MN'],at:[[160,58,'1'],[196,58,'2']]});
-const FT6=(()=>{const X=[20,180],Y=[260,35],Z=[340,180],W=[X[0]+.42*(Y[0]-X[0]),X[1]+.42*(Y[1]-X[1])];return G({vb:'0 0 360 210',hl:[{v:'W',a:'X',b:'Z',n:M('∠1')},{v:'Z',a:'W',b:'Y',n:M('∠2')}],P:{X,Y,Z,W},seg:['XY','YZ','XZ','WZ'],tick:[['XW',1],['YZ',1]],nm:{W:[-6,-20]},at:[[W[0]+24,W[1]+24,'1'],[Z[0]-56,Z[1]-44,'2']]})})();
-const FT7=G({vb:'0 0 300 170',hl:[{v:'D',a:'A',b:'B'},{v:'B',a:'C',b:'D'}],P:{A:[45,25],B:[265,25],C:[205,140],D:[90,140]},seg:['AB','BC','CD','DA','DB'],tick:[['AD',1],['CB',1]]});
-const FQ6=G({vb:'0 0 330 200',hl:[{v:'A',a:'D',b:'C',n:M('∠2'),c:'#ff7a00'},{v:'A',a:'C',b:'B',n:M('∠1'),c:'#00b386'}],P:{D:[30,40],C:[300,30],B:[250,165],A:[80,165]},seg:['DC','CB','BA','AD','AC'],side:[['DC','14',-16],['CB','12',-16],['AB','10',16],['AD','10',16]],arc:[['A','B','C',30,'#00b386'],['A','C','D',24,'#ff7a00']],at:[[128,151,'1','#00b386'],[97,117,'2','#ff7a00']]});
-const FQ7=G({vb:'0 0 340 200',hl:[{v:'A',a:'D',b:'C',n:M('∠2'),c:'#ff7a00'},{v:'C',a:'A',b:'B',n:M('∠1'),c:'#00b386'}],P:{A:[135,25],D:[30,170],C:[150,170],B:[320,170]},seg:['AD','DC','CB','AC','AB'],tick:[['AD',2],['CB',2]],at:[[128,62,'2','#00b386'],[165,152,'1','#00b386']]});
-const FP8=G({vb:'0 0 300 220',hl:[{v:'A',a:'B',b:'C'},{v:'G',a:'D',b:'E'}],P:{A:[60,25],B:[215,55],C:[35,130],D:[110,200],E:[245,95],G:[255,200]},seg:['AB','BC','CA','DE','EG','GD'],side:[['AB','6',-16],['AC','3',16],['CB','4',16],['DE','5',-16],['EG','3',-16],['DG','6',16]]});
-const FP10=G({vb:'0 0 270 200',hl:[{v:'Q',a:'P',b:'S'},{v:'Q',a:'R',b:'S'}],P:{Q:[35,25],P:[175,25],S:[230,175],R:[85,175]},seg:['QP','PS','SR','RQ','QS'],side:[['QP','10',-16],['QR','10',16]],at:[[95,48,'29°'],[78,80,'38°']]});
-const FP12=G({vb:'0 0 400 200',hl:[{v:'a',a:'b',b:'c',n:M('57°'),sn:M('12')},{v:'f',a:'d',b:'e',n:M('41°'),sn:M('3<i>x</i> − 6')}],P:{a:[20,25],b:[180,20],c:[110,175],d:[275,30],e:[225,160],f:[380,170]},hide:['a','b','c','d','e','f'],seg:['ab','bc','ca','de','ef','fd'],tick:[['ab',1],['df',1],['ac',2],['ef',2]],side:[['bc','12',-16],['de','3x − 6',30]],at:[[52,44,'57°'],[345,155,'41°']]});
-const FP20=G({vb:'0 0 320 210',hl:[{v:'D',a:'B',b:'C'},{v:'D',a:'F',b:'B'}],P:{A:[25,185],B:[120,50],C:[200,25],D:[295,120],F:[175,185]},seg:['AB','BC','CD','BD','BF','FD','AF'],side:[['AB','9',-16],['BC','4',-16],['CD','6',-16],['BD','9',14],['BF','6',-14],['FD','6',16],['AF','10',16]]});
-const FP23=G({vb:'0 0 280 190',hl:[{v:'D',a:'A',b:'B'},{v:'D',a:'B',b:'C'}],P:{A:[30,165],B:[115,25],C:[250,165],D:[140,165]},seg:['AB','BC','CA','BD'],tick:[['AD',1],['DC',1]]});
+/* مثال 4: AB=AD */
+const FX4=(()=>{const A=[0,0],B=pa(A,190,10),D=pa(A,190,-25),E=[-15,135],P=fit({A,B,D,E},250,190);
+ return G({vb:'0 0 250 190',P,hl:[{v:'A',a:'E',b:'D'},{v:'A',a:'E',b:'B'}],seg:['AB','AD','AE','EB','ED'],tick:[['AB',1],['AD',1]]})})();
+/* تحقق 4: R ، Q ، T على استقامة واحدة ، RQ=ST */
+const FC4=(()=>{const R=[0,0],Q=pa(R,165,-7),S=[205,130],dir=[(Q[0]-R[0])/165,(Q[1]-R[1])/165];
+ let T=null;for(let k=1;k<400;k+=.5){const X=[Q[0]+dir[0]*k,Q[1]+dir[1]*k];if(Math.hypot(X[0]-S[0],X[1]-S[1])<=165&&k>40){T=X}}
+ const P=fit({R,Q,T,S},340,190);return G({vb:'0 0 340 190',P,hl:[{v:'Q',a:'R',b:'S',n:M('∠1')},{v:'S',a:'Q',b:'T',n:M('∠2')}],seg:['RQ','QT','RS','QS','TS'],tick:[['RQ',1],['ST',1]],at:[angAt(P,'Q','R','S',24,'1'),angAt(P,'S','Q','T',34,'2')]})})();
+/* مثال 5: T منتصف ZX ، ST=WT ، S-T-R و W-T-Y على استقامة */
+const FX5=(()=>{const T=[0,0],Z=pa(T,110,193),X=pa(T,110,13),S=pa(T,105,110),W=pa(T,105,75),R=pa(T,60,290),Y=pa(T,72,255),P=fit({S,W,X,Z,Y,R,T},280,200);
+ return G({vb:'0 0 280 200',P,hl:[{v:'T',a:'S',b:'Z'},{v:'T',a:'W',b:'X'}],seg:['ZX','SR','WY','SZ','WX','ZY','XR'],nm:{T:[18,12]}})})();
+/* تحقق 5: K منتصف JM ، JN > NM */
+const FC5=G({vb:'0 0 330 190',P:{J:[0,10],K:[150,10],M:[300,10],N:[225,185]},hl:[{v:'K',a:'J',b:'N',n:M('∠1')},{v:'K',a:'M',b:'N',n:M('∠2')}],seg:['JM','JN','KN','MN'],tick:[['JK',1],['KM',1]],at:[[138,34,'1'],[176,34,'2']]});
+/* تأكد 6: W على XY ، XW=YZ */
+const FT6=(()=>{const X=[0,0],Z=[330,0],Y=[245,-150],yz=Math.hypot(Z[0]-Y[0],Z[1]-Y[1]),xy=Math.hypot(Y[0]-X[0],Y[1]-X[1]),W=[X[0]+(Y[0]-X[0])*yz/xy,X[1]+(Y[1]-X[1])*yz/xy],P=fit({X,Y,Z,W},340,170);
+ return G({vb:'0 0 340 170',P,hl:[{v:'W',a:'X',b:'Z',n:M('∠1')},{v:'Z',a:'W',b:'Y',n:M('∠2')}],seg:['XY','YZ','XZ','WZ'],tick:[['XW',1],['YZ',1]],nm:{W:[-8,-20]},at:[angAt(P,'W','X','Z',26,'1'),angAt(P,'Z','W','Y',52,'2')]})})();
+/* تأكد 7: AD=CB ، DC < AB */
+const FT7=(()=>{const D=[0,0],C=[120,0],A=pa(D,125,112),B=pa(C,125,62),P=fit({A,B,C,D},290,150);
+ return G({vb:'0 0 290 150',P,hl:[{v:'D',a:'A',b:'B'},{v:'B',a:'C',b:'D'}],seg:['AB','BC','CD','DA','DB'],tick:[['AD',1],['CB',1]]})})();
+/* تحصيلي 6: AD=AB=10 ، DC=14 ، CB=12 ، AC=16 */
+const FQ6=(()=>{const A=[0,0],C=pa(A,16,48.5),D=pa(A,10,108.5),B=pa(A,10,0),P=fit({D,C,B,A},310,180);
+ return G({vb:'0 0 310 180',P,hl:[{v:'A',a:'D',b:'C',n:M('∠2'),c:'#ff7a00'},{v:'A',a:'C',b:'B',n:M('∠1'),c:'#00b386'}],seg:['DC','CB','BA','AD','AC'],side:[['DCA','14',16],['CBA','12',16],['ABC','10',16],['ADC','10',16]],arc:[arcOf('A','C','B',32,'#00b386'),arcOf('A','D','C',24,'#ff7a00')],at:[angAt(P,'A','C','B',52,'1','#00b386'),angAt(P,'A','D','C',42,'2','#ff7a00')]})})();
+/* تحصيلي 7: D ، C ، B على استقامة ، AD=CB */
+const FQ7=(()=>{const D=[0,0],C=[115,0],A=[105,-150],ad=Math.hypot(A[0],A[1]),B=[C[0]+ad,0],P=fit({A,D,C,B},320,170);
+ return G({vb:'0 0 320 170',P,hl:[{v:'A',a:'D',b:'C',n:M('∠2'),c:'#ff7a00'},{v:'C',a:'A',b:'B',n:M('∠1'),c:'#00b386'}],seg:['AD','DC','CB','AC','AB'],tick:[['AD',2],['CB',2]],arc:[arcOf('A','D','C',30,'#ff7a00'),arcOf('C','A','B',26,'#00b386')],at:[angAt(P,'A','D','C',48,'2','#ff7a00'),angAt(P,'C','A','B',44,'1','#00b386')]})})();
+/* تدرب 8: AB=6 ، AC=3 ، CB=4 | DE=5 ، EG=3 ، DG=6 */
+const FP8=(()=>{const C=[0,0],A=pa(C,3,105),B=c3(C,A,4,6,1),D=[3,5.5],Gp=[9,5.5],E=c3(D,Gp,5,3,-1),P=fit({A,B,C,D,E,G:Gp},290,200);
+ return G({vb:'0 0 290 200',P,hl:[{v:'A',a:'B',b:'C'},{v:'G',a:'D',b:'E'}],nm:{C:[-20,12],E:[0,-22]},seg:['AB','BC','CA','DE','EG','GD'],side:[['ABC','6',16],['ACB','3',16],['CBA','4',16],['DEG','5',16],['EGD','3',16],['DGE','6',16]]})})();
+/* تدرب 10: QP=QR=10 ، ∠PQS=29° ، ∠SQR=38° */
+const FP10=(()=>{const Q=[0,0],Pp=pa(Q,10,0),S=pa(Q,14,-29),R=pa(Q,10,-67),P=fit({Q,P:Pp,S,R},250,190);
+ return G({vb:'0 0 250 190',P,hl:[{v:'Q',a:'P',b:'S'},{v:'Q',a:'R',b:'S'}],seg:['QP','PS','SR','RQ','QS'],side:[['QPS','10',16],['QRS','10',16]],arc:[arcOf('Q','P','S',40),arcOf('Q','S','R',30)],at:[angAt(P,'Q','P','S',62,'29°'),angAt(P,'Q','S','R',50,'38°')]})})();
+/* تدرب 12: ab=fd=12 ، ac=fe=13 ، 57° يقابلها 12 ، 41° يقابلها 3x−6 */
+const FP12=(()=>{const a=[0,0],b=pa(a,12,0),c=pa(a,13,-57),f=[30,11],d=pa(f,12,140),e=pa(f,13,140+41),P=fit({a,b,c,d,e,f},390,180);
+ return G({vb:'0 0 390 180',P,hide:['a','b','c','d','e','f'],hl:[{v:'a',a:'b',b:'c',n:M('57°'),sn:M('12')},{v:'f',a:'d',b:'e',n:M('41°'),sn:M('3<i>x</i> − 6')}],seg:['ab','bc','ca','de','ef','fd'],tick:[['ab',1],['df',1],['ac',2],['ef',2]],side:[['bca','12',16],['def','3x − 6',32]],at:[angAt(P,'a','b','c',34,'57°'),angAt(P,'f','d','e',44,'41°')]})})();
+/* تدرب 20: AB=9 ، BC=4 ، CD=6 ، BD=9 ، BF=6 ، FD=6 ، AF=10 */
+const FP20=(()=>{const F=[0,0],D=pa(F,6,25),B=c3(F,D,6,9,-1),C=c3(B,D,4,6,-1),A=c3(F,B,10,9,-1),P=fit({A,B,C,D,F},300,190);
+ return G({vb:'0 0 300 190',P,hl:[{v:'D',a:'B',b:'C'},{v:'D',a:'F',b:'B'}],seg:['AB','BC','CD','BD','BF','FD','AF'],side:[['ABF','9',16],['BCD','4',16],['CDB','6',16],['BDF','9',12],['BFD','6',14],['FDB','6',16],['AFB','10',16]]})})();
+const FP23=G({vb:'0 0 280 170',P:{A:[0,160],B:[100,10],C:[260,160],D:[130,160]},hl:[{v:'D',a:'A',b:'B'},{v:'D',a:'B',b:'C'}],seg:['AB','BC','CA','BD'],tick:[['AD',1],['DC',1]]});
+/* تحصيلي 3: 9 ، 13 ، n */
+const FQ3=(()=>{const a=[0,0],b=pa(a,9,30),c=c3(a,b,10,13,1),P=fit({a,b,c},220,170);return G({vb:'0 0 220 170',P,hide:['a','b','c'],seg:['ab','bc','ca'],side:[['abc','9',16],['bca','13',18],['cab','n',16,'#00b386']]})})();
 
 /* ===================== أسئلة الاختيار من متعدد ===================== */
 const TQ={
  1:{q:`إذا كان طولا ضلعين في مثلث ${M('7 cm , 9 cm')} فما أصغر عدد صحيح يمثّل طول الضلع الثالث؟`,o:[M('2 cm'),M('3 cm'),M('4 cm'),M('9 cm')],a:1,w:M('9 − 7 &lt; <i>x</i> &lt; 9 + 7')+' أي '+M('2 &lt; <i>x</i> &lt; 16')+' ، فأصغر عدد صحيح هو 3.'},
- 3:{q:`في المثلث المجاور، أيُّ الأعداد التالية <u>لا يمكن</u> أن يكون قيمة لـ ${M('<i>n</i>')} ؟`,fig:G({vb:'0 0 240 190',P:{a:[30,90],b:[200,20],c:[130,175]},hide:['a','b','c'],seg:['ab','bc','ca'],side:[['ab','9',-16],['bc','13',-18],['ca','n',-16,'#00b386']]}),o:[M('7'),M('10'),M('13'),M('22')],a:3,w:M('13 − 9 &lt; <i>n</i> &lt; 13 + 9')+' أي '+M('4 &lt; <i>n</i> &lt; 22')+' ، والعدد 22 خارج المدى.'},
+ 3:{q:`في المثلث المجاور، أيُّ الأعداد التالية <u>لا يمكن</u> أن يكون قيمة لـ ${M('<i>n</i>')} ؟`,fig:FQ3,o:[M('7'),M('10'),M('13'),M('22')],a:3,w:M('13 − 9 &lt; <i>n</i> &lt; 13 + 9')+' أي '+M('4 &lt; <i>n</i> &lt; 22')+' ، والعدد 22 خارج المدى.'},
  4:{q:'أيُّ القياسات التالية تمثّل أطوال أضلاع مثلث؟',o:[M('5 , 3 , 3'),M('17 , 5 , 3'),M('11 , 4 , 4'),M('6 , 10 , 34')],a:0,w:M('3 + 3 = 6 &gt; 5')+' ✔ ، أما البقية فمجموع أقصر طولين أصغر من الطول الأكبر.'},
  6:{q:`في الشكل المجاور: ${M('<i>m</i>∠2 ……… <i>m</i>∠1')}`,fig:FQ6,o:[M('&lt;'),M('&gt;'),M('='),M('≅')],a:1,w:'في '+M('Δ<i>ADC</i>')+' و '+M('Δ<i>ABC</i>')+': '+M('<i>AD</i> = <i>AB</i> = 10')+' و '+O('AC')+' مشترك، و '+M('<i>DC</i> = 14 &gt; <i>BC</i> = 12')+' ⇐ بعكس متباينة SAS: '+M('<i>m</i>∠2 &gt; <i>m</i>∠1')+'.'},
  7:{q:`في الشكل المقابل إذا كان ${M(O('AD')+' ≅ '+O('CB'))} فإن ${M('<i>AB</i> ……… <i>DC</i>')}`,fig:FQ7,o:[M('&lt;'),M('&gt;'),M('='),M('≅')],a:1,w:'∠1 زاوية خارجية لـ '+M('Δ<i>ADC</i>')+' فـ '+M('<i>m</i>∠1 &gt; <i>m</i>∠2')+' ، و '+O('AC')+' مشترك و '+M(O('AD')+' ≅ '+O('CB'))+' ⇐ بمتباينة SAS: '+M('<i>AB</i> &gt; <i>DC</i>')+'.'},
@@ -598,7 +651,7 @@ add({id:'s2-c2',s:S2,k:'chk',t:'تحقق من فهمك 2: التزلج على ا
 <div class="band b-yel">✅ تحقق من فهمك 2</div>
 ${strat('الرؤوس المرقّمة معًا','لكل عضو في المجموعة رقم، تتأكد المجموعة أن الجميع يعرف الحل، ثم تختار المعلمة رقمًا عشوائيًّا لتشرح صاحبته، وترسل المجموعة الحل بالباركود.')}
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p style="font-size:24px"><b>2) التزلج على الجليد:</b> انطلقت مجموعتان من المتزلجين من المكان نفسه، فقطعت المجموعة A مسافة ${M('4 mi')} في اتجاه الشرق، ثم انحرفت ${M('70°')} في اتجاه الشمال الشرقي قاطعةً مسافة ${M('3 mi')}، وقطعت المجموعة B مسافة ${M('4 mi')} في اتجاه الغرب، ثم انحرفت ${M('75°')} في اتجاه الشمال الغربي قاطعةً ${M('3 mi')}. أيّ مجموعة كانت الأبعد عن مكان الانطلاق عند هذه اللحظة؟ وضّحي إجابتك.</p>${timer(300)}</div>
-<div><svg class="fig" viewBox="0 0 440 200"><rect width="440" height="200" rx="16" fill="#eef9ef"/><line x1="20" y1="170" x2="420" y2="170" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><line x1="70" y1="170" x2="370" y2="170" stroke="#ff2e88" stroke-width="4"/><line x1="70" y1="170" x2="48" y2="50" stroke="#ff2e88" stroke-width="4"/><line x1="370" y1="170" x2="398" y2="50" stroke="#ff2e88" stroke-width="4"/><line x1="220" y1="170" x2="48" y2="50" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><line x1="220" y1="170" x2="398" y2="50" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><circle cx="220" cy="170" r="6" fill="#ff2e88"/><circle cx="48" cy="50" r="6" fill="#ff2e88"/><circle cx="398" cy="50" r="6" fill="#ff2e88"/><g direction="ltr" text-anchor="middle" style="font:700 18px 'Times New Roman',serif;fill:#c2185b"><text x="38" y="38" style="font-style:italic">B</text><text x="408" y="38" style="font-style:italic">A</text><text x="220" y="194" style="font-style:italic">C</text><text x="145" y="192">4 mi</text><text x="295" y="192">4 mi</text><text x="40" y="115">3 mi</text><text x="410" y="115">3 mi</text><text x="92" y="160">75°</text><text x="350" y="160">70°</text></g></svg>
+<div><svg class="fig" viewBox="0 0 440 200"><rect width="440" height="200" rx="16" fill="#eef9ef"/><line x1="20" y1="170" x2="420" y2="170" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><line x1="70" y1="170" x2="370" y2="170" stroke="#ff2e88" stroke-width="4"/><line x1="70" y1="170" x2="41" y2="62" stroke="#ff2e88" stroke-width="4"/><line x1="370" y1="170" x2="408" y2="65" stroke="#ff2e88" stroke-width="4"/><line x1="220" y1="170" x2="41" y2="62" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><line x1="220" y1="170" x2="408" y2="65" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><circle cx="220" cy="170" r="6" fill="#ff2e88"/><circle cx="41" cy="62" r="6" fill="#ff2e88"/><circle cx="408" cy="65" r="6" fill="#ff2e88"/><g direction="ltr" text-anchor="middle" style="font:700 18px 'Times New Roman',serif;fill:#c2185b"><text x="32" y="48" style="font-style:italic">B</text><text x="420" y="52" style="font-style:italic">A</text><text x="220" y="194" style="font-style:italic">C</text><text x="145" y="192">4 mi</text><text x="295" y="192">4 mi</text><text x="40" y="115">3 mi</text><text x="410" y="115">3 mi</text><text x="92" y="160">75°</text><text x="350" y="160">70°</text></g></svg>
 ${ans('<div class="box g">الزاوية المحصورة للمجموعة A: '+M('180° − 70° = 110°')+'<br>الزاوية المحصورة للمجموعة B: '+M('180° − 75° = 105°')+'<br>بما أن '+M('110° &gt; 105°')+' فإن '+M('<i>AC</i> &gt; <i>BC</i>')+' بمتباينة SAS ⇐ <b>المجموعة A أبعد عن مكان الانطلاق</b>.</div>')}</div></div>`});
 
 add({id:'s2-ex4',s:S2,k:'ex',t:'مثال 4: إثبات علاقات المثلث باستعمال متباينة SAS',h:`
