@@ -162,6 +162,16 @@ textarea.inp{min-height:110px}
 .vid video{width:100%;border-radius:14px;max-height:420px;background:#000}
 
 .flow{margin-top:10px}.fl-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}.fl-c{border:3px solid #ffc58f;background:#fff6e5;border-radius:14px;padding:8px 12px;text-align:center;min-width:160px}.fl-s{font-size:22px;font-weight:900}.fl-w{font-size:17px;color:var(--blue);font-weight:800}.fl-ar{text-align:center;color:var(--red);font-weight:900;font-size:22px}
+.hlg{opacity:0;transition:opacity .25s;pointer-events:none}.hlg.on{opacity:1}
+.hlg.on .hs{stroke-dasharray:16 8;animation:hlflow .9s linear infinite;filter:drop-shadow(0 0 5px var(--c))}
+.hlg.on .ha{animation:hlpulse 1.3s ease-in-out infinite}
+.hlg .har{stroke-dashoffset:0}.hlg.on .har{animation:hlflow .9s linear infinite}
+@keyframes hlflow{to{stroke-dashoffset:-24}}@keyframes hlpulse{50%{fill-opacity:.15}}
+.hlhit{cursor:pointer}.hlhit:hover{stroke-opacity:.06;fill-opacity:.06}
+.hlbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
+.hlbar button{border:0;border-radius:999px;padding:6px 14px;font:800 18px Tajawal;color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hlbar button:active{transform:translateY(2px)}
+.hlcap{min-height:34px;text-align:center;font-weight:800;font-size:22px;margin-top:6px;line-height:1.6}
 .pf td{font-size:24px}.pf td.drop{height:58px;min-width:0}.pf td.drop:first-child{text-align:start}
 
 /* ===== شريط أدوات الكتابة ===== */
@@ -239,6 +249,30 @@ function triFig(o){
 const FIG={};
 
 /* ===================== رسوم الدرس ===================== */
+
+/* ===== إبراز الزاوية والضلع المقابل لها (تفاعلي على الرسم) ===== */
+const HLC=['#ff2e88','#0091ff','#00b386','#ff7a00'];let HLID=0;
+const hlName=h=>'<bdi dir="ltr">'+(h.n||M('∠<i>'+h.a+h.v+h.b+'</i>'))+'</bdi>',hlSide=h=>'<bdi dir="ltr">'+(h.sn||M(O(h.a+h.b)))+'</bdi>';
+function hlGeo(P,h){const V=P[h.v],A=P[h.a],B=P[h.b],a1=Math.atan2(A[1]-V[1],A[0]-V[0]),a2=Math.atan2(B[1]-V[1],B[0]-V[0]);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+ const r=Math.min(48,.45*Math.min(Math.hypot(A[0]-V[0],A[1]-V[1]),Math.hypot(B[0]-V[0],B[1]-V[1])));const pt=(t,R)=>[V[0]+R*Math.cos(t),V[1]+R*Math.sin(t)];
+ const sec=R=>{const p1=pt(a1,R),p2=pt(a2,R);return `M${V[0]} ${V[1]} L${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${R} ${R} 0 0 ${d>0?1:0} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}Z`};
+ const mid=[(A[0]+B[0])/2,(A[1]+B[1])/2],am=a1+d/2,L=Math.hypot(mid[0]-V[0],mid[1]-V[1]);return {V,A,B,r,sec,mid,am,L}}
+function hlUnder(o,P){if(!o.hl)return '';return o.hl.map((h,i)=>{const g=hlGeo(P,h),c=h.c||HLC[i];
+ return `<g class="hlg" data-k="${i}"><path class="ha" d="${g.sec(g.r)}" fill="${c}" fill-opacity=".38" stroke="${c}" stroke-width="3"/><line x1="${g.V[0]}" y1="${g.V[1]}" x2="${g.A[0]}" y2="${g.A[1]}" stroke="${c}" stroke-opacity=".28" stroke-width="13" stroke-linecap="round"/><line x1="${g.V[0]}" y1="${g.V[1]}" x2="${g.B[0]}" y2="${g.B[1]}" stroke="${c}" stroke-opacity=".28" stroke-width="13" stroke-linecap="round"/></g>`}).join('')}
+function hlOver(o,P){if(!o.hl)return '';o._id=o._id||('hl'+(++HLID));return o.hl.map((h,i)=>{const g=hlGeo(P,h),c=h.c||HLC[i],mk=o._id+'m'+i;
+ const ux=(g.mid[0]-g.V[0])/g.L,uy=(g.mid[1]-g.V[1])/g.L,s0=[g.V[0]+ux*(g.r*.55),g.V[1]+uy*(g.r*.55)],e0=[g.mid[0]-ux*14,g.mid[1]-uy*14];
+ return `<g class="hlg" data-k="${i}" style="--c:${c}"><defs><marker id="${mk}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs><line class="hs" x1="${g.A[0]}" y1="${g.A[1]}" x2="${g.B[0]}" y2="${g.B[1]}" stroke="${c}" stroke-width="11" stroke-linecap="round"/><line class="har" x1="${s0[0].toFixed(1)}" y1="${s0[1].toFixed(1)}" x2="${e0[0].toFixed(1)}" y2="${e0[1].toFixed(1)}" stroke="${c}" stroke-width="4" stroke-dasharray="7 6" marker-end="url(#${mk})"/></g>`}).join('')}
+function hlHit(o,P){if(!o.hl)return '';return o.hl.map((h,i)=>{const g=hlGeo(P,h);return `<path class="hlhit" data-hk="${i}" data-src="a" d="${g.sec(Math.max(g.r,38))}" fill="#000" fill-opacity="0"/><line class="hlhit" data-hk="${i}" data-src="s" x1="${g.A[0]}" y1="${g.A[1]}" x2="${g.B[0]}" y2="${g.B[1]}" stroke="#000" stroke-opacity="0" stroke-width="24"/>`}).join('')}
+function hlWrap(o,svg){const cap=o.hl.map(h=>esc(`<span style="color:${h.c||''}">`)).join('');
+ return `<div class="hlw" data-caps='${esc(JSON.stringify(o.hl.map((h,i)=>({c:h.c||HLC[i],n:hlName(h),s:hlSide(h)}))))}'>${svg}<div class="hlbar">${o.hl.map((h,i)=>`<button data-hk="${i}" data-src="a" style="background:${h.c||HLC[i]}">${hlName(h)} ⇄ ${hlSide(h)}</button>`).join('')}${o.hl.length>1?'<button data-hk="all" style="background:var(--ink)">قارني الاثنين 👀</button>':''}<button data-hk="none" style="background:#8a86a8">إخفاء</button></div><div class="hlcap">👆 اضغطي على <b>زاوية</b> أو <b>ضلع</b> في الرسم لتري ما يقابله</div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-hk]');if(!t)return;const w=t.closest('.hlw');if(!w)return;const k=t.dataset.hk,caps=JSON.parse(w.dataset.caps),gs=w.querySelectorAll('.hlg'),cap=w.querySelector('.hlcap');
+ const line=(i,src)=>{const c=caps[i];return src==='s'?`<span style="color:${c.c}">الضلع ${c.s} يقابل الزاوية ${c.n}</span>`:`<span style="color:${c.c}">الزاوية ${c.n} يقابلها الضلع ${c.s}</span>`};
+ const show=ks=>gs.forEach(g=>{g.classList.remove('on');if(ks.includes(+g.dataset.k)){void g.getBBox;requestAnimationFrame(()=>g.classList.add('on'))}});
+ if(k==='none'){show([]);cap.innerHTML='👆 اضغطي على <b>زاوية</b> أو <b>ضلع</b> في الرسم لتري ما يقابله';return}
+ if(k==='all'){show(caps.map((_,i)=>i));cap.innerHTML=caps.map((_,i)=>line(i,'a')).join('<br>')+'<br><b style="color:var(--grn)">ضلعا الزاوية متطابقان في المثلثين ⇐ الزاوية الأكبر يقابلها الضلع الأطول</b>';return}
+ const i=+k,on=[...gs].some(g=>+g.dataset.k===i&&g.classList.contains('on'))&&w.dataset.cur===k+t.dataset.src;
+ w.dataset.cur=on?'':k+t.dataset.src;show(on?[]:[i]);cap.innerHTML=on?'👆 اضغطي على <b>زاوية</b> أو <b>ضلع</b> في الرسم لتري ما يقابله':line(i,t.dataset.src)});
+
 const pp=(P,len,deg)=>[P[0]+len*Math.cos(deg*Math.PI/180),P[1]-len*Math.sin(deg*Math.PI/180)];
 const ix=(a,b,c,d)=>{const d1=[b[0]-a[0],b[1]-a[1]],d2=[d[0]-c[0],d[1]-c[1]],den=d1[0]*d2[1]-d1[1]*d2[0],t=((c[0]-a[0])*d2[1]-(c[1]-a[1])*d2[0])/den;return[a[0]+t*d1[0],a[1]+t*d1[1]]};
 function G(o){
@@ -246,52 +280,54 @@ function G(o){
  const tx=(x,y,t,st='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" direction="ltr" style="${st}">${t}</text>`;
  const vb=o.vb.split(' ').map(Number);let s=`<svg class="fig" viewBox="${vb[0]-24} ${vb[1]-24} ${vb[2]+48} ${vb[3]+48}" role="img" aria-label="شكل" style="${o.st||''}">`;
  (o.fill||[]).forEach(([pts,c])=>{s+=`<polygon points="${pts.split('').map(k=>P[k].join(',')).join(' ')}" fill="${c}"/>`});
+ s+=hlUnder(o,P);
  (o.seg||[]).forEach(x=>{const [ab,c,w,d]=typeof x==='string'?[x]:x;const a=P[ab[0]],b=P[ab[1]];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c||'#0091ff'}" stroke-width="${w||4}" stroke-linecap="round" ${d?'stroke-dasharray="9 7"':''}/>`});
  (o.arc||[]).forEach(([v,a,b,r,c])=>{const V=P[v],A=P[a],B=P[b];const a1=Math.atan2(A[1]-V[1],A[0]-V[0]),a2=Math.atan2(B[1]-V[1],B[0]-V[0]);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
   const p1=[V[0]+r*Math.cos(a1),V[1]+r*Math.sin(a1)],p2=[V[0]+r*Math.cos(a2),V[1]+r*Math.sin(a2)];s+=`<path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${r} ${r} 0 0 ${d>0?1:0} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" stroke="${c||'#ff2e88'}" stroke-width="3"/>`});
  (o.tick||[]).forEach(([ab,n,c])=>{const a=P[ab[0]],b=P[ab[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy*9,ny=ux*9,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
   for(let t=0;t<n;t++){const o2=(t-(n-1)/2)*7;s+=`<line x1="${mx+ux*o2-nx}" y1="${my+uy*o2-ny}" x2="${mx+ux*o2+nx}" y2="${my+uy*o2+ny}" stroke="${c||'#ff2e88'}" stroke-width="3"/>`}});
+ s+=hlOver(o,P);
  (o.side||[]).forEach(([ab,t,d,c])=>{const a=P[ab[0]],b=P[ab[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);s+=tx((a[0]+b[0])/2-dy/L*d,(a[1]+b[1])/2+dx/L*d,t,`font:700 20px 'Times New Roman',serif;fill:${c||'#1b1740'}`)});
  (o.at||[]).forEach(([x,y,t,c,f])=>{s+=tx(x,y,t,`font:${f||"700 19px 'Times New Roman',serif"};fill:${c||'#1b1740'}`)});
  ks.forEach(k=>{if(o.hide&&o.hide.includes(k))return;const p=P[k],off=(o.nm||{})[k];let dx,dy;if(off){dx=off[0];dy=off[1]}else{const vx=p[0]-cx,vy=p[1]-cy,L=Math.hypot(vx,vy)||1;dx=vx/L*20;dy=vy/L*20}s+=tx(p[0]+dx,p[1]+dy,k,"font:italic 700 22px 'Times New Roman',serif")});
  (o.dot||[]).forEach(k=>{s+=`<circle cx="${P[k][0]}" cy="${P[k][1]}" r="5" fill="#1b1740"/>`});
- return s+(o.extra||'')+'</svg>'}
+ s+=(o.extra||'')+hlHit(o,P)+'</svg>';return o.hl?hlWrap(o,s):s}
 const deg=d=>d+'°';
 /* نظرية 4.12 */
 const T12=(()=>{const A=[40,165],C=pp(A,130,0),B=pp(A,165,43),F=[260,165],H=pp(F,130,0),Gp=pp(F,165,30);
- return G({vb:'0 0 440 200',P:{A,B,C,F,G:Gp,H},fill:[['ABC','#fff3f8'],['FGH','#eaf7ff']],seg:['AB','AC',['BC','#ff3b3b',7],'FG','FH',['GH','#00a3c4',7]],tick:[['AB',1],['FG',1],['AC',2],['FH',2]],at:[[A[0]+46,A[1]-16,'43°','#ff3b3b'],[F[0]+50,F[1]-12,'30°','#00a3c4']]})})();
+ return G({vb:'0 0 440 200',P:{A,B,C,F,G:Gp,H},hl:[{v:'A',a:'B',b:'C'},{v:'F',a:'G',b:'H'}],fill:[['ABC','#fff3f8'],['FGH','#eaf7ff']],seg:['AB','AC',['BC','#ff3b3b',7],'FG','FH',['GH','#00a3c4',7]],tick:[['AB',1],['FG',1],['AC',2],['FH',2]],at:[[A[0]+46,A[1]-16,'43°','#ff3b3b'],[F[0]+50,F[1]-12,'30°','#00a3c4']]})})();
 /* نظرية 4.13 */
 const T13=(()=>{const R=[150,95],P=pp(R,110,168),Q=pp(R,115,38),L=[160,230],J=pp(L,110,180),K=pp(L,115,72);
- return G({vb:'0 0 330 270',P:{P,Q,R,J,K,L},fill:[['PQR','#fff3f8'],['JKL','#eaf7ff']],seg:['PR','RQ',['PQ','#ff3b3b',7],'JL','LK',['JK','#00a3c4',7]],tick:[['PR',1],['JL',1],['RQ',2],['LK',2]],side:[['PQ','12',-16,'#ff3b3b'],['JK','8',-16,'#00a3c4']],nm:{R:[4,22],L:[8,20]}})})();
+ return G({vb:'0 0 330 270',P:{P,Q,R,J,K,L},hl:[{v:'R',a:'P',b:'Q'},{v:'L',a:'J',b:'K'}],fill:[['PQR','#fff3f8'],['JKL','#eaf7ff']],seg:['PR','RQ',['PQ','#ff3b3b',7],'JL','LK',['JK','#00a3c4',7]],tick:[['PR',1],['JL',1],['RQ',2],['LK',2]],side:[['PQ','12',-16,'#ff3b3b'],['JK','8',-16,'#00a3c4']],nm:{R:[4,22],L:[8,20]}})})();
 /* مثال 1 */
-const FX1a=G({vb:'0 0 340 190',P:{W:[25,25],X:[170,40],Y:[315,22],Z:[170,165]},seg:['WX','XY','WZ','YZ','XZ'],tick:[['WZ',1],['YZ',1]],at:[[150,128,'51°'],[194,128,'55°']]});
-const FX1b=G({vb:'0 0 260 160',P:{B:[45,25],C:[215,25],D:[190,130],F:[20,130]},seg:['BC','CD','DF','FB','FC'],tick:[['FB',1],['CD',1]],side:[['BC','3.6',-16],['FD','3',-16]]});
+const FX1a=G({vb:'0 0 340 190',hl:[{v:'Z',a:'W',b:'X'},{v:'Z',a:'Y',b:'X'}],P:{W:[25,25],X:[170,40],Y:[315,22],Z:[170,165]},seg:['WX','XY','WZ','YZ','XZ'],tick:[['WZ',1],['YZ',1]],at:[[150,128,'51°'],[194,128,'55°']]});
+const FX1b=G({vb:'0 0 260 160',hl:[{v:'F',a:'B',b:'C'},{v:'C',a:'D',b:'F'}],P:{B:[45,25],C:[215,25],D:[190,130],F:[20,130]},seg:['BC','CD','DF','FB','FC'],tick:[['FB',1],['CD',1]],side:[['BC','3.6',-16],['FD','3',-16]]});
 /* تحقق 1 */
-const FC1a=G({vb:'0 0 410 185',P:{J:[25,150],K:[140,25],L:[180,150],M:[225,55],P:[375,40],Q:[320,160]},seg:['JK','KL','LJ','MP','PQ','QM'],side:[['KL','12',-16],['JL','15',-16],['MP','15',-16],['PQ','12',-16]],at:[[160,128,'72°'],[352,70,'61°']]});
-const FC1b=G({vb:'0 0 330 190',P:{R:[30,85],S:[175,40],T:[300,85],V:[150,165]},seg:['RS','ST','TV','VR','RT'],side:[['RS','8',-16],['ST','6',-16],['RV','8',16],['VT','11',16]]});
+const FC1a=G({vb:'0 0 410 185',hl:[{v:'L',a:'J',b:'K'},{v:'P',a:'M',b:'Q'}],P:{J:[25,150],K:[140,25],L:[180,150],M:[225,55],P:[375,40],Q:[320,160]},seg:['JK','KL','LJ','MP','PQ','QM'],side:[['KL','12',-16],['JL','15',-16],['MP','15',-16],['PQ','12',-16]],at:[[160,128,'72°'],[352,70,'61°']]});
+const FC1b=G({vb:'0 0 330 190',hl:[{v:'R',a:'S',b:'T'},{v:'R',a:'V',b:'T'}],P:{R:[30,85],S:[175,40],T:[300,85],V:[150,165]},seg:['RS','ST','TV','VR','RT'],side:[['RS','8',-16],['ST','6',-16],['RV','8',16],['VT','11',16]]});
 /* تأكد 1 ، 2 */
-const FT1=G({vb:'0 0 300 190',P:{A:[60,25],B:[40,160],C:[135,160],D:[165,25],E:[270,25],G:[245,160]},seg:['AB','BC','CA','DE','EG','GD'],side:[['AB','3.2',16],['BC','4',-16],['AC','5',-14],['DE','4',-14],['EG','3',-14],['DG','5',14]]});
-const FT2=G({vb:'0 0 260 220',P:{J:[25,80],K:[175,25],L:[110,160],M:[230,200]},seg:['JK','JL','KL','LM','KM'],side:[['JK','6',-16],['LM','6',16]],at:[[155,58,'47°'],[132,145,'81°']]});
+const FT1=G({vb:'0 0 300 190',hl:[{v:'C',a:'A',b:'B'},{v:'D',a:'G',b:'E'}],P:{A:[60,25],B:[40,160],C:[135,160],D:[165,25],E:[270,25],G:[245,160]},seg:['AB','BC','CA','DE','EG','GD'],side:[['AB','3.2',16],['BC','4',-16],['AC','5',-14],['DE','4',-14],['EG','3',-14],['DG','5',14]]});
+const FT2=G({vb:'0 0 260 220',hl:[{v:'K',a:'J',b:'L'},{v:'L',a:'K',b:'M'}],P:{J:[25,80],K:[175,25],L:[110,160],M:[230,200]},seg:['JK','JL','KL','LM','KM'],side:[['JK','6',-16],['LM','6',16]],at:[[155,58,'47°'],[132,145,'81°']]});
 /* مثال 3 ، تحقق 3 ، تأكد 4 ، 5 */
-const FX3=G({vb:'0 0 330 200',P:{E:[175,25],G:[300,95],H:[175,150],J:[30,140]},seg:['JE','EG','GH','HJ','EH'],side:[['JE','11',-16],['EG','9',-16]],tick:[['JH',1],['HG',1]],at:[[200,128,'65°'],[110,178,'(6x + 15)°']]});
-const FC3=(()=>{const a=[25,30],b=[20,160],c=[335,22],d=[305,150],o=ix(a,d,b,c);return G({vb:'0 0 360 185',P:{a,b,c,d,o},hide:['a','b','c','d','o'],seg:['ad','bc','ab','cd'],tick:[['ab',1],['cd',1]],at:[[95,45,'47'],[100,152,'50'],[235,32,'50'],[250,152,'5x + 2'],[48,122,'68°'],[300,62,'55°']]})})();
-const FT4=G({vb:'0 0 300 220',P:{A:[20,110],B:[150,15],C:[280,110],D:[150,205]},hide:['A','B','C','D'],seg:['AB','BC','CD','DA','AC'],tick:[['AB',1],['AD',1]],side:[['BC','4',-16],['CD','5',-16]],at:[[95,92,'(2x − 7)°'],[70,128,'41°']]});
-const FT5=G({vb:'0 0 300 230',P:{T:[265,20],U:[95,60],V:[40,215],W:[250,135]},hide:['T','U','V','W'],seg:['TU','UV','VW','WT','TV'],tick:[['TU',1],['TW',1]],side:[['UV','3x − 5',30],['VW','2x + 3',26]],at:[[214,40,'27°'],[240,60,'37°']]});
-const F25=G({vb:'0 0 300 240',P:{T:[200,35],L:[55,95],B:[110,215],R:[255,150]},hide:['T','L','B','R'],seg:['TL','LB','BR','RT','TB'],side:[['TL','12',-16],['TR','12',-16],['LB','14',16],['BR','15',16]],at:[[175,92,'46°'],[240,18,'(5x − 14)°']],extra:'<path d="M222 26 Q205 40 186 60" fill="none" stroke="#1b1740" stroke-width="2" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1b1740"/></marker></defs>'});
+const FX3=G({vb:'0 0 330 200',hl:[{v:'H',a:'J',b:'E',n:M('(6<i>x</i> + 15)°')},{v:'H',a:'E',b:'G',n:M('65°')}],P:{E:[175,25],G:[300,95],H:[175,150],J:[30,140]},seg:['JE','EG','GH','HJ','EH'],side:[['JE','11',-16],['EG','9',-16]],tick:[['JH',1],['HG',1]],at:[[200,128,'65°'],[110,178,'(6x + 15)°']]});
+const FC3=(()=>{const a=[25,30],b=[20,160],c=[335,22],d=[305,150],o=ix(a,d,b,c);return G({vb:'0 0 360 185',hl:[{v:'b',a:'a',b:'o',n:M('68°'),sn:M('47')},{v:'c',a:'o',b:'d',n:M('55°'),sn:M('5<i>x</i> + 2')}],P:{a,b,c,d,o},hide:['a','b','c','d','o'],seg:['ad','bc','ab','cd'],tick:[['ab',1],['cd',1]],at:[[95,45,'47'],[100,152,'50'],[235,32,'50'],[250,152,'5x + 2'],[48,122,'68°'],[300,62,'55°']]})})();
+const FT4=G({vb:'0 0 300 220',hl:[{v:'A',a:'B',b:'C',n:M('(2<i>x</i> − 7)°'),sn:M('4')},{v:'A',a:'C',b:'D',n:M('41°'),sn:M('5')}],P:{A:[20,110],B:[150,15],C:[280,110],D:[150,205]},hide:['A','B','C','D'],seg:['AB','BC','CD','DA','AC'],tick:[['AB',1],['AD',1]],side:[['BC','4',-16],['CD','5',-16]],at:[[95,92,'(2x − 7)°'],[70,128,'41°']]});
+const FT5=G({vb:'0 0 300 230',hl:[{v:'T',a:'U',b:'V',n:M('27°'),sn:M('3<i>x</i> − 5')},{v:'T',a:'V',b:'W',n:M('37°'),sn:M('2<i>x</i> + 3')}],P:{T:[265,20],U:[95,60],V:[40,215],W:[250,135]},hide:['T','U','V','W'],seg:['TU','UV','VW','WT','TV'],tick:[['TU',1],['TW',1]],side:[['UV','3x − 5',30],['VW','2x + 3',26]],at:[[214,40,'27°'],[240,60,'37°']]});
+const F25=G({vb:'0 0 300 240',hl:[{v:'T',a:'L',b:'B',n:M('(5<i>x</i> − 14)°'),sn:M('14')},{v:'T',a:'B',b:'R',n:M('46°'),sn:M('15')}],P:{T:[200,35],L:[55,95],B:[110,215],R:[255,150]},hide:['T','L','B','R'],seg:['TL','LB','BR','RT','TB'],side:[['TL','12',-16],['TR','12',-16],['LB','14',16],['BR','15',16]],at:[[175,92,'46°'],[240,18,'(5x − 14)°']],extra:'<path d="M222 26 Q205 40 186 60" fill="none" stroke="#1b1740" stroke-width="2" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1b1740"/></marker></defs>'});
 /* الحصة الثانية */
-const FX4=G({vb:'0 0 260 210',P:{A:[45,55],B:[235,20],D:[225,145],E:[30,185]},seg:['AB','AD','AE','EB','ED'],tick:[['AB',1],['AD',1]]});
-const FC4=G({vb:'0 0 360 220',P:{R:[25,25],Q:[190,45],T:[335,62],S:[205,195]},seg:['RQ','QT','RS','QS','TS'],tick:[['RQ',1],['ST',1]],at:[[180,70,'1'],[216,165,'2']]});
-const FX5=(()=>{const T=[150,120],Z=[40,145],X=pp(T,115,12),S=[115,20],W=[178,15],R=[164,178],Y=[136,190];return G({vb:'0 0 300 220',P:{S,W,X,Z,Y,R,T},seg:['ZX','SR','WY','SZ','WX','ZY','XR'],nm:{T:[16,12],Y:[-12,14],R:[12,14]}})})();
-const FC5=G({vb:'0 0 330 220',P:{J:[25,30],K:[165,30],M:[305,30],N:[235,200]},seg:['JM','JN','KN','MN'],at:[[160,58,'1'],[196,58,'2']]});
-const FT6=(()=>{const X=[20,180],Y=[260,35],Z=[340,180],W=[X[0]+.42*(Y[0]-X[0]),X[1]+.42*(Y[1]-X[1])];return G({vb:'0 0 360 210',P:{X,Y,Z,W},seg:['XY','YZ','XZ','WZ'],tick:[['XW',1],['YZ',1]],nm:{W:[-6,-20]},at:[[W[0]+24,W[1]+24,'1'],[Z[0]-56,Z[1]-44,'2']]})})();
-const FT7=G({vb:'0 0 300 170',P:{A:[45,25],B:[265,25],C:[205,140],D:[90,140]},seg:['AB','BC','CD','DA','DB'],tick:[['AD',1],['CB',1]]});
-const FQ6=G({vb:'0 0 330 200',P:{D:[30,40],C:[300,30],B:[250,165],A:[80,165]},seg:['DC','CB','BA','AD','AC'],side:[['DC','14',-16],['CB','12',-16],['AB','10',16],['AD','10',16]],arc:[['A','B','C',30,'#00b386'],['A','C','D',24,'#ff7a00']],at:[[128,151,'1','#00b386'],[97,117,'2','#ff7a00']]});
-const FQ7=G({vb:'0 0 340 200',P:{A:[135,25],D:[30,170],C:[150,170],B:[320,170]},seg:['AD','DC','CB','AC','AB'],tick:[['AD',2],['CB',2]],at:[[128,62,'2','#00b386'],[165,152,'1','#00b386']]});
-const FP8=G({vb:'0 0 300 220',P:{A:[60,25],B:[215,55],C:[35,130],D:[110,200],E:[245,95],G:[255,200]},seg:['AB','BC','CA','DE','EG','GD'],side:[['AB','6',-16],['AC','3',16],['CB','4',16],['DE','5',-16],['EG','3',-16],['DG','6',16]]});
-const FP10=G({vb:'0 0 270 200',P:{Q:[35,25],P:[175,25],S:[230,175],R:[85,175]},seg:['QP','PS','SR','RQ','QS'],side:[['QP','10',-16],['QR','10',16]],at:[[95,48,'29°'],[78,80,'38°']]});
-const FP12=G({vb:'0 0 400 200',P:{a:[20,25],b:[180,20],c:[110,175],d:[275,30],e:[225,160],f:[380,170]},hide:['a','b','c','d','e','f'],seg:['ab','bc','ca','de','ef','fd'],tick:[['ab',1],['df',1],['ac',2],['ef',2]],side:[['bc','12',-16],['de','3x − 6',30]],at:[[52,44,'57°'],[345,155,'41°']]});
-const FP20=G({vb:'0 0 320 210',P:{A:[25,185],B:[120,50],C:[200,25],D:[295,120],F:[175,185]},seg:['AB','BC','CD','BD','BF','FD','AF'],side:[['AB','9',-16],['BC','4',-16],['CD','6',-16],['BD','9',14],['BF','6',-14],['FD','6',16],['AF','10',16]]});
-const FP23=G({vb:'0 0 280 190',P:{A:[30,165],B:[115,25],C:[250,165],D:[140,165]},seg:['AB','BC','CA','BD'],tick:[['AD',1],['DC',1]]});
+const FX4=G({vb:'0 0 260 210',hl:[{v:'A',a:'E',b:'D'},{v:'A',a:'E',b:'B'}],P:{A:[45,55],B:[235,20],D:[225,145],E:[30,185]},seg:['AB','AD','AE','EB','ED'],tick:[['AB',1],['AD',1]]});
+const FC4=G({vb:'0 0 360 220',hl:[{v:'Q',a:'R',b:'S',n:M('∠1')},{v:'S',a:'Q',b:'T',n:M('∠2')}],P:{R:[25,25],Q:[190,45],T:[335,62],S:[205,195]},seg:['RQ','QT','RS','QS','TS'],tick:[['RQ',1],['ST',1]],at:[[180,70,'1'],[216,165,'2']]});
+const FX5=(()=>{const T=[150,120],Z=[40,145],X=pp(T,115,12),S=[115,20],W=[178,15],R=[164,178],Y=[136,190];return G({vb:'0 0 300 220',hl:[{v:'T',a:'S',b:'Z'},{v:'T',a:'W',b:'X'}],P:{S,W,X,Z,Y,R,T},seg:['ZX','SR','WY','SZ','WX','ZY','XR'],nm:{T:[16,12],Y:[-12,14],R:[12,14]}})})();
+const FC5=G({vb:'0 0 330 220',hl:[{v:'K',a:'J',b:'N',n:M('∠1')},{v:'K',a:'M',b:'N',n:M('∠2')}],P:{J:[25,30],K:[165,30],M:[305,30],N:[235,200]},seg:['JM','JN','KN','MN'],at:[[160,58,'1'],[196,58,'2']]});
+const FT6=(()=>{const X=[20,180],Y=[260,35],Z=[340,180],W=[X[0]+.42*(Y[0]-X[0]),X[1]+.42*(Y[1]-X[1])];return G({vb:'0 0 360 210',hl:[{v:'W',a:'X',b:'Z',n:M('∠1')},{v:'Z',a:'W',b:'Y',n:M('∠2')}],P:{X,Y,Z,W},seg:['XY','YZ','XZ','WZ'],tick:[['XW',1],['YZ',1]],nm:{W:[-6,-20]},at:[[W[0]+24,W[1]+24,'1'],[Z[0]-56,Z[1]-44,'2']]})})();
+const FT7=G({vb:'0 0 300 170',hl:[{v:'D',a:'A',b:'B'},{v:'B',a:'C',b:'D'}],P:{A:[45,25],B:[265,25],C:[205,140],D:[90,140]},seg:['AB','BC','CD','DA','DB'],tick:[['AD',1],['CB',1]]});
+const FQ6=G({vb:'0 0 330 200',hl:[{v:'A',a:'D',b:'C',n:M('∠2'),c:'#ff7a00'},{v:'A',a:'C',b:'B',n:M('∠1'),c:'#00b386'}],P:{D:[30,40],C:[300,30],B:[250,165],A:[80,165]},seg:['DC','CB','BA','AD','AC'],side:[['DC','14',-16],['CB','12',-16],['AB','10',16],['AD','10',16]],arc:[['A','B','C',30,'#00b386'],['A','C','D',24,'#ff7a00']],at:[[128,151,'1','#00b386'],[97,117,'2','#ff7a00']]});
+const FQ7=G({vb:'0 0 340 200',hl:[{v:'A',a:'D',b:'C',n:M('∠2'),c:'#ff7a00'},{v:'C',a:'A',b:'B',n:M('∠1'),c:'#00b386'}],P:{A:[135,25],D:[30,170],C:[150,170],B:[320,170]},seg:['AD','DC','CB','AC','AB'],tick:[['AD',2],['CB',2]],at:[[128,62,'2','#00b386'],[165,152,'1','#00b386']]});
+const FP8=G({vb:'0 0 300 220',hl:[{v:'A',a:'B',b:'C'},{v:'G',a:'D',b:'E'}],P:{A:[60,25],B:[215,55],C:[35,130],D:[110,200],E:[245,95],G:[255,200]},seg:['AB','BC','CA','DE','EG','GD'],side:[['AB','6',-16],['AC','3',16],['CB','4',16],['DE','5',-16],['EG','3',-16],['DG','6',16]]});
+const FP10=G({vb:'0 0 270 200',hl:[{v:'Q',a:'P',b:'S'},{v:'Q',a:'R',b:'S'}],P:{Q:[35,25],P:[175,25],S:[230,175],R:[85,175]},seg:['QP','PS','SR','RQ','QS'],side:[['QP','10',-16],['QR','10',16]],at:[[95,48,'29°'],[78,80,'38°']]});
+const FP12=G({vb:'0 0 400 200',hl:[{v:'a',a:'b',b:'c',n:M('57°'),sn:M('12')},{v:'f',a:'d',b:'e',n:M('41°'),sn:M('3<i>x</i> − 6')}],P:{a:[20,25],b:[180,20],c:[110,175],d:[275,30],e:[225,160],f:[380,170]},hide:['a','b','c','d','e','f'],seg:['ab','bc','ca','de','ef','fd'],tick:[['ab',1],['df',1],['ac',2],['ef',2]],side:[['bc','12',-16],['de','3x − 6',30]],at:[[52,44,'57°'],[345,155,'41°']]});
+const FP20=G({vb:'0 0 320 210',hl:[{v:'D',a:'B',b:'C'},{v:'D',a:'F',b:'B'}],P:{A:[25,185],B:[120,50],C:[200,25],D:[295,120],F:[175,185]},seg:['AB','BC','CD','BD','BF','FD','AF'],side:[['AB','9',-16],['BC','4',-16],['CD','6',-16],['BD','9',14],['BF','6',-14],['FD','6',16],['AF','10',16]]});
+const FP23=G({vb:'0 0 280 190',hl:[{v:'D',a:'A',b:'B'},{v:'D',a:'B',b:'C'}],P:{A:[30,165],B:[115,25],C:[250,165],D:[140,165]},seg:['AB','BC','CA','BD'],tick:[['AD',1],['DC',1]]});
 
 /* ===================== أسئلة الاختيار من متعدد ===================== */
 const TQ={
