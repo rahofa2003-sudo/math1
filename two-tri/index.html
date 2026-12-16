@@ -172,6 +172,7 @@ textarea.inp{min-height:110px}
 .hlbar button{border:0;border-radius:999px;padding:6px 14px;font:800 18px Tajawal;color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .hlbar button:active{transform:translateY(2px)}
 .hlcap{min-height:34px;text-align:center;font-weight:800;font-size:22px;margin-top:6px;line-height:1.6}
+.sumt td.sfig{padding:4px}.sumt .hlbar,.sumt .hlcap{display:none}.sumt svg.fig{max-width:230px;max-height:170px;display:block;margin:2px auto}
 .pf td{font-size:24px}.pf td.drop{height:58px;min-width:0}.pf td.drop:first-child{text-align:start}
 
 /* ===== شريط أدوات الكتابة ===== */
@@ -341,6 +342,9 @@ const FT5=(()=>{const T=[0,0],V=pa(T,8,235),U=pa(T,4,235-27),W=pa(T,4,235+37),P=
 /* تدريب على اختبار 25: TL=TR=12 ، TB≈20.6 ، ∠BTR=46° ⇒ BR=15 ، LB=14 */
 const F25=(()=>{const T=[0,0],B=pa(T,20.6,250),R=pa(T,12,250+46),L=c3(T,B,12,14,1),P=fit({T,L,B,R},280,220);
  return G({vb:'0 0 280 220',P,hide:['T','L','B','R'],hl:[{v:'T',a:'L',b:'B',n:M('(5<i>x</i> − 14)°'),sn:M('14')},{v:'T',a:'B',b:'R',n:M('46°'),sn:M('15')}],seg:['TL','LB','BR','RT','TB'],side:[['TLB','12',16],['TRB','12',16],['LBT','14',16],['BRT','15',16]],at:[angAt(P,'T','B','R',58,'46°'),[P.T[0]-30,P.T[1]-22,'(5x − 14)°']]})})();
+/* مثال 2 (التزلج): 17.5 m ثم 15 m ، انحراف A 35° ، انحراف B 40° */
+const FSK=(()=>{const C=[0,0],m=[-17.5,0],n=[17.5,0],A=pa(m,15,180-35),B=pa(n,15,40),P=fit({C,m,n,A,B},320,130);
+ return G({vb:'0 0 320 130',P,hide:['m','n'],hl:[{v:'m',a:'C',b:'A',n:M('145°'),sn:M('<i>AC</i>')},{v:'n',a:'C',b:'B',n:M('140°'),sn:M('<i>BC</i>')}],seg:['Cm','mA','Cn','nB',['CA','#ff2e88',3,1],['CB','#ff2e88',3,1]],side:[['CmA','17.5',14],['CnB','17.5',14],['mAC','15',14],['nBC','15',14]],at:[angAt(P,'m','C','A',30,'145°'),angAt(P,'n','C','B',30,'140°')],dot:['C','A','B']})})();
 /* الحصة الثانية */
 /* مثال 4: AB=AD */
 const FX4=(()=>{const A=[0,0],B=pa(A,190,10),D=pa(A,190,-25),E=[-15,135],P=fit({A,B,D,E},250,190);
@@ -717,9 +721,10 @@ add({id:'s2-fin',s:S2,k:'eval',t:'التقويم الختامي للحصة ال�
 ${ans('<div class="box g"><b>الشبه:</b> كلتاهما تتعامل مع مثلثين فيهما ضلعان متطابقان والزاوية المحصورة بينهما.<br><b>الاختلاف:</b> في المسلّمة تكون الزاويتان المحصورتان <b>متطابقتين</b> فيتطابق المثلثان (والضلع الثالث متطابق)، أما في المتباينة فالزاويتان <b>غير متساويتين</b>، فيكون الضلع الثالث المقابل للزاوية الأكبر <b>أطول</b>.</div>')}</div></div>`});
 
 add({id:'s2-sum',s:S2,k:'eval',t:'ملخص الدرس (نشاط مطابقة)',h:`
-<div class="band b-sky">🧩 ملخص — اضغطي على الخانة الفارغة لتظهر الإجابة</div>
-<table class="tbl"><tr><th>المعطى (ضلعان متطابقان و…)</th><th>النتيجة</th><th>المبرر</th></tr>
-${[[M('55° &gt; 51°'),M('<i>XY</i> &gt; <i>WX</i>'),'متباينة SAS'],[M('3.6 &gt; 3'),M('<i>m</i>∠<i>BFC</i> &gt; <i>m</i>∠<i>DCF</i>'),'عكس متباينة SAS'],[M('<i>JE</i> &gt; <i>EG</i>'),M('8'+F('1','3')+' &lt; <i>x</i> &lt; 27.5'),'عكس SAS + الزاوية أقل من 180°'],[M('145° &gt; 140°'),'المتزلج A أبعد','متباينة SAS'],[M('<i>m</i>∠1 &gt; <i>m</i>∠2')+' (زاوية خارجية)',M('<i>RS</i> &gt; <i>TQ</i>'),'متباينة SAS']].map(r=>`<tr><td><b>${r[0]}</b></td><td class="drop" data-a="${esc(r[1])}">؟</td><td class="drop" data-a="${esc(r[2])}">؟</td></tr>`).join('')}</table>`,init:()=>document.querySelectorAll('.drop').forEach(d=>d.onclick=()=>{d.innerHTML=d.dataset.a;d.style.background='#d8fbe9'})});
+<div class="band b-sky">🧩 ملخص — انظري إلى الشكل، ثم اضغطي على الخانة الفارغة لتظهر الإجابة</div>
+<table class="tbl sumt"><tr><th style="width:24%">الشكل</th><th>المعطى (ضلعان متطابقان و…)</th><th>النتيجة</th><th>المبرر</th></tr>
+${[['مثال 1a',FX1a,M('55° &gt; 51°'),M('<i>XY</i> &gt; <i>WX</i>'),'متباينة SAS'],['مثال 1b',FX1b,M('3.6 &gt; 3'),M('<i>m</i>∠<i>BFC</i> &gt; <i>m</i>∠<i>DCF</i>'),'عكس متباينة SAS'],['مثال 3',FX3,M('<i>JE</i> = 11 &gt; <i>EG</i> = 9'),M('8'+F('1','3')+' &lt; <i>x</i> &lt; 27.5'),'عكس SAS + الزاوية أقل من 180°'],['مثال 2 (التزلج)',FSK,M('145° &gt; 140°'),'المتزلج A أبعد','متباينة SAS'],['تحقق من فهمك 4',FC4,M('<i>m</i>∠1 &gt; <i>m</i>∠2')+' (∠1 خارجية)',M('<i>RS</i> &gt; <i>TQ</i>'),'متباينة SAS']].map(r=>`<tr><td class="sfig"><span class="chip" style="background:var(--blue);font-size:16px">${r[0]}</span>${r[1]}</td><td><b>${r[2]}</b></td><td class="drop" data-a="${esc(r[3])}">؟</td><td class="drop" data-a="${esc(r[4])}">؟</td></tr>`).join('')}</table>
+<p class="small" style="text-align:center">👆 اضغطي على الزاوية أو الضلع في الشكل ليظهر ما يقابله</p>`,init:()=>document.querySelectorAll('.drop').forEach(d=>d.onclick=()=>{d.innerHTML=d.dataset.a;d.style.background='#d8fbe9'})});
 
 add({id:'s2-mem3',s:S2,k:'eval',t:'شريط الذكريات لبداية الحصة القادمة',act:'mem3',h:`
 <div class="band b-vio">🎞️ شريط الذكريات — لبداية الحصة القادمة (مراجعة المتباينات في مثلثين)</div>
