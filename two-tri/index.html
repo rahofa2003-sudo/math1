@@ -173,6 +173,10 @@ textarea.inp{min-height:110px}
 .hlbar button:active{transform:translateY(2px)}
 .hlcap{min-height:34px;text-align:center;font-weight:800;font-size:22px;margin-top:6px;line-height:1.6}
 .sumt td.sfig{padding:4px}.sumt .hlbar,.sumt .hlcap{display:none}.sumt svg.fig{max-width:230px;max-height:170px;display:block;margin:2px auto}
+.pairw{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start;margin-top:8px}
+.pairw .pq svg.fig{max-height:46vh}.pairw .ps{position:sticky;top:0;min-height:100%}.pst{font:900 22px Tajawal;color:var(--blue);margin-bottom:6px}
+.lvtabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}.lvtabs button{border:3px solid var(--c);background:#fff;color:#1b1740;border-radius:999px;padding:8px 18px;font:900 20px Tajawal;cursor:pointer}.lvtabs button.on{background:var(--c);color:#fff}
+.lvp{border:3px solid;border-radius:22px;padding:12px 16px}
 .pf td{font-size:24px}.pf td.drop{height:58px;min-width:0}.pf td.drop:first-child{text-align:start}
 
 /* ===== شريط أدوات الكتابة ===== */
@@ -405,10 +409,13 @@ function wireMcq(root){root.querySelectorAll('.mcq').forEach(m=>{const t=TQ[m.da
 const ACTS={
  mem1:'شريط الذكريات: مراجعة متباينة المثلث (تحصيلي 1 ، 3 ، 4)',
  hk1:'العصف الذهني: الرافعة وإطار السيارة',
- c1:'تحقق من فهمك 1: قارني بين القياسات (1A ، 1B)',
- ta1:'تأكد (1 ، 2): قارني بين القياسين — السبورات البيضاء',
+ c1:'تحقق من فهمك 1A: قارني بين JK و MQ',
+ c1b:'تحقق من فهمك 1B: قارني بين m∠SRT و m∠VRT',
+ ta1:'تأكد 1: قارني بين m∠ACB و m∠GDE',
+ ta1b:'تأكد 2: قارني بين JL و KM',
  c3:'تحقق من فهمك 3: أوجدي مدى القيم الممكنة لـ x',
- ta2:'تأكد (4 ، 5): اكتبي متباينة تمثل مدى قيم x',
+ ta2:'تأكد 4: اكتبي متباينة تمثل مدى قيم x',
+ ta2b:'تأكد 5: اكتبي متباينة تمثل مدى قيم x',
  d1:'التعليم المتمايز (الحصة 1): اختاري مستواكِ وحلّي',
  f1:'التقويم الختامي (الحصة 1): تدريب على اختبار 25 + تحصيلي 7',
  mem2:'شريط الذكريات: مراجعة الحصة الأولى',
@@ -461,6 +468,11 @@ const cmp=(a,op,b)=>M(a+' <span style="color:var(--pink)">'+op+'</span> '+b);
 const goal1='الهدف الأول: أطبّق متباينة SAS أو عكسها لإجراء مقارنات بين عناصر مثلثين';
 const goal2='الهدف الثاني: أُثبت صحة العلاقات باستعمال متباينة SAS أو عكسها';
 
+
+/* حل مقابل للرسم: السؤال والرسم في جهة، وخطوات الحل في الجهة المقابلة */
+const pair=(q,fig,sol,extra='')=>`<div class="pairw"><div class="pq">${q}${fig||''}${extra}</div><div class="ps box b"><div class="pst">✍️ خطوات الحل</div>${sol}</div></div>`;
+const lvTabs=(levels)=>`<div class="lvtabs">${levels.map((l,i)=>`<button data-lv="${i}" class="${i?'':'on'}" style="--c:${l.c}">${l.t}</button>`).join('')}</div>${levels.map((l,i)=>`<div class="lvp" data-lp="${i}" ${i?'hidden':''} style="background:${l.bg};border-color:${l.c}">${pair(l.q,l.fig,l.sol)}</div>`).join('')}`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const r=b.closest('.slide')||document;r.querySelectorAll('[data-lv]').forEach(x=>x.classList.toggle('on',x===b));r.querySelectorAll('[data-lp]').forEach(p=>p.hidden=p.dataset.lp!==b.dataset.lv)});
 const SL=[];
 const add=(o)=>SL.push(o);
 
@@ -543,34 +555,33 @@ add({id:'s1-map',s:S1,k:'teach',t:'خريطة مفاهيم: متباينة ضل�
 <div class="band b-sky">🗺️ خريطة المفاهيم — اضغطي على كل فرع لتتذكري</div>
 ${cmap(false)}`,init:()=>wireMap()});
 
-add({id:'s1-ex1',s:S1,k:'ex',t:'مثال 1: استعمال متباينة SAS وعكسها',h:`
-<div class="band b-grn">مثال 1 — استعمال متباينة SAS وعكسها (الحوار والمناقشة)</div>
-<p class="big" style="font-size:27px;margin-top:0">قارني بين القياسين المحددين في كلٍّ من السؤالين الآتيين:</p>
-<div class="grid2" style="align-items:start">
-<div class="box b"><b>a)</b> ${M('<i>WX</i> , <i>XY</i>')}${FX1a}
-${steps([['في المثلثين '+M('<i>WXZ</i> , <i>YXZ</i>'),''],[M(O('WZ')+' ≅ '+O('YZ')+' , '+O('XZ')+' ≅ '+O('XZ')),'معطى ، خاصية الانعكاس'],[M('<i>m</i>∠<i>YZX</i> &gt; <i>m</i>∠<i>WZX</i>')+' ('+M('55° &gt; 51°')+')','الزاويتان المحصورتان'],[cmp('<i>WX</i>','&lt;','<i>XY</i>')+' ✔','متباينة SAS']])}</div>
-<div class="box b"><b>b)</b> ${M('<i>m</i>∠<i>FCD</i> , <i>m</i>∠<i>BFC</i>')}${FX1b}
-${steps([['في المثلثين '+M('<i>BCF</i> , <i>DFC</i>'),''],[M(O('BF')+' ≅ '+O('DC')+' , '+O('FC')+' ≅ '+O('CF')),'معطى ، خاصية الانعكاس'],[M('<i>BC</i> &gt; <i>FD</i>')+' ('+M('3.6 &gt; 3')+')','الضلعان الثالثان'],[cmp('<i>m</i>∠<i>BFC</i>','&gt;','<i>m</i>∠<i>DCF</i>')+' ✔','عكس متباينة SAS']])}</div></div>`});
+add({id:'s1-ex1',s:S1,k:'ex',t:'مثال 1a: استعمال متباينة SAS',h:`
+<div class="band b-grn">مثال 1 (a) — استعمال متباينة SAS (الحوار والمناقشة)</div>
+${pair(`<p class="big" style="font-size:27px;margin-top:0"><b>a)</b> قارني بين ${M('<i>WX</i> , <i>XY</i>')}</p>`,FX1a,steps([['في المثلثين '+M('<i>WXZ</i> , <i>YXZ</i>'),''],[M(O('WZ')+' ≅ '+O('YZ')),'معطى'],[M(O('XZ')+' ≅ '+O('XZ')),'خاصية الانعكاس'],[M('<i>m</i>∠<i>YZX</i> &gt; <i>m</i>∠<i>WZX</i>')+' ('+M('55° &gt; 51°')+')','الزاويتان المحصورتان'],[cmp('<i>WX</i>','&lt;','<i>XY</i>')+' ✔','متباينة SAS']]))}`});
+
+add({id:'s1-ex1b',s:S1,k:'ex',t:'مثال 1b: استعمال عكس متباينة SAS',h:`
+<div class="band b-grn">مثال 1 (b) — استعمال عكس متباينة SAS (الحوار والمناقشة)</div>
+${pair(`<p class="big" style="font-size:27px;margin-top:0"><b>b)</b> قارني بين ${M('<i>m</i>∠<i>FCD</i> , <i>m</i>∠<i>BFC</i>')}</p>`,FX1b,steps([['في المثلثين '+M('<i>BCF</i> , <i>DFC</i>'),''],[M(O('BF')+' ≅ '+O('DC')),'معطى'],[M(O('FC')+' ≅ '+O('CF')),'خاصية الانعكاس'],[M('<i>BC</i> &gt; <i>FD</i>')+' ('+M('3.6 &gt; 3')+')','الضلعان الثالثان'],[cmp('<i>m</i>∠<i>BFC</i>','&gt;','<i>m</i>∠<i>DCF</i>')+' ✔','عكس متباينة SAS']]))}`});
 
 add({id:'s1-r1',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 1 (تحصيلي 6)',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 1</div>${mcq(6)}`});
 
-add({id:'s1-c1',s:S1,k:'chk',t:'تحقق من فهمك 1',act:'c1',h:`
-<div class="band b-yel">✅ تحقق من فهمك 1 — الحوار والمناقشة</div>
+add({id:'s1-c1',s:S1,k:'chk',t:'تحقق من فهمك 1A',act:'c1',h:`
+<div class="band b-yel">✅ تحقق من فهمك 1A — الحوار والمناقشة</div>
 ${strat('الحوار والمناقشة + التقويم الذاتي','تناقش كل طالبة زميلتها: ما الضلعان المتطابقان؟ ما المعلوم: الزاويتان أم الضلعان الثالثان؟ ثم تحل وترسل الحل بالباركود.')}
-<p class="big" style="font-size:27px;margin:12px 0 0">قارني بين القياسات المعطاة في كلٍّ من السؤالين الآتيين:</p>
-<div class="grid2" style="align-items:start">
-<div class="box b"><b>1A)</b> ${M('<i>JK</i> , <i>MQ</i>')}${FC1a}${ans('في '+M('Δ<i>JKL</i>')+' و '+M('Δ<i>MQP</i>')+': '+M('<i>KL</i> = <i>QP</i> = 12')+' ، '+M('<i>JL</i> = <i>MP</i> = 15')+'<br>والزاويتان المحصورتان: '+M('72° &gt; 61°')+'<br>إذن '+cmp('<i>JK</i>','&gt;','<i>MQ</i>')+' (متباينة SAS)')}</div>
-<div class="box b"><b>1B)</b> ${M('<i>m</i>∠<i>SRT</i> , <i>m</i>∠<i>VRT</i>')}${FC1b}${ans('في '+M('Δ<i>SRT</i>')+' و '+M('Δ<i>VRT</i>')+': '+M('<i>RS</i> = <i>RV</i> = 8')+' ، '+M(O('RT'))+' مشترك<br>والضلعان الثالثان: '+M('<i>ST</i> = 6 &lt; <i>VT</i> = 11')+'<br>إذن '+cmp('<i>m</i>∠<i>SRT</i>','&lt;','<i>m</i>∠<i>VRT</i>')+' (عكس متباينة SAS)')}</div></div>
-<div style="margin-top:10px">${timer(240)}</div>`});
+${pair(`<p class="big" style="font-size:27px;margin:10px 0 0"><b>1A)</b> قارني بين ${M('<i>JK</i> , <i>MQ</i>')}</p>`,FC1a,steps([['في '+M('Δ<i>JKL</i>')+' و '+M('Δ<i>MQP</i>'),''],[M('<i>KL</i> = <i>QP</i> = 12'),'من الشكل'],[M('<i>JL</i> = <i>MP</i> = 15'),'من الشكل'],[M('<i>m</i>∠<i>L</i> = 72° &gt; <i>m</i>∠<i>P</i> = 61°'),'الزاويتان المحصورتان'],[cmp('<i>JK</i>','&gt;','<i>MQ</i>')+' ✔','متباينة SAS']]),`<div style="margin-top:8px">${timer(120)}</div>`)}`});
 
-add({id:'s1-ta1',s:S1,k:'chk',t:'تأكد (1 ، 2): السبورات البيضاء',act:'ta1',h:`
-<div class="band b-grn">📝 تأكد (1 ، 2)</div>
-${strat('السبورات البيضاء — الزمن دقيقتان','تكتب كل طالبة المقارنة والمبرر على سبورتها الصغيرة وترفعها عند انتهاء الوقت.')}
-<p class="big" style="font-size:27px;margin:12px 0 0">قارني بين القياسين المحددين في كلٍّ من السؤالين الآتيين:</p>
-<div class="grid2" style="align-items:start">
-<div class="box b"><b>1)</b> ${M('<i>m</i>∠<i>ACB</i> , <i>m</i>∠<i>GDE</i>')}${FT1}${ans(''+M('<i>CA</i> = <i>DG</i> = 5')+' ، '+M('<i>CB</i> = <i>DE</i> = 4')+'<br>الضلعان الثالثان: '+M('<i>AB</i> = 3.2 &gt; <i>EG</i> = 3')+'<br>إذن '+cmp('<i>m</i>∠<i>ACB</i>','&gt;','<i>m</i>∠<i>GDE</i>')+' (عكس متباينة SAS)')}</div>
-<div class="box b"><b>2)</b> ${M('<i>JL</i> , <i>KM</i>')}${FT2}${ans(''+M('<i>KJ</i> = <i>LM</i> = 6')+' ، '+M(O('KL'))+' مشترك<br>الزاويتان المحصورتان: '+M('<i>m</i>∠<i>JKL</i> = 47° &lt; <i>m</i>∠<i>KLM</i> = 81°')+'<br>إذن '+cmp('<i>JL</i>','&lt;','<i>KM</i>')+' (متباينة SAS)')}</div></div>
-<div style="margin-top:10px">${timer(120)}</div>`});
+add({id:'s1-c1b',s:S1,k:'chk',t:'تحقق من فهمك 1B',act:'c1b',h:`
+<div class="band b-yel">✅ تحقق من فهمك 1B — الحوار والمناقشة</div>
+${pair(`<p class="big" style="font-size:27px;margin-top:0"><b>1B)</b> قارني بين ${M('<i>m</i>∠<i>SRT</i> , <i>m</i>∠<i>VRT</i>')}</p>`,FC1b,steps([['في '+M('Δ<i>SRT</i>')+' و '+M('Δ<i>VRT</i>'),''],[M('<i>RS</i> = <i>RV</i> = 8'),'من الشكل'],[M(O('RT')+' ≅ '+O('RT')),'خاصية الانعكاس'],[M('<i>ST</i> = 6 &lt; <i>VT</i> = 11'),'الضلعان الثالثان'],[cmp('<i>m</i>∠<i>SRT</i>','&lt;','<i>m</i>∠<i>VRT</i>')+' ✔','عكس متباينة SAS']]),`<div style="margin-top:8px">${timer(120)}</div>`)}`});
+
+add({id:'s1-ta1',s:S1,k:'chk',t:'تأكد 1: السبورات البيضاء',act:'ta1',h:`
+<div class="band b-grn">📝 تأكد (1)</div>
+${strat('السبورات البيضاء — الزمن دقيقة','تكتب كل طالبة المقارنة والمبرر على سبورتها الصغيرة وترفعها عند انتهاء الوقت.')}
+${pair(`<p class="big" style="font-size:27px;margin:10px 0 0"><b>1)</b> قارني بين ${M('<i>m</i>∠<i>ACB</i> , <i>m</i>∠<i>GDE</i>')}</p>`,FT1,steps([[M('<i>CA</i> = <i>DG</i> = 5'),'من الشكل'],[M('<i>CB</i> = <i>DE</i> = 4'),'من الشكل'],[M('<i>AB</i> = 3.2 &gt; <i>EG</i> = 3'),'الضلعان الثالثان'],[cmp('<i>m</i>∠<i>ACB</i>','&gt;','<i>m</i>∠<i>GDE</i>')+' ✔','عكس متباينة SAS']]),`<div style="margin-top:8px">${timer(60)}</div>`)}`});
+
+add({id:'s1-ta1b',s:S1,k:'chk',t:'تأكد 2: السبورات البيضاء',act:'ta1b',h:`
+<div class="band b-grn">📝 تأكد (2)</div>
+${pair(`<p class="big" style="font-size:27px;margin-top:0"><b>2)</b> قارني بين ${M('<i>JL</i> , <i>KM</i>')}</p>`,FT2,steps([[M('<i>KJ</i> = <i>LM</i> = 6'),'من الشكل'],[M(O('KL')+' ≅ '+O('KL')),'خاصية الانعكاس'],[M('<i>m</i>∠<i>JKL</i> = 47° &lt; <i>m</i>∠<i>KLM</i> = 81°'),'الزاويتان المحصورتان'],[cmp('<i>JL</i>','&lt;','<i>KM</i>')+' ✔','متباينة SAS']]),`<div style="margin-top:8px">${timer(60)}</div>`)}`});
 
 add({id:'s1-ice',s:S1,k:'hook',t:'كسر الجمود: أطول أم أقصر؟',h:`
 <div class="band b-pink">🎉 كسر الجمود — دقيقتان من الحماس!</div>
@@ -596,14 +607,14 @@ ${strat('السبورات البيضاء — الزمن 5 دقائق','تحل ك
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:27px"><b>3)</b> أوجدي متباينة تمثل مدى القيم الممكنة لـ ${M('<i>x</i>')}.</p>${FC3}<div style="margin-top:10px">${timer(300)}</div></div>
 <div class="box b">${ans(steps([[M('5<i>x</i> + 2 &lt; 47'),'متباينة SAS ('+M('55° &lt; 68°')+')'],[M('5<i>x</i> &lt; 45'),'بالطرح'],[M('<i>x</i> &lt; 9'),'بالقسمة'],[M('5<i>x</i> + 2 &gt; 0'),'طول أي قطعة مستقيمة أكبر من صفر'],[M('5<i>x</i> &gt; −2'),'بالطرح'],[M('<i>x</i> &gt; −'+F('2','5')),'بالقسمة'],['متباينة مدى القيم الممكنة: '+M('−'+F('2','5')+' &lt; <i>x</i> &lt; 9')+' ✔','']]),'اكشفي الحل خطوة بخطوة')}</div></div>`});
 
-add({id:'s1-ta2',s:S1,k:'chk',t:'تأكد (4 ، 5): فكّر – اكتب – زاوج – شارك',act:'ta2',h:`
-<div class="band b-grn">📝 تأكد (4 ، 5) — التقويم الذاتي</div>
+add({id:'s1-ta2',s:S1,k:'chk',t:'تأكد 4: فكّر – اكتب – زاوج – شارك',act:'ta2',h:`
+<div class="band b-grn">📝 تأكد (4) — التقويم الذاتي</div>
 ${strat('فكّر، اكتب، ناقش زميلك، شارك الجميع','فكّري واكتبي وحدكِ، ثم ناقشي زميلتكِ، ثم شاركن الصف وأرسلن الحل بالباركود.')}
-<p class="big" style="font-size:27px;margin:12px 0 0">اكتبي متباينة تمثل مدى القيم الممكنة لـ ${M('<i>x</i>')} في كلٍّ مما يأتي:</p>
-<div class="grid2" style="align-items:start">
-<div class="box b"><b>4)</b>${FT4}${ans(steps([[M('2<i>x</i> − 7 &lt; 41'),'عكس متباينة SAS ('+M('4 &lt; 5')+')'],[M('2<i>x</i> &lt; 48'),'بالجمع'],[M('<i>x</i> &lt; 24'),'بالقسمة'],[M('2<i>x</i> − 7 &gt; 0'),'قياس أي زاوية في المثلث أكبر من صفر'],[M('2<i>x</i> &gt; 7'),'بالجمع'],[M('<i>x</i> &gt; '+F('7','2')),'بالقسمة'],['مدى القيم الممكنة: '+M(F('7','2')+' &lt; <i>x</i> &lt; 24')+' ✔','']]),'اكشفي الحل')}</div>
-<div class="box b"><b>5)</b>${FT5}${ans(steps([[M('3<i>x</i> − 5 &lt; 2<i>x</i> + 3'),'متباينة SAS ('+M('27° &lt; 37°')+')'],[M('<i>x</i> &lt; 8'),'بطرح 2x وجمع 5'],[M('3<i>x</i> − 5 &gt; 0'),'طول أي قطعة أكبر من صفر'],[M('<i>x</i> &gt; '+F('5','3')),'بالجمع ثم القسمة'],['مدى القيم الممكنة: '+M(F('5','3')+' &lt; <i>x</i> &lt; 8')+' ✔','']]),'اكشفي الحل')}</div></div>
-<div style="margin-top:10px">${timer(300)}</div>`});
+${pair(`<p class="big" style="font-size:27px;margin:10px 0 0"><b>4)</b> اكتبي متباينة تمثل مدى القيم الممكنة لـ ${M('<i>x</i>')}</p>`,FT4,steps([[M('2<i>x</i> − 7 &lt; 41'),'عكس متباينة SAS ('+M('4 &lt; 5')+')'],[M('2<i>x</i> &lt; 48'),'بالجمع'],[M('<i>x</i> &lt; 24'),'بالقسمة'],[M('2<i>x</i> − 7 &gt; 0'),'قياس أي زاوية في المثلث أكبر من صفر'],[M('2<i>x</i> &gt; 7'),'بالجمع'],[M('<i>x</i> &gt; '+F('7','2')),'بالقسمة'],['مدى القيم الممكنة: '+M(F('7','2')+' &lt; <i>x</i> &lt; 24')+' ✔','']]),`<div style="margin-top:8px">${timer(180)}</div>`)}`});
+
+add({id:'s1-ta2b',s:S1,k:'chk',t:'تأكد 5: فكّر – اكتب – زاوج – شارك',act:'ta2b',h:`
+<div class="band b-grn">📝 تأكد (5) — التقويم الذاتي</div>
+${pair(`<p class="big" style="font-size:27px;margin-top:0"><b>5)</b> اكتبي متباينة تمثل مدى القيم الممكنة لـ ${M('<i>x</i>')}</p>`,FT5,steps([[M('3<i>x</i> − 5 &lt; 2<i>x</i> + 3'),'متباينة SAS ('+M('27° &lt; 37°')+')'],[M('<i>x</i> − 5 &lt; 3'),'بطرح 2x'],[M('<i>x</i> &lt; 8'),'بالجمع'],[M('3<i>x</i> − 5 &gt; 0'),'طول أي قطعة أكبر من صفر'],[M('3<i>x</i> &gt; 5'),'بالجمع'],[M('<i>x</i> &gt; '+F('5','3')),'بالقسمة'],['مدى القيم الممكنة: '+M(F('5','3')+' &lt; <i>x</i> &lt; 8')+' ✔','']]),`<div style="margin-top:8px">${timer(180)}</div>`)}`});
 
 add({id:'s1-diff',s:S1,k:'chk',t:'التعليم المتمايز: مستويات تفكير متدرجة',act:'d1',h:`
 <div class="band b-vio">🌈 التعليم المتمايز — اختاري المستوى المناسب لكِ (تدرب وحل المسائل)</div>
@@ -654,9 +665,7 @@ ${steps([['<b>افهم:</b> لكلٍّ من المتزلجين مثلث ضلعا
 add({id:'s2-c2',s:S2,k:'chk',t:'تحقق من فهمك 2: التزلج على الجليد',act:'c2',h:`
 <div class="band b-yel">✅ تحقق من فهمك 2</div>
 ${strat('الرؤوس المرقّمة معًا','لكل عضو في المجموعة رقم، تتأكد المجموعة أن الجميع يعرف الحل، ثم تختار المعلمة رقمًا عشوائيًّا لتشرح صاحبته، وترسل المجموعة الحل بالباركود.')}
-<div class="grid2" style="align-items:start;margin-top:12px"><div><p style="font-size:24px"><b>2) التزلج على الجليد:</b> انطلقت مجموعتان من المتزلجين من المكان نفسه، فقطعت المجموعة A مسافة ${M('4 mi')} في اتجاه الشرق، ثم انحرفت ${M('70°')} في اتجاه الشمال الشرقي قاطعةً مسافة ${M('3 mi')}، وقطعت المجموعة B مسافة ${M('4 mi')} في اتجاه الغرب، ثم انحرفت ${M('75°')} في اتجاه الشمال الغربي قاطعةً ${M('3 mi')}. أيّ مجموعة كانت الأبعد عن مكان الانطلاق عند هذه اللحظة؟ وضّحي إجابتك.</p>${timer(300)}</div>
-<div><svg class="fig" viewBox="0 0 440 200"><rect width="440" height="200" rx="16" fill="#eef9ef"/><line x1="20" y1="170" x2="420" y2="170" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><line x1="70" y1="170" x2="370" y2="170" stroke="#ff2e88" stroke-width="4"/><line x1="70" y1="170" x2="41" y2="62" stroke="#ff2e88" stroke-width="4"/><line x1="370" y1="170" x2="408" y2="65" stroke="#ff2e88" stroke-width="4"/><line x1="220" y1="170" x2="41" y2="62" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><line x1="220" y1="170" x2="408" y2="65" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><circle cx="220" cy="170" r="6" fill="#ff2e88"/><circle cx="41" cy="62" r="6" fill="#ff2e88"/><circle cx="408" cy="65" r="6" fill="#ff2e88"/><g direction="ltr" text-anchor="middle" style="font:700 18px 'Times New Roman',serif;fill:#c2185b"><text x="32" y="48" style="font-style:italic">B</text><text x="420" y="52" style="font-style:italic">A</text><text x="220" y="194" style="font-style:italic">C</text><text x="145" y="192">4 mi</text><text x="295" y="192">4 mi</text><text x="40" y="115">3 mi</text><text x="410" y="115">3 mi</text><text x="92" y="160">75°</text><text x="350" y="160">70°</text></g></svg>
-${ans('<div class="box g">الزاوية المحصورة للمجموعة A: '+M('180° − 70° = 110°')+'<br>الزاوية المحصورة للمجموعة B: '+M('180° − 75° = 105°')+'<br>بما أن '+M('110° &gt; 105°')+' فإن '+M('<i>AC</i> &gt; <i>BC</i>')+' بمتباينة SAS ⇐ <b>المجموعة A أبعد عن مكان الانطلاق</b>.</div>')}</div></div>`});
+${pair(`<p style="font-size:22px;margin:10px 0 4px"><b>2) التزلج على الجليد:</b> انطلقت مجموعتان من المتزلجين من المكان نفسه، فقطعت المجموعة A مسافة ${M('4 mi')} في اتجاه الشرق، ثم انحرفت ${M('70°')} في اتجاه الشمال الشرقي قاطعةً مسافة ${M('3 mi')}، وقطعت المجموعة B مسافة ${M('4 mi')} في اتجاه الغرب، ثم انحرفت ${M('75°')} في اتجاه الشمال الغربي قاطعةً ${M('3 mi')}. أيّ مجموعة كانت الأبعد عن مكان الانطلاق؟ وضّحي إجابتك.</p>`,`<svg class="fig" viewBox="0 0 440 200"><rect width="440" height="200" rx="16" fill="#eef9ef"/><line x1="20" y1="170" x2="420" y2="170" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><line x1="70" y1="170" x2="370" y2="170" stroke="#ff2e88" stroke-width="4"/><line x1="70" y1="170" x2="41" y2="62" stroke="#ff2e88" stroke-width="4"/><line x1="370" y1="170" x2="408" y2="65" stroke="#ff2e88" stroke-width="4"/><line x1="220" y1="170" x2="41" y2="62" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><line x1="220" y1="170" x2="408" y2="65" stroke="#ff2e88" stroke-width="3" stroke-dasharray="8 6"/><circle cx="220" cy="170" r="6" fill="#ff2e88"/><circle cx="41" cy="62" r="6" fill="#ff2e88"/><circle cx="408" cy="65" r="6" fill="#ff2e88"/><g direction="ltr" text-anchor="middle" style="font:700 18px 'Times New Roman',serif;fill:#c2185b"><text x="32" y="48" style="font-style:italic">B</text><text x="420" y="52" style="font-style:italic">A</text><text x="220" y="194" style="font-style:italic">C</text><text x="145" y="192">4 mi</text><text x="295" y="192">4 mi</text><text x="40" y="115">3 mi</text><text x="410" y="115">3 mi</text><text x="92" y="160">75°</text><text x="350" y="160">70°</text></g></svg>`,steps([['المثلثان: ضلعاهما '+M('4 mi')+' و '+M('3 mi')+' متطابقان',''],['الزاوية المحصورة للمجموعة A: '+M('180° − 70° = 110°'),'زاويتان متجاورتان على مستقيم'],['الزاوية المحصورة للمجموعة B: '+M('180° − 75° = 105°'),'زاويتان متجاورتان على مستقيم'],[M('110° &gt; 105°')+' ⇐ '+M('<i>AC</i> &gt; <i>BC</i>'),'متباينة SAS'],['<b>المجموعة A أبعد عن مكان الانطلاق</b> ✔','']]),`<div style="margin-top:8px">${timer(300)}</div>`)}`});
 
 add({id:'s2-ex4',s:S2,k:'ex',t:'مثال 4: إثبات علاقات المثلث باستعمال متباينة SAS',h:`
 <div class="band b-grn">مثال 4 — إثبات علاقات المثلث باستعمال متباينة SAS (برهان ذو عمودين)</div>
