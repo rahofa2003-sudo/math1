@@ -393,7 +393,7 @@ ${strat('المواجهة (اكشف أوراقك — Showdown)','تحل كل ط�
 <div class="grid2">
 <div class="box b"><b>1A)</b> ${M('15 cm , 16 cm , 30 cm')} ${ans(M('15 + 16 = 31 &gt; 30')+' ✔<br><b style="color:var(--grn)">أطوال القطع المستقيمة تكوّن مثلثًا</b> (تحقق متباينة المثلث).')}</div>
 <div class="box b"><b>1B)</b> ${M('2 ft , 8 ft , 11 ft')} ${ans(M('2 + 8 = 10 &lt; 11')+' ✖<br><b style="color:var(--red)">أطوال القطع المستقيمة لا تكوّن مثلثًا</b> لأنها لا تحقق متباينة المثلث.')}</div></div>
-<div style="margin-top:10px">${timer(300)}</div>`});
+<div style="margin-top:10px">${timer(180)}</div>`});
 
 add({id:'s1-range',viz:1,s:S1,k:'teach',t:'عرض تفاعلي: مدى القيم الممكنة لطول الضلع الثالث',h:`
 <div class="band b-blue">📏 متباينة مدى القيم الممكنة لطول الضلع في المثلث</div>
@@ -416,7 +416,7 @@ add({id:'s1-c2',s:S1,k:'chk',t:'تحقق من فهمك 2',act:'c2',h:`
 <div class="band b-yel">✅ تحقق من فهمك 2</div>
 ${strat('السبورات البيضاء','تكتب كل طالبة المتباينة والإجابة على سبورتها الصغيرة وترفعها عند انتهاء الوقت، ثم تختار الإجابة وترسلها بالباركود.')}
 <div style="margin-top:12px">${mcq('c2','تحقق من فهمك')}</div>
-<div class="row" style="margin-top:10px;justify-content:space-between">${timer(300)}${ans('<div class="box g">'+M('13 − 9 &lt; <i>n</i> &lt; 13 + 9')+' ⇐ '+M('4 &lt; <i>n</i> &lt; 22')+' ⇐ العدد <b>22</b> لا يمكن أن يكون قيمة لـ '+M('<i>n</i>')+' (الإجابة D).</div>')}</div>`});
+<div class="row" style="margin-top:10px;justify-content:space-between">${timer(180)}${ans('<div class="box g">'+M('13 − 9 &lt; <i>n</i> &lt; 13 + 9')+' ⇐ '+M('4 &lt; <i>n</i> &lt; 22')+' ⇐ العدد <b>22</b> لا يمكن أن يكون قيمة لـ '+M('<i>n</i>')+' (الإجابة D).</div>')}</div>`});
 
 add({id:'s1-ice',s:S1,k:'hook',t:'كسر الجمود: مثلث أم لا؟',h:`
 <div class="band b-pink">🎉 كسر الجمود — دقيقتان من الحماس!</div>
@@ -435,7 +435,7 @@ add({id:'s2-ct',s:S1,k:'chk',t:'التفكير الناقد: أحمد أم نا�
 <div class="grid2"><div class="box p" style="text-align:center"><h3>أحمد</h3><div class="big">${M('3 + 4 &lt; 8')}</div>بما أن ${M('3 + 4 &lt; 8')} فإن الأطوال لا تمثّل أطوال أضلاع مثلث من نظرية متباينة المثلث.</div>
 <div class="box b" style="text-align:center"><h3>ناصر</h3><div class="big">${M('4 + 8 &gt; 3')}</div>بما أن ${M('4 + 8 &gt; 3')} فإن الأطوال تمثّل أطوال أضلاع مثلث من نظرية متباينة المثلث.</div></div>
 <div style="margin-top:12px">${ans('<div class="box g"><b>أحمد إجابته صحيحة.</b> يجب أن تتحقق المتباينات الثلاث معًا، ويكفي التحقق من أن مجموع <b>أقصر طولين</b> أكبر من الطول الثالث. ناصر تحقق من متباينة واحدة فقط ('+M('4 + 8 &gt; 3')+') وأهمل '+M('3 + 4 &gt; 8')+' وهي غير صحيحة.</div>')}</div>
-<div style="margin-top:10px">${timer(180)}</div>`});
+<div style="margin-top:10px">${timer(120)}</div>`});
 
 add({id:'s2-ex3',s:S1,k:'ex',t:'مثال 3: استعمال نظرية متباينة المثلث في البرهان',h:`
 <div class="band b-red">الهدف الثاني: أُثبت العلاقات في مثلث باستعمال نظرية متباينة المثلث</div>
@@ -458,7 +458,7 @@ ${strat('فكّر – زاوج – شارك','دقيقة تفكير فردي ⬅
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:27px"><b>3)</b> اكتبي برهانًا ذا عمودين.</p>
 ${given(M('<i>GL</i> = <i>LK</i>'),M('<i>JH</i> + <i>GH</i> &gt; <i>JK</i>'))}
 ${steps([['1) '+M('<i>GL</i> = <i>LK</i>'),'معطى'],['2) '+M('<i>JH</i> + <i>GH</i> &gt; <i>GJ</i>'),'متباينة المثلث في '+M('Δ<i>GHJ</i>')],['3) '+M('<i>GJ</i> = <i>GL</i> + <i>LJ</i>'),'مسلّمة جمع القطع المستقيمة'],['4) '+M('<i>GJ</i> = <i>LK</i> + <i>LJ</i>'),'بالتعويض (1 في 3)'],['5) '+M('<i>LK</i> + <i>LJ</i> &gt; <i>JK</i>'),'متباينة المثلث في '+M('Δ<i>LJK</i>')],['6) '+M('<i>JH</i> + <i>GH</i> &gt; <i>LK</i> + <i>LJ</i>'),'بالتعويض (4 في 2)'],['7) '+M('<i>JH</i> + <i>GH</i> &gt; <i>JK</i>')+' ✔','خاصية التعدي (5 ، 6)']])}
-<div style="margin-top:10px">${timer(300)}</div></div>
+<div style="margin-top:10px">${timer(180)}</div></div>
 <div><svg class="fig" viewBox="0 0 420 260"><polygon points="40,130 150,30 360,130" fill="#e9f6ff" stroke="#0091ff" stroke-width="4"/><polyline points="170,130 330,210 360,130" fill="none" stroke="#0091ff" stroke-width="4"/><line x1="100" y1="120" x2="100" y2="140" stroke="#ff2e88" stroke-width="4"/><line x1="244" y1="160" x2="254" y2="178" stroke="#ff2e88" stroke-width="4"/><text x="14" y="138">G</text><text x="140" y="22">H</text><text x="366" y="138">J</text><text x="160" y="160">L</text><text x="320" y="240">K</text></svg></div></div>`});
 
 add({id:'s1-diff',s:S1,k:'chk',t:'التعليم المتمايز: مستويات تفكير متدرجة',act:'d1',h:`
