@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>التبرير والبرهان</title>
+<meta name="claude:search" content="لعبة مطاردة سيارات تفاعلية بالعربية لمراجعة وحدة التبرير والبرهان في رياضيات أول ثانوي: التخمين، العبارات الشرطية، جداول الصواب، المسلمات، البرهان ذو العمودين. تُعرض على السبورة من جهاز واحد ويتنافس فريقان أو ثلاثة أو لاعبة واحدة. Car chase classroom quiz on logic and proof, Kahoot style, with timer, steals and worked solutions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#0a2a30;--card:#14454d;--ink:#fff;--soft:#cfe8ea;--sun:#ffd23f;--dark:#061b20;--t0:#ff5470;--t1:#35c9ff;--t2:#ffb01f;--t3:#5fe08a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,svg:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:disabled{cursor:default}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+.katex{font-size:1.12em}
+/* أسس أكبر حتى يتضح الفرق بين التربيع والتكعيب على السبورة */
+.katex .msupsub .fontsize-ensurer.reset-size6.size3,.katex .msupsub .sizing.reset-size6.size3{font-size:.88em}
+.go{background:var(--sun);color:var(--dark);font-weight:800;padding:10px 28px;font-size:1.15em;box-shadow:0 5px 0 #b98a00}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);height:100%}
+#sky{position:relative;overflow:hidden;background:linear-gradient(90deg,#0d4a45 0 64px,#e8dfc6 64px 70px,#333d49 70px calc(100% - 70px),#e8dfc6 calc(100% - 70px) calc(100% - 64px),#0d4a45 calc(100% - 64px))}
+#road{position:absolute;inset:-360px 0 0;animation:rd 1.6s linear infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='360'%3E%3Cg fill='%23082f2f'%3E%3Ccircle cx='30' cy='64' r='22'/%3E%3Ccircle cx='24' cy='190' r='17'/%3E%3Ccircle cx='34' cy='304' r='24'/%3E%3C/g%3E%3Cg fill='%23187a66'%3E%3Ccircle cx='26' cy='58' r='22'/%3E%3Ccircle cx='20' cy='185' r='17'/%3E%3Ccircle cx='30' cy='298' r='24'/%3E%3C/g%3E%3Cg fill='%233fae8c'%3E%3Ccircle cx='20' cy='51' r='10'/%3E%3Ccircle cx='15' cy='180' r='7'/%3E%3Ccircle cx='23' cy='290' r='11'/%3E%3C/g%3E%3C/svg%3E") 2px 0 repeat-y,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='360'%3E%3Cg fill='%23082f2f'%3E%3Ccircle cx='30' cy='64' r='22'/%3E%3Ccircle cx='24' cy='190' r='17'/%3E%3Ccircle cx='34' cy='304' r='24'/%3E%3C/g%3E%3Cg fill='%23187a66'%3E%3Ccircle cx='26' cy='58' r='22'/%3E%3Ccircle cx='20' cy='185' r='17'/%3E%3Ccircle cx='30' cy='298' r='24'/%3E%3C/g%3E%3Cg fill='%233fae8c'%3E%3Ccircle cx='20' cy='51' r='10'/%3E%3Ccircle cx='15' cy='180' r='7'/%3E%3Ccircle cx='23' cy='290' r='11'/%3E%3C/g%3E%3C/svg%3E") calc(100% - 2px) 0 repeat-y}
+#road i{position:absolute;top:0;bottom:0;width:7px;margin-left:-3px;background:repeating-linear-gradient(180deg,#fff 0 44px,transparent 44px 90px);opacity:.75}
+@keyframes rd{to{transform:translateY(360px)}}
+#bad{position:absolute;top:16px;left:50%;margin-left:-32px;width:64px;animation:sw 2.6s ease-in-out infinite alternate;z-index:2}
+#bad svg{width:64px;height:112px;display:block;overflow:visible}
+#bad b{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#e02b45;border-radius:9px;padding:0 10px;font-size:15px}
+@keyframes sw{from{translate:-46px;rotate:7deg}50%{rotate:-7deg}to{translate:46px;rotate:5deg}}
+.rk{position:absolute;width:64px;bottom:calc(34px + (100% - 330px)*var(--p,0));transition:bottom 1s cubic-bezier(.3,1.5,.5,1);text-align:center}
+.rk svg{width:64px;height:112px;display:block;overflow:visible}
+.rk b{display:block;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--dark);border-radius:9px;padding:0 9px;font-size:14px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.sr{animation:sr .5s steps(1) infinite}.sr+.sr{animation-delay:-.25s}
+@keyframes sr{50%{opacity:.15}}
+.fl{opacity:0;transform-origin:32px 104px}
+@keyframes fl{from{transform:scaleY(.7)}to{transform:scaleY(1.15)}}
+.rk.boost .fl{opacity:1;animation:bo .12s infinite alternate}
+@keyframes bo{from{transform:scale(1.2,1.7)}to{transform:scale(1.5,2.5)}}
+.rk.turn b{background:var(--sun);color:var(--dark)}
+@media(max-width:899px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #sky{height:150px;background:linear-gradient(#0d4a45 0 8px,#e8dfc6 8px 11px,#333d49 11px 139px,#e8dfc6 139px 142px,#0d4a45 142px)}
+ #road{inset:0 0 0 -360px;background:none;animation-name:rh}
+ @keyframes rh{from{transform:translateX(360px)}to{transform:none}}
+ #road i{left:0!important;right:0;bottom:auto;width:auto;height:5px;margin:0;top:var(--l);background:repeating-linear-gradient(90deg,#fff 0 44px,transparent 44px 90px)}
+ #bad{left:auto;right:16px;top:50px;margin:0;width:54px;animation-name:sh2}
+ #bad svg{width:30px;height:52px;transform:rotate(90deg);margin:-6px auto 0}
+ #bad b{font-size:13px;line-height:1.4;top:46px}
+ @keyframes sh2{from{translate:0 -28px}to{translate:0 22px}}
+ .rk{width:54px;bottom:auto!important;right:auto!important;left:calc(4px + (100% - 230px)*var(--p,0))!important;top:var(--y);transition:left 1s cubic-bezier(.3,1.5,.5,1)}
+ .rk svg{width:26px;height:46px;transform:rotate(90deg);margin:-8px auto}
+ .rk b{top:50%;left:auto;right:-4px;transform:translate(100%,-50%);font-size:13px;line-height:1.4;padding:0 6px;max-width:80px}
+}
+</style>
+<div id="app" dir="rtl">
+<div id="sky" aria-hidden="true">
+ <div id="road"></div>
+ <div id="bad"></div>
+ <div id="rks"></div>
+</div>
+<style>
+#main{overflow-y:auto;padding:16px clamp(16px,3vw,44px) 28px;position:relative;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sp{flex:1}
+.ic{background:var(--card);padding:6px 14px;font-size:16px;font-weight:700}
+.ic:hover{background:#1b5660}
+.endb{background:#8f1d36}.endb:hover{background:#b02746}.endb.sure{background:var(--sun);color:var(--dark)}
+.start{max-width:760px;margin:auto 0;display:grid;gap:16px}
+.start h1{font-size:clamp(42px,6vw,72px);color:var(--sun)}
+.start p{margin:0;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.seg button,.tog{background:var(--card);font-weight:800;padding:12px 8px;border:3px solid transparent}
+.seg [aria-pressed=true],.tog[aria-pressed=true]{border-color:var(--sun);background:#1d5f69}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.names input{width:100%;min-height:50px;border-radius:14px;border:3px solid var(--c);background:var(--dark);padding:6px 14px;font-weight:700}
+</style>
+<main id="main"></main>
+</div>
+<style>
+.scs{display:flex;gap:8px;flex-wrap:wrap}
+.sc{flex:1 1 110px;background:var(--card);border-radius:14px;padding:6px 14px;border:3px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.sc b{font:400 28px/1.2 Lalezar,sans-serif;color:var(--c)}
+.sc.on{border-color:var(--c);background:#1d5f69}
+.tm{display:flex;align-items:center;gap:12px;direction:ltr}
+.tm i{flex:1;height:16px;border-radius:9px;background:var(--dark);overflow:hidden}
+.tm i u{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .25s linear}
+.tm b{font:400 34px/1 Lalezar,sans-serif;width:2.6em;text-align:center}
+.tm.hot u{background:#ff3b52}.tm.hot b{color:#ff8593;animation:pl .5s infinite alternate}
+@keyframes pl{to{transform:scale(1.25)}}
+.qt{font-size:clamp(20px,2.5vw,38px);font-weight:700;line-height:1.7}
+.lab{color:var(--soft);font-size:16px;font-weight:700}
+.duo{display:grid;gap:16px;align-items:start}
+.duo.f{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fig{background:#fff;color:#1c1122;border-radius:14px;padding:10px;direction:ltr}
+.fig>svg{display:block;width:100%;height:auto;max-height:52vh}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:clamp(62px,9vh,96px);font-size:clamp(18px,1.9vw,27px);font-weight:800;color:#fff;box-shadow:inset 0 -6px 0 #0003;transition:transform .12s}
+.op:not(:disabled):hover{transform:scale(1.02)}
+.op kbd{font:800 20px/38px Tajawal;width:38px;flex:none;border-radius:50%;background:#0004;text-align:center}
+.op .x{flex:1;text-align:center}
+.o0{background:#cf2744}.o1{background:#1a66d0}.o2{background:#a85a00}.o3{background:#0c7d50}
+.duo:not(.f)>.duo>.ops>.op{min-height:clamp(58px,12.5vh,150px);font-size:clamp(18px,2.2vw,36px)}
+.op.cut{opacity:.22}.op.dim{opacity:.3}
+.op.yes{outline:5px solid var(--sun);opacity:1}
+.op.bad{opacity:.45;text-decoration:line-through}
+.pw{display:flex;gap:10px;flex-wrap:wrap}
+.pw button{background:var(--card);border:2px dashed #7fb9c0;font-weight:700;padding:6px 18px}
+.pw button:disabled{opacity:.4}
+.pw .act{background:var(--sun);color:var(--dark);border-style:solid;opacity:1!important}
+.steps{display:grid;gap:9px}
+.st{display:flex;align-items:center;gap:14px;background:#1d5f69;padding:8px 16px;text-align:left;direction:ltr;font-size:clamp(17px,1.7vw,24px);border-radius:14px;min-height:54px;width:100%}
+button.st:hover{background:#277683}
+.st.ok{background:#0c7d50}
+.st em{font:400 24px/1 Lalezar;width:26px;color:var(--sun)}
+.sol{background:var(--card);border-radius:16px;padding:14px 18px;display:grid;gap:8px}
+.sol h2{font-size:30px}
+.sol .eq{direction:ltr;text-align:left;display:grid;gap:9px;font-size:clamp(18px,1.6vw,23px);overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.good h2{color:#6ff0a4}.miss h2{color:#ff9aa7}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(12px)}40%{transform:translateX(-12px)}60%{transform:translateX(8px)}80%{transform:translateX(-6px)}}
+#pop{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9;text-align:center}
+#pop.on{display:grid}
+#pop div{background:var(--sun);color:var(--dark);padding:14px 60px;font:400 clamp(34px,6vw,76px)/1.2 Lalezar,sans-serif;width:100%;animation:zi .35s cubic-bezier(.2,1.8,.5,1)}
+#pop small{display:block;font:700 clamp(17px,2vw,26px)/1.5 Tajawal}
+#pop.full{background:var(--bg)}
+#pop.full div{background:none;color:var(--sun);font-size:min(46vw,300px)}
+@keyframes zi{from{transform:scale(.3);opacity:0}}
+.pod{display:flex;align-items:end;gap:10px;height:min(40vh,300px)}
+.pod div{flex:1;background:var(--c);color:var(--dark);border-radius:16px 16px 0 0;padding:10px 6px;text-align:center;font-weight:800;min-height:112px;height:var(--h);overflow:hidden}
+.pod b{display:block;font:400 clamp(28px,4vw,46px)/1.1 Lalezar}
+details{background:var(--card);border-radius:14px;padding:10px 16px}summary{cursor:pointer;font-weight:700;min-height:32px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:8;pointer-events:none;animation:cf 3.4s linear forwards}
+@keyframes cf{to{transform:translateY(108vh) rotate(900deg)}}
+.pt{width:100%;border-collapse:collapse;font-size:clamp(16px,1.5vw,21px)}
+.pt th,.pt td{border:1px solid #6aa3ab66;padding:7px 10px;text-align:center}
+.pt th{background:#0003}.pt tr.now td{background:#ffd23f2e}
+.fig .pt td,.fig .pt th{border-color:#b9c4c6}.fig .pt tr.now td{background:#ffe48a}
+.tt button{width:100%;min-height:46px;border-radius:10px;background:#1d5f69;font-weight:800;font-size:20px}
+.tt td{padding:3px}.tt .t{background:#0c7d50}.tt .f{background:#cf2744}.tt .e{outline:4px solid var(--sun);outline-offset:-4px}
+.pt .m,.op .m{white-space:nowrap}
+.fig .pt{font-size:clamp(14px,1.15vw,19px)}.fig .pt td,.fig .pt th{padding:5px 6px}
+.duo.f .ops{grid-template-columns:minmax(0,1fr);gap:8px}.duo.f .op{min-height:52px;padding:6px 14px}
+.qt.long{font-size:clamp(18px,1.7vw,27px)}
+.op.txt{font-size:clamp(17px,1.5vw,25px)!important;line-height:1.45}
+.op .x>svg{background:#fff;border-radius:10px;width:100%;max-width:190px;height:auto;display:block;margin:auto}
+.hintt{color:var(--sun);font-weight:700;min-height:1.6em}
+@media(max-width:520px){.sc{flex-basis:40%}.ops{grid-template-columns:minmax(0,1fr);gap:9px}.op{min-height:56px}.seg{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="pop" aria-live="assertive"></div>
+<script src="lib/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),pop=$('pop');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const tex=t=>`<span class="m">${window.katex?katex.renderToString('\\displaystyle '+t,{throwOnError:false}):esc(t)}</span>`;
+const mix=s=>s.split('$').map((p,i)=>i%2?tex(p):p).join('');
+
+/* أسئلة الاختبارين القصيرين 1 و2 بترتيبها. النص بين علامتي $ رياضيات، و a أرقام الإجابات المقبولة بدءًا من 0 */
+const AN=(x,a,b)=>`<svg viewBox="0 0 150 84" role="img" aria-label="${x}"><g stroke="#b3202f" stroke-width="2.5" fill="none"><path d="M20 48H130M75 6V80${a}"/></g><g font-size="17" font-weight="700" fill="#0a2a30" text-anchor="middle">${b.map((p,i)=>`<text x="${p[0]}" y="${p[1]}">${i+1}</text>`).join('')}</g></svg>`;
+const Q=[
+{k:'mc',r:'a',n:1,q:'بناءً على العبارة التالية: (ناتج جمع عددين فرديين) فإن التخمين الصحيح هو',o:['عدد فردي','عدد زوجي','عدد كلي','عدد حقيقي'],a:[1],s:['1+3=4\\;,\\;3+5=8\\;,\\;7+9=16','(2m+1)+(2n+1)=2(m+n+1)'],t:'الناتج من مضاعفات 2 دائمًا، فهو عدد زوجي.'},
+{k:'mc',r:'a',n:2,q:'العبارة: «إذا كانت $\\angle 1\\,,\\,\\angle 2$ زاويتين مشتركتين في نقطة فإنهما متجاورتان». أي مما يلي المثال المضاد للعبارة؟',o:[AN('زاويتان بينهما ضلع مشترك في الأعلى يمينًا','M75 48L130 8',[[88,26],[112,41]]),AN('زاويتان بينهما ضلع أفقي مشترك','',[[90,38],[90,68]]),AN('زاويتان متقابلتان بالرأس','',[[92,36],[58,68]]),AN('زاويتان بينهما ضلع مشترك في الأعلى يسارًا','M75 48L20 8',[[62,26],[38,41]])],a:[2],s:[],t:'في الشكل c الزاويتان متقابلتان بالرأس: تشتركان في نقطة، لكن لا يوجد ضلع مشترك بينهما، فهما غير متجاورتين.'},
+{k:'mc',r:'a',n:3,q:'إذا كانت العبارتان: $p$: المربع مكون من أربعة أضلاع، $q:\\;2+3=6$، فأي العبارات التالية خطأ؟',o:['$p\\wedge{\\sim}q$','$p\\vee{\\sim}q$','${\\sim}p\\vee q$','$p\\vee q$'],a:[2],s:[],t:'العبارة $p$ صائبة و $q$ خاطئة، إذن ${\\sim}p$ خاطئة. وعبارة الفصل ${\\sim}p\\vee q$ طرفاها خاطئان، فهي خاطئة.'},
+{k:'mc',r:'a',n:4,q:'استعملي المعلومات في الشكل المقابل للإجابة: عدد الطلاب الذين يدرسون اللغتين الفرنسية والإيطالية معًا',fig:'v',o:['$3$','$8$','$11$','$22$'],a:[0],s:[],t:'كلمة «معًا» تعني منطقة التقاطع بين الدائرتين، وفيها 3 طلاب.'},
+{k:'mc',r:'a',n:5,q:'«إذا كان $x+4=5$ فإن $x=1$». معكوس العبارة الشرطية السابقة هو',o:['إذا كان $x=1$ فإن $x+4=5$','إذا كان $x+4=5$ فإن $x\\ne 1$','إذا كان $x\\ne 1$ فإن $x+4\\ne 5$','إذا كان $x+4\\ne 5$ فإن $x\\ne 1$'],a:[3],s:['p\\rightarrow q\\;\\Rightarrow\\;{\\sim}p\\rightarrow{\\sim}q'],t:'المعكوس: ننفي الفرض وننفي النتيجة مع بقاء الترتيب.'},
+{k:'mc',r:'a',n:6,q:'«إذا كان العدد 15 أوليًا فإن العدد 20 يقبل القسمة على 4». العبارة السابقة',o:['صائبة لأن الفرض خاطئ','صائبة لأن النتيجة صائبة','صائبة لأن الفرض صائب','خاطئة لأن الفرض خاطئ'],a:[0,1],s:[],t:'العدد 15 ليس أوليًا فالفرض خاطئ، والعدد 20 يقبل القسمة على 4 فالنتيجة صائبة. كل سبب منهما يكفي وحده لتكون العبارة الشرطية صائبة.'},
+{k:'mc',r:'a',n:7,q:'أي العبارات الآتية ينتج منطقيًا من العبارتين التاليتين؟<br>إذا اشتريت وجبتين فإنك ستحصل على علبة عصير مجانًا.<br>اشترى خليل وجبتين.',o:['سيحصل خليل على وجبتين مجانًا','سيحصل خليل على علبة عصير مجانًا','سيحصل خليل على وجبة مجانية','لا نتيجة صائبة'],a:[1],s:['p\\rightarrow q\\;,\\;p\\;\\Rightarrow\\;q'],t:'قانون الفصل المنطقي: العبارة الشرطية صائبة والفرض تحقق، فالنتيجة صائبة.'},
+{k:'tt',r:'at',n:'8 (أ)',q:'باستعمال جداول الصواب أثبتي أن ${\\sim}(p\\vee q)\\equiv{\\sim}p\\wedge{\\sim}q$',s:[],t:'عمودا ${\\sim}(p\\vee q)$ و ${\\sim}p\\wedge{\\sim}q$ متطابقان في كل الصفوف، إذن العبارتان متكافئتان منطقيًا.'},
+{k:'pt',r:'ap',n:'8 (ب)',q:'استعملي قانون الفصل المنطقي أو قانون القياس المنطقي للحصول على نتيجة صائبة من العبارتين، وحددي القانون المستعمل:<br>1) إذا لم تأخذ قسطًا كافيًا من النوم فسوف تكون مرهقًا.<br>2) إذا كنت مرهقًا، فلن يكون أداؤك في الاختبار جيدًا.',parts:[{p:'ما النتيجة الصائبة؟',o:['إذا لم يكن أداؤك في الاختبار جيدًا، فأنت لم تأخذ قسطًا كافيًا من النوم','إذا لم تأخذ قسطًا كافيًا من النوم، فلن يكون أداؤك في الاختبار جيدًا','إذا كنت مرهقًا، فأنت لم تأخذ قسطًا كافيًا من النوم','لا نتيجة صائبة'],a:1},{p:'ما القانون المستعمل؟',o:['قانون الفصل المنطقي','قانون القياس المنطقي'],a:1}],s:['p\\rightarrow q\\;,\\;q\\rightarrow r\\;\\Rightarrow\\;p\\rightarrow r']},
+{k:'mc',r:'b',n:1,q:'إذا تقاطع مستقيمان فإنهما يتقاطعان في',o:['نقطة','نقطتين','مستقيم','مستوى'],a:[0],s:[],t:'مسلمة: إذا تقاطع مستقيمان فإنهما يتقاطعان في نقطة واحدة فقط.'},
+{k:'mc',r:'b',n:2,q:'أي العبارات الآتية تصف بصورة أفضل العبارة: «إذا تقاطعت ثلاثة مستويات فإن تقاطعها يكون نقطة»؟',o:['صحيحة دائمًا','صحيحة أحيانًا','غير صحيحة أبدًا','لا يمكن التحديد'],a:[1],s:[],t:'قد تتقاطع في نقطة مثل ركن الغرفة، وقد تتقاطع في مستقيم مثل صفحات الكتاب عند كعبه.'},
+{k:'mc',r:'b',n:3,q:'اعتمادًا على الشكل المقابل، أي المسلمات الآتية تستخدم لبيان صحة العبارة: المستقيم $\\overleftrightarrow{NE}$ يحوي النقاط $M,N,E$؟',fig:'l',o:['أي نقطتين يمر بهما مستقيم واحد','كل مستقيم يحوي نقطتين على الأقل','كل مستوى يحوي على الأقل ثلاث نقاط ليست على استقامة واحدة','إذا وقعت نقطتان في مستوى فإن المستقيم الوحيد المار بهما يقع بأكمله في ذلك المستوى'],a:[1],s:[],t:'العبارة تتحدث عن النقاط الواقعة على مستقيم، والمسلمة المناسبة: كل مستقيم يحوي نقطتين على الأقل.'},
+{k:'mc',r:'b',n:4,q:'«يوجد مستوى واحد فقط يحوي النقاط الثلاث $A,B,C$ التي لا تقع على استقامة واحدة». العبارة السابقة',o:['صحيحة دائمًا','صحيحة أحيانًا','غير صحيحة أبدًا','لا يمكن التحديد'],a:[0],s:[],t:'مسلمة: أي ثلاث نقاط ليست على استقامة واحدة يمر بها مستوى واحد فقط.'},
+{k:'mc',r:'b',n:5,q:'المبرر في الخطوة (2) هو',fig:'p',o:['تعريف تطابق القطع المستقيمة','مسلمة أطوال القطع المستقيمة','نظرية منتصف قطعة مستقيمة','مسلمة جمع أطوال القطع المستقيمة'],a:[2],s:[],t:'نقطة المنتصف تقسم القطعة إلى جزأين متساويين في الطول.'},
+{k:'mc',r:'b',n:6,q:'العبارة في الخطوة (3) هي',fig:'p',o:['$QR+RS=QS$','$PQ+QR=PR$','$QR=RS$','$PQ=RS$'],a:[3],s:['PQ=QR\\;,\\;QR=RS','\\Rightarrow PQ=RS'],t:'خاصية التعدي للمساواة.'},
+{k:'mc',r:'b',n:7,q:'المبرر في الخطوة (4) هو',fig:'p',o:['خاصية التماثل للمساواة','خاصية التعويض للمساواة','خاصية القسمة للمساواة','خاصية الجمع للمساواة'],a:[3],s:['PQ=RS','\\Rightarrow PQ+QR=QR+RS'],t:'أضفنا $QR$ إلى الطرفين.'},
+{k:'mc',r:'b',n:8,q:'المبرر في الخطوة (5) هو',fig:'p',o:['تعريف تطابق القطع المستقيمة','مسلمة أطوال القطع المستقيمة','نظرية منتصف قطعة مستقيمة','مسلمة جمع أطوال القطع المستقيمة'],a:[3],s:['PQ+QR=PR\\;,\\;QR+RS=QS','\\Rightarrow PR=QS']},
+{k:'pt',r:'bp',n:9,q:'أكملي البرهان ذا العمودين لإثبات أنه إذا كان $6(x-4)=42$ فإن $x=11$',tbl:1,bank:['بالتبسيط','خاصية الجمع للمساواة','معطى','خاصية القسمة للمساواة','خاصية التعدي للمساواة','خاصية الطرح للمساواة'],parts:[{p:'$6(x-4)=42$',a:2},{p:'$\\frac{6(x-4)}{6}=\\frac{42}{6}$',a:3},{p:'$x-4=7$',a:0},{p:'$x-4+4=7+4$',a:1},{p:'$x=11$',a:0}],s:[]}
+];
+const N=Q.length,R={a:['الاختبار القصير 1','اختيار من متعدد',120,'أسرع إجابة تكسب نقاطًا أكثر'],at:['الاختبار القصير 1','جدول الصواب',120,'املئي كل الخانات ثم افحصي الجدول'],ap:['الاختبار القصير 1','استنتاج منطقي',120,'النتيجة أولًا، ثم القانون'],b:['الاختبار القصير 2','المسلمات والبرهان',120,'المطاردة مستمرة'],bp:['الاختبار القصير 2','البرهان ذو العمودين',120,'اختاري المبرر المناسب لكل خطوة']};
+const L=['a','b','c','d'],C=['--t0','--t1','--t2','--t3'],col=t=>`var(${C[t]})`;
+const fresh=()=>({scr:'start',mode:2,names:['فريق 1','فريق 2','فريق 3','فريق 4'],timer:true,snd:true});
+let S=fresh(),last=0,tk=0,popT=0;
+
+/* الصوت */
+let ac;const tone=(f,d=.12,type='square',v=.06,at=0,to)=>{if(!S.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+const win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.07,i*.08)),lose=()=>tone(300,.5,'sawtooth',.08,0,70),whoosh=()=>tone(120,.7,'sawtooth',.06,0,900);
+let beat=0,nextB=0;
+const music=now=>{if(!S.snd||!ac||now<nextB)return;const hot=S.timer&&S.left<=10;nextB=now+(hot?170:270);tone(110,.12,'sine',.16,0,45);const n=[110,110,131,110,147,110,131,98][beat++%8];tone(n*2,.1,'triangle',.05,.02);if(hot)tone(880,.05,'square',.03)};
+
+/* المشهد */
+const car=(c,bad)=>`<svg viewBox="0 0 64 112">${bad?'':'<path d="M14 8L-6 -62H28ZM50 8L36 -62H70Z" fill="#ffe98a" opacity=".2"/>'}<g class="fl"><path d="M16 104Q21 142 26 104ZM38 104Q43 142 48 104Z" fill="#ff8a1f"/></g><g fill="#0b0f14"><rect x="3" y="18" width="9" height="22" rx="3"/><rect x="52" y="18" width="9" height="22" rx="3"/><rect x="3" y="74" width="9" height="22" rx="3"/><rect x="52" y="74" width="9" height="22" rx="3"/></g><path d="M8 20Q9 4 24 3H40Q55 4 56 20V94Q55 107 44 108H20Q9 107 8 94Z" fill="${c}"/><path d="M44 3.500Q55 5 56 20V94Q55 107 44 108Q48 60 44 3.500Z" fill="#0003"/><path d="M14 38Q32 28 50 38L46 50H18Z" fill="#0f2730"/><path d="M18 88H46L49 97Q32 102 15 97Z" fill="#0f2730"/><path d="M18 40Q25 36 31 35L25 49H19Z" fill="#fff5"/><rect x="17" y="52" width="30" height="34" rx="5" fill="#fff3"/><path d="M12 8h9v5h-9zM43 8h9v5h-9z" fill="#fff6c2"/>${bad?'<path d="M23 60l18 18M41 60l-18 18" stroke="#ff4b62" stroke-width="6" stroke-linecap="round"/>':'<rect x="15" y="63" width="34" height="11" rx="4" fill="#0b0f14"/><rect class="sr" x="17" y="65" width="14" height="7" rx="2" fill="#ff2f4b"/><rect class="sr" x="33" y="65" width="14" height="7" rx="2" fill="#38a6ff"/>'}</svg>`;
+$('bad').innerHTML=car('#14181d',1)+'<b>المغالطة</b>';
+const rocket=c=>car(c);
+const goal=()=>S.mode==1?2340:Math.round(N/S.mode)*185;
+const rival=()=>{const e=S.scr=='end'||S.review?S.over:(S.i||0)+(S.done?1:S.timer&&S.max?1-S.left/S.max:0);return Math.round(80*Math.min(N,e))};
+/* مع 4 فرق و18 سؤالًا: آخر سؤالين للفريقين الأقل نقاطًا */
+const cur=()=>((S.tail&&!S.review?S.tail[S.i-(N-N%S.mode)]||0:S.i%S.mode)+(S.steal?1:0))%S.mode;
+const lanes=()=>S.mode==1?2:S.mode;
+const nm=t=>S.mode==1?(t?'المنافس':S.names[0]):S.names[t];
+function drawRk(){const n=lanes();$('road').innerHTML=Array.from({length:n-1},(_,i)=>`<i style="left:calc(70px + (100% - 140px)*${(i+1)/n});--l:${11+128*(i+1)/n}px"></i>`).join('');$('rks').innerHTML=Array.from({length:n},(_,t)=>`<div class="rk" id="rk${t}" style="right:calc(70px + (100% - 140px)*${(t+.5)/n} - 32px);--y:${11+128*(t+.5)/n-15}px">${rocket(S.mode==1&&t?'#a7a0ad':col(t))}<b></b></div>`).join('');moveRk()}
+function moveRk(){for(let t=0;t<lanes();t++){const e=$('rk'+t);if(!e)continue;const p=S.scr=='start'?0:S.mode==1&&t?rival():S.pts[t];e.style.setProperty('--p',S.scr=='end'?p/Math.max(1,...S.pts,S.mode==1?rival():0)*1.06:Math.min(1,p/goal()));e.lastChild.textContent=nm(t);e.classList.toggle('turn',S.scr=='q'&&t==cur())}}
+const boost=t=>{const e=$('rk'+t);e.classList.add('boost');whoosh();setTimeout(()=>e.classList.remove('boost'),1300)};
+function show(a,b,ms=1500,full){clearTimeout(popT);pop.className='on'+(full?' full':'');pop.innerHTML=`<div>${a}${b?`<small>${b}</small>`:''}</div>`;popT=setTimeout(()=>pop.className='',ms)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${col(i%4)};animation-delay:${Math.random()*1.2}s`;document.body.append(e);setTimeout(()=>e.remove(),5000)}}
+
+/* الرسوم */
+const FV=()=>`<svg viewBox="0 0 320 200" role="img" aria-label="شكل فن: الإيطالية فقط 8، التقاطع 3، الفرنسية فقط 11"><circle cx="122" cy="118" r="72" fill="#ffd98a" stroke="#c98a14" stroke-width="2.5"/><circle cx="200" cy="118" r="72" fill="#5aa9ea" fill-opacity=".72" stroke="#1a66b0" stroke-width="2.5"/><g font-weight="800" fill="#0a2a30" text-anchor="middle"><g font-size="17"><text x="84" y="28">اللغة الإيطالية</text><text x="238" y="28">اللغة الفرنسية</text></g><g font-size="26"><text x="86" y="127">8</text><text x="161" y="127">3</text><text x="236" y="127">11</text></g></g></svg>`;
+const FL=()=>`<svg viewBox="0 0 340 230" role="img" aria-label="مستقيم رأسي يمر بالنقاط M وN وE ويقطع المستوى P عند N"><path d="M20 82L158 66L324 168L186 184Z" fill="#ffe3a3" stroke="#d99a1c" stroke-width="2.5"/><g stroke="#1c1c1c" stroke-width="3" fill="none"><path d="M140 14V116"/><path d="M140 116V168" stroke-dasharray="6 5"/><path d="M140 168V220M178 96L246 138"/></g><path d="M140 6l-6 13h12zM140 228l-6-13h12zM256 144l-15-3 6-10z" fill="#1c1c1c"/><g fill="#1c1c1c"><circle cx="140" cy="46" r="5"/><circle cx="140" cy="116" r="5"/><circle cx="140" cy="196" r="5"/><circle cx="178" cy="96" r="5"/><circle cx="224" cy="124" r="5"/><g font-size="19" font-weight="700" font-style="italic" text-anchor="middle"><text x="118" y="52">M</text><text x="118" y="122">N</text><text x="160" y="203">E</text><text x="180" y="86">A</text><text x="212" y="146">K</text><text x="62" y="98">P</text></g></g></svg>`;
+const PR=[['$Q$ منتصف $\\overline{PR}$ و $R$ منتصف $\\overline{QS}$','معطيات'],['$PQ=QR\\;,\\;QR=RS$','نظرية منتصف قطعة مستقيمة'],['$PQ=RS$','خاصية التعدي'],['$PQ+QR=QR+RS$','خاصية الجمع للمساواة'],['$PR=QS$','مسلمة جمع أطوال القطع المستقيمة']];
+const FP=q=>{const m=q.n-3;return `<svg viewBox="0 0 320 74" role="img" aria-label="قطعة مستقيمة عليها النقاط P ثم Q ثم R ثم S" style="max-height:80px"><path d="M40 52L280 16" stroke="#1c1c1c" stroke-width="2.5"/><g fill="#1c1c1c">${['P','Q','R','S'].map((x,i)=>`<circle cx="${40+80*i}" cy="${52-12*i}" r="5"/><text x="${40+80*i}" y="${72-12*i}" font-size="17" font-weight="700" font-style="italic" text-anchor="middle">${x}</text>`).join('')}</g></svg><table class="pt" dir="rtl"><tr><th>العبارات</th><th>المبررات</th></tr>${PR.map((p,i)=>{const h=i+1>=m&&i&&!(i+1==m&&S.done),v=j=>h&&(i==2?j==0:j==1)?'؟':mix(p[j]);return `<tr class="${i+1==m?'now':''}"><td>${i+1}) ${v(0)}</td><td>${v(1)}</td></tr>`}).join('')}</table>`};
+/* جدول الصواب: الأعمدة p∨q ثم نفيها ثم ~p ثم ~q ثم وصلهما */
+const TP=[[1,1],[1,0],[0,1],[0,0]],TA=TP.flatMap(([p,q])=>[p|q,1-(p|q),1-p,1-q,(1-p)&(1-q)]),TH=['p','q','p\\vee q','{\\sim}(p\\vee q)','{\\sim}p','{\\sim}q','{\\sim}p\\wedge{\\sim}q'],TF=v=>v==null?'؟':v?'ص':'خ';
+const table=()=>`<div style="overflow-x:auto"><table class="pt tt" dir="ltr"><tr>${TH.map(h=>`<th>${tex(h)}</th>`).join('')}</tr>${TP.map((r,i)=>`<tr>${r.map(v=>`<td><b>${TF(v)}</b></td>`).join('')}${[0,1,2,3,4].map(j=>{const k=i*5+j,v=S.done?TA[k]:S.tt[k];return `<td><button id="c${k}" data-a="cell" data-v="${k}" class="${v==null?'':v?'t':'f'} ${S.bad.includes(k)?'e':''}" ${S.done?'disabled':''} aria-label="صف ${i+1} عمود ${j+3}">${TF(v)}</button></td>`}).join('')}</tr>`).join('')}</table></div>`;
+const proof=q=>`<table class="pt"><tr><th>العبارات</th><th>المبررات</th></tr>${q.parts.map((p,i)=>`<tr class="${i==S.pick&&!S.done?'now':''}"><td>${i+1}) ${mix(p.p)}</td><td>${S.done||i<S.pick?q.bank[p.a]:'؟'}</td></tr>`).join('')}</table>`;
+
+/* الشاشات */
+const tools=()=>`<button class="ic" id="bs" data-a="snd">${S.snd?'الصوت: يعمل':'الصوت: مغلق'}</button><button class="ic" id="bf" data-a="full">ملء الشاشة</button>`;
+function render(){
+ if(S.scr=='start'){main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start"><h1>التبرير والبرهان</h1><h2 style="font-size:clamp(24px,2.6vw,34px)">مطاردة المغالطة</h2><p>رياضيات أول ثانوي. المغالطة هاربة، والحجة الصحيحة وحدها تلحق بها: ${N} قضية من أسئلة الاختبارين القصيرين 1 و2، وكل إجابة صحيحة تدفع سيارتكم.</p>
+ <div class="seg">${[[2,'فريقان'],[3,'3 فرق'],[4,'4 فرق'],[1,'لاعبة واحدة']].map(([m,t])=>`<button data-a="mode" data-v="${m}" aria-pressed="${S.mode==m}">${t}</button>`).join('')}</div>
+ <div class="names">${S.names.slice(0,S.mode).map((n,i)=>`<input id="n${i}" data-n="${i}" maxlength="18" aria-label="اسم ${S.mode>1?'الفريق':'اللاعبة'} ${i+1}" value="${esc(n)}" style="--c:${col(i)}">`).join('')}</div>
+ <p>${S.mode>1?'الفرق تتناوب على الأسئلة. إذا أخطأ فريق في الاختيار من متعدد، يخطف الفريق التالي السؤال خلال 20 ثانية.'+(S.mode==4?' آخر سؤالين للفريقين الأقل نقاطًا.':''):'سيارة المنافس تتقدم مع الوقت ولا تتوقف. هل تلحقين بالمغالطة قبلها؟'}</p>
+ <div class="bar"><button class="go" data-a="start">انطلاق</button><button class="tog" data-a="timer" aria-pressed="${S.timer}" style="padding:8px 20px">${S.timer?'المؤقت يعمل':'بدون مؤقت'}</button></div><p class="lab">معلمة المادة: هند العديني</p></div>`}
+ else if(S.scr=='q')drawQ();
+ else if(S.scr=='end')drawEnd();
+ moveRk();if(parent!==self)parent.postMessage({race:S.scr=='q'},'*')}
+function drawQ(){const q=Q[S.q[S.i]],r=R[q.r],c=cur();
+ const scs=Array.from({length:lanes()},(_,t)=>`<div class="sc ${t==c?'on':''}" style="--c:${S.mode==1&&t?'#cfd6d8':col(t)}"><span>${esc(nm(t))}</span><b id="s${t}">${S.mode==1&&t?rival():S.pts[t]}</b></div>`).join('');
+ let body='';
+ if(q.k=='mc'||q.k=='tf')body=`<div class="ops">${q.o.map(mix).map((x,i)=>{const cut=S.cut.includes(i),y=S.done&&q.a.includes(i);return `<button class="op o${i} ${/[ء-ي]{3}/.test(q.o[i])&&!q.o[i].includes('<svg')?'txt':''} ${y?'yes':S.tried.includes(i)?'bad':cut?'cut':S.done?'dim':''}" data-a="ans" data-v="${i}" ${S.done||cut?'disabled':''}><kbd>${L[i]}</kbd><span class="x">${x}</span></button>`}).join('')}</div>`;
+ const ms=S.miss?`(الأخطاء ${S.miss} من 3)`:'';
+ if(q.k=='tt')body=table()+(S.done?'':`<div class="hintt">اضغطي الخانة لتبديلها بين ص (صائبة) و خ (خاطئة) ${ms}</div><div><button class="go" data-a="check">افحصي الجدول</button></div>`);
+ if(q.k=='pt'){const p=q.parts[Math.min(S.pick,q.parts.length-1)],o=q.bank||p.o;body=q.tbl?proof(q):q.parts.slice(0,S.done?9:S.pick).map(x=>`<div class="st ok" style="direction:rtl;text-align:right">${x.p} ${x.o[x.a]}</div>`).join('');
+  if(!S.done)body+=`<div class="hintt">${q.tbl?`ما مبرر الخطوة ${S.pick+1}؟`:p.p} ${ms}</div><div class="ops">${o.map((x,i)=>`<button class="op txt o${q.tbl?1:i}" data-a="part" data-v="${i}"><span class="x">${x}</span></button>`).join('')}</div>`}
+ const pw=S.done||S.steal||S.review?'':`<div class="pw">${q.k=='mc'?`<button data-a="half" ${S.half[c]?'':'disabled'}>حذف إجابتين (${S.half[c]})</button>`:''}<button data-a="dbl" class="${S.x2?'act':''}" ${S.dbl[c]&&!S.x2?'':'disabled'}>${S.x2?'النقاط مضاعفة الآن':`مضاعفة النقاط (${S.dbl[c]})`}</button></div>`;
+ const sol=S.done?`<div class="sol ${S.res.ok?'good':'miss'}" role="status"><h2>${S.res.t}</h2><div class="eq">${q.s.map(s=>`<div>${tex(s)}</div>`).join('')}</div>${q.t?`<div>${mix(q.t)}</div>`:''}<div><button class="go" id="nx" data-a="next">${S.i+1<S.q.length?'التالي':'النتيجة النهائية'}</button></div></div>`:'';
+ const fig=q.fig=='v'?FV():q.fig=='l'?FL():q.fig=='p'?FP(q):'';
+ main.innerHTML=`<div class="bar"><span class="lab">${S.review?'جولة التعويض، ':''}${r[0]}، فقرة ${q.n} &nbsp;(${S.i+1} من ${S.q.length})</span><span class="sp"></span>${tools()}<button class="ic endb" id="be" data-a="end">إنهاء اللعبة</button></div><div class="scs">${scs}</div>${S.timer?`<div class="tm" id="tm"><b></b><i><u></u></i></div>`:''}
+ <div class="lab" style="color:${col(c)};font-size:20px">${S.steal&&!S.done?'فرصة خطف: ':S.done?'':S.tail&&!S.review?'فرصة أخيرة: ':'الدور على: '}${S.done?'':esc(nm(c))}${S.st[c]>1&&!S.done?` · ${S.st[c]} إجابات متتالية`:''}</div>
+ <div class="qt ${q.q.length>95?'long':''}">${mix(q.q)}</div><div class="duo ${fig?'f':''}">${fig?`<div class="fig">${fig}</div>`:''}<div class="duo">${body}${pw}${sol}</div></div>`;
+ drawT();fit()}
+/* تصغير الخيار الطويل ليناسب عرض الزر */
+const fit=()=>document.querySelectorAll('.op .x').forEach(x=>{x.style.fontSize='';const k=[...x.querySelectorAll('.katex')].reduce((m,e)=>Math.max(m,e.getBoundingClientRect().width),0),w=x.clientWidth;if(k>w)x.style.fontSize=Math.max(.45,w/k*.97)+'em'});
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+function drawT(){const e=$('tm');if(!e)return;e.classList.toggle('hot',S.left<=10&&!S.done);e.firstChild.textContent=Math.ceil(S.left);e.querySelector('u').style.width=S.left/S.max*100+'%'}
+function drawEnd(){const rk=Array.from({length:lanes()},(_,t)=>({t,p:S.mode==1&&t?rival():S.pts[t]})).sort((a,b)=>b.p-a.p),tie=rk[0].p==rk[1].p,mx=Math.max(1,rk[0].p),w=!tie&&(S.mode>1||rk[0].t==0);
+ main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start" style="max-width:none"><h1>${!S.over?'انتهت المطاردة قبل أول إجابة':tie?'تعادل مثير!':w&&S.mode==1?'قبضتِ على المغالطة!':w?`${esc(nm(rk[0].t))} قبض على المغالطة!`:'المنافس سبقك إلى المغالطة'}</h1><p>أُجيب عن ${S.ok} من ${S.over} ${S.over>2&&S.over<11?'تحديات':'تحديًا'} إجابة صحيحة${S.best>1?`، وأطول سلسلة متتالية ${S.best}`:''}.</p>
+ <div class="pod">${rk.map(r=>`<div style="--c:${S.mode==1&&r.t?'#cfd6d8':col(r.t)};--h:${Math.max(38,r.p/mx*100)}%"><b>${r.p}</b>${esc(nm(r.t))}</div>`).join('')}</div>
+ <div class="bar">${S.wrong.length?`<button class="go" data-a="fix">جولة التعويض (${S.wrong.length})</button>`:''}<button class="${S.wrong.length?'tog':'go'}" style="padding:8px 24px" data-a="again">مطاردة جديدة</button></div>
+ ${S.wrong.length?`<p>جولة التعويض تعيد الأسئلة التي لم تُحل، ولكل إجابة صحيحة 50 نقطة.</p><details><summary>الأسئلة التي تحتاج مراجعة</summary>${S.wrong.map(i=>`<p style="margin:8px 0;color:#fff">${R[Q[i].r][0]}، فقرة ${Q[i].n}: ${mix(Q[i].q)}</p>`).join('')}</details>`:S.over==N?'<p>لا توجد أسئلة خاطئة. إنجاز كامل!</p>':''}</div>`}
+
+/* سير اللعبة */
+function begin(q,review){Object.assign(S,{scr:'q',q,i:0,review:!!review});if(!review)Object.assign(S,{tail:null,pts:[0,0,0,0],st:[0,0,0,0],half:Array(4).fill(S.mode==1?2:1),dbl:[1,1,1,1],wrong:[],ok:0,best:0,over:0});else S.wrong=[];S.done=true;drawRk();
+ let n=3;S.scr='cd';const step=()=>{if(S.scr!='cd')return;if(n){show(n,'',1100,1);tone(440,.2,'square',.08);n--;setTimeout(step,850)}else{show('انطلاق!','',900);tone(880,.5,'square',.08);whoosh();S.scr='q';load()}};step()}
+function load(){if(!S.review&&!S.tail&&N%S.mode&&S.i==N-N%S.mode)S.tail=[...Array(S.mode).keys()].sort((a,b)=>S.pts[a]-S.pts[b]);
+ const q=Q[S.q[S.i]],p=S.i?Q[S.q[S.i-1]]:null,r=R[q.r];
+ Object.assign(S,{done:false,steal:false,cut:[],tried:[],x2:false,miss:0,pick:0,tt:Array(20).fill(null),bad:[],left:r[2],max:r[2],res:null});
+ render();main.scrollTop=0;if(!p||p.r!=q.r){if(p)show(r[1],r[3],2000);S.left+=p?2:0;S.left=Math.min(S.left,S.max)}}
+function settle(ok,why){if(S.done)return;const c=cur(),i=S.q[S.i];S.done=true;if(!S.review)S.over=S.i+1;let t;
+ if(ok){let p,x='';if(S.review)p=50;else if(S.steal)p=60;else{p=100+(S.timer?Math.round(50*S.left/S.max):0)-20*S.miss;S.st[c]++;if(S.st[c]>=3)p+=50;if(S.x2)p*=2}
+  S.pts[c]+=p;S.ok++;S.best=Math.max(S.best,S.st[c]);t=`${S.steal?'خطفتموها!':'إجابة صحيحة!'} +${p}`;win();boost(c);
+  if(S.steal)show('خطف ناجح!',esc(nm(c)),1300);else if(S.x2)show('ضربة مضاعفة!','+'+p,1300);else if(S.st[c]>=3&&!S.review)show(S.st[c]+' متتالية!','توربو! مكافأة +50',1300)}
+ else{S.st[c]=0;S.wrong.push(i);t=why||'ليست الإجابة الصحيحة. هذا الحل:';lose();shake()}
+ S.res={ok,t};render();const n=$('nx');if(n){n.focus({preventScroll:true});n.closest('.sol').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+const shake=()=>{main.classList.remove('shake');void main.offsetWidth;main.classList.add('shake')};
+function fail(why){const q=Q[S.q[S.i]];if(q.k=='mc'&&S.mode>1&&!S.steal&&!S.review){S.st[cur()]=0;S.steal=true;S.x2=false;S.left=S.max=20;lose();shake();render();show('فرصة خطف!',`${esc(nm(cur()))}، لديكم 20 ثانية`,1500)}else settle(false,why)}
+function slip(){S.miss++;if(S.miss>2)settle(false,'انتهت المحاولات. هذا الحل:');else{tone(180,.25,'sawtooth',.08);render();shake()}}
+function finish(){S.i=Math.min(S.i,S.q.length-1);S.scr='end';render();main.scrollTop=0;if(!S.over)return;win();if(S.mode>1||S.pts[0]>rival())confetti()}
+const A={
+ mode:v=>{S.mode=+v;if(v==1&&S.names[0]=='فريق 1')S.names[0]='محققتي';if(v>1&&S.names[0]=='محققتي')S.names[0]='فريق 1';drawRk();render()},timer:()=>{S.timer=!S.timer;render()},
+ snd:()=>{S.snd=!S.snd;$('bs').textContent=S.snd?'الصوت: يعمل':'الصوت: مغلق'},
+ full:()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>show('تعذر ملء الشاشة','جربي مفتاح F11',1800))}catch(e){show('تعذر ملء الشاشة','جربي مفتاح F11',1800)}},
+ start:()=>{S.names=S.names.map((n,i)=>n.trim()||(S.mode==1?'محققتي':'فريق '+(i+1)));begin(Q.map((_,i)=>i))},
+ ans:v=>{v=+v;if(S.done||S.cut.includes(v))return;if(Q[S.q[S.i]].a.includes(v))settle(true);else{S.cut.push(v);S.tried.push(v);fail()}},
+ half:()=>{const c=cur(),a=Q[S.q[S.i]].a,w=[0,1,2,3].filter(i=>!a.includes(i)&&!S.cut.includes(i));if(!S.half[c])return;S.half[c]--;w.splice(Math.random()*w.length|0,1);S.cut.push(...w);tone(500,.2,'square',.06,0,200);render()},
+ dbl:()=>{const c=cur();if(!S.dbl[c]||S.x2)return;S.dbl[c]--;S.x2=true;tone(400,.3,'square',.06,0,1200);render()},
+ cell:v=>{if(S.done)return;S.tt[v]=S.tt[v]===1?0:1;S.bad=S.bad.filter(x=>x!=v);tone(S.tt[v]?520:360,.08);render();$('c'+v).focus({preventScroll:true})},
+ check:()=>{if(S.tt.includes(null)){show('أكملي الجدول','بقيت خانات فارغة',1300);return}S.bad=TA.map((x,i)=>x==S.tt[i]?-1:i).filter(i=>i>=0);S.bad.length?slip():settle(true)},
+ part:v=>{if(S.done)return;const q=Q[S.q[S.i]];if(+v==q.parts[S.pick].a){S.pick++;tone(440+S.pick*90,.14);S.pick==q.parts.length?settle(true):render()}else slip()},
+ next:()=>{if(!S.done)return;clearTimeout(popT);pop.className='';if(++S.i<S.q.length)load();else finish()},
+ end:()=>{const b=$('be');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='اضغطي مرة ثانية للإنهاء';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='إنهاء اللعبة'}},4000);return}
+  if(S.review)S.wrong.push(...S.q.slice(S.i+(S.done?1:0)));clearTimeout(popT);pop.className='';finish()},
+ fix:()=>begin([...S.wrong],true),
+ again:()=>{const o=S;S={...fresh(),mode:o.mode,names:o.names,timer:o.timer,snd:o.snd};drawRk();render()}
+};
+document.addEventListener('click',e=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(_){}
+ const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{const n=e.target.dataset.n;if(n!=null){S.names[n]=e.target.value;moveRk()}});
+document.addEventListener('fullscreenchange',()=>{const b=$('bf');if(b)b.textContent=document.fullscreenElement?'إنهاء ملء الشاشة':'ملء الشاشة'});
+document.addEventListener('keydown',e=>{if(S.scr!='q'||S.done)return;const q=Q[S.q[S.i]],n='1234'.indexOf(e.key);if(e.key&&n>=0&&q.k=='mc')A.ans(n)});
+setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;if(S.scr!='q'||S.done)return;music(now);if(!S.timer)return;S.left=Math.max(0,S.left-dt);drawT();if(S.mode==1){moveRk();const e=$('s1');if(e)e.textContent=rival()}if(S.left<=0)fail('انتهى الوقت! هذا الحل:')},100);
+const boot=d=>{if(d&&d.S)S=d.S;if(S.scr=='cd'){const rv=S.review;begin(S.q,rv)}else{drawRk();render()}};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

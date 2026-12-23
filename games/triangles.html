@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>المثلثات المتطابقة</title>
+<meta name="claude:search" content="لعبة معركة سفن شراعية بالمدافع تفاعلية بالعربية لمراجعة وحدة المثلثات المتطابقة في رياضيات أول ثانوي: تصنيف المثلثات، الزوايا، حالات التطابق، المثلث المتطابق الضلعين، المستوى الإحداثي. الإجابة الصحيحة تمنح قذيفة يختار الفريق هدفها. فريقان أو ثلاثة أو لاعبة واحدة. Ship battle classroom quiz on congruent triangles.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#0f2f5c;--card:#1b4a85;--ink:#fff;--soft:#d8e8fb;--sun:#ffb08a;--dark:#081f40;--t0:#ff5470;--t1:#35c9ff;--t2:#ffb01f;--t3:#5fe08a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,svg:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:disabled{cursor:default}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+.katex{font-size:1.12em}
+/* أسس أكبر حتى يتضح الفرق بين التربيع والتكعيب على السبورة */
+.katex .msupsub .fontsize-ensurer.reset-size6.size3,.katex .msupsub .sizing.reset-size6.size3{font-size:.88em}
+.go{background:var(--sun);color:var(--dark);font-weight:800;padding:10px 28px;font-size:1.15em;box-shadow:0 5px 0 #b3603a}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b3603a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);height:100%}
+#sky{position:relative;overflow:hidden;background:linear-gradient(#37b6c9,#1787b0 55%,#0f6c9c)}
+#road{position:absolute;inset:0 -180px 0 0;animation:rd 6s linear infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%238fdcec' stroke-width='4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M10 30q10-10 20 0t20 0'/%3E%3Cpath d='M100 70q10-10 20 0t20 0'/%3E%3Cpath d='M30 120q10-10 20 0t20 0'/%3E%3Cpath d='M120 160q10-10 20 0t20 0'/%3E%3C/g%3E%3C/svg%3E")}
+@keyframes rd{to{transform:translateX(-180px)}}
+#rks{position:absolute;inset:14px 0 20px;display:flex;flex-direction:column;justify-content:space-around;padding:0 6%}
+.rk{width:min(56%,230px);text-align:center;position:relative}
+.rk:nth-child(even){align-self:flex-end}
+#rks:has(.rk:nth-child(4)) .rk svg{max-height:13vh}
+.rk svg{width:100%;max-height:22vh;display:block;overflow:visible;animation:fo 2.4s ease-in-out infinite alternate}
+.rk:nth-child(even) svg{scale:-1 1}
+@keyframes fo{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg) translateY(4px)}}
+.rk b{display:inline-block;background:var(--dark);border-radius:9px;padding:0 12px;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk u{display:block;height:12px;background:#081f40;border-radius:7px;margin:3px 0 4px;overflow:hidden;border:2px solid #fff}
+.rk u i{display:block;height:100%;width:var(--h,100%);background:var(--c);transition:width .8s}
+.rk.hit{animation:ht .5s}
+@keyframes ht{20%{transform:translateX(16px)}40%{transform:translateX(-16px)}60%{transform:translateX(10px)}80%{transform:translateX(-8px)}}
+.rk.sunk svg{animation:none;transform:rotate(24deg) translateY(22px);opacity:.55}
+.ball,.boom{position:fixed;z-index:7;pointer-events:none;border-radius:50%}
+.ball{width:26px;height:26px;margin:-13px;background:radial-gradient(circle at 35% 30%,#8a8f98,#14181d 60%)}
+.boom{width:130px;height:130px;margin:-65px;background:radial-gradient(circle,#fff 0 12%,#ffe27a 30%,#ff7a2f 52%,transparent 68%)}
+.fire{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fire button{background:#d6243e;font-weight:800;padding:8px 22px;font-size:1.1em;border:3px solid var(--c)}
+.rk.turn b{background:var(--sun);color:var(--dark)}
+@media(max-width:899px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #sky{height:150px}
+ #rks{inset:4px 0;flex-direction:row;align-items:center;padding:0 8px;gap:12px}
+ .rk{width:30%;max-width:150px}#rks:has(.rk:nth-child(4)){gap:4px}.rk:nth-child(even){align-self:center}
+ .rk svg{max-height:92px}.rk b{font-size:13px;line-height:1.4}.rk u{height:9px;margin:2px 0}
+}
+</style>
+<div id="app" dir="rtl">
+<div id="sky" aria-hidden="true">
+ <div id="road"></div>
+ <div id="bad"></div>
+ <div id="rks"></div>
+</div>
+<style>
+#main{overflow-y:auto;padding:16px clamp(16px,3vw,44px) 28px;position:relative;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sp{flex:1}
+.ic{background:var(--card);padding:6px 14px;font-size:16px;font-weight:700}
+.ic:hover{background:#255a9b}
+.endb{background:#8f1d36}.endb:hover{background:#b02746}.endb.sure{background:var(--sun);color:var(--dark)}
+.start{max-width:760px;margin:auto 0;display:grid;gap:16px}
+.start h1{font-size:clamp(42px,6vw,72px);color:var(--sun)}
+.start p{margin:0;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.seg button,.tog{background:var(--card);font-weight:800;padding:12px 8px;border:3px solid transparent}
+.seg [aria-pressed=true],.tog[aria-pressed=true]{border-color:var(--sun);background:#2b66ad}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.names input{width:100%;min-height:50px;border-radius:14px;border:3px solid var(--c);background:var(--dark);padding:6px 14px;font-weight:700}
+</style>
+<main id="main"></main>
+</div>
+<style>
+.scs{display:flex;gap:8px;flex-wrap:wrap}
+.sc{flex:1 1 110px;background:var(--card);border-radius:14px;padding:6px 14px;border:3px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.sc b{font:400 28px/1.2 Lalezar,sans-serif;color:var(--c)}
+.sc.on{border-color:var(--c);background:#2b66ad}
+.tm{display:flex;align-items:center;gap:12px;direction:ltr}
+.tm i{flex:1;height:16px;border-radius:9px;background:var(--dark);overflow:hidden}
+.tm i u{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .25s linear}
+.tm b{font:400 34px/1 Lalezar,sans-serif;width:2.6em;text-align:center}
+.tm.hot u{background:#ff3b52}.tm.hot b{color:#ff8593;animation:pl .5s infinite alternate}
+@keyframes pl{to{transform:scale(1.25)}}
+.qt{font-size:clamp(20px,2.5vw,38px);font-weight:700;line-height:1.7}
+.lab{color:var(--soft);font-size:16px;font-weight:700}
+.duo{display:grid;gap:16px;align-items:start}
+.duo.f{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fig{background:#fff;color:#1c1122;border-radius:14px;padding:10px;direction:ltr}
+.fig>svg{display:block;width:100%;height:auto;max-height:52vh}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:clamp(62px,9vh,96px);font-size:clamp(18px,1.9vw,27px);font-weight:800;color:#fff;box-shadow:inset 0 -6px 0 #0003;transition:transform .12s}
+.op:not(:disabled):hover{transform:scale(1.02)}
+.op kbd{font:800 20px/38px Tajawal;width:38px;flex:none;border-radius:50%;background:#0004;text-align:center}
+.op .x{flex:1;text-align:center}
+.o0{background:#cf2744}.o1{background:#1a66d0}.o2{background:#a85a00}.o3{background:#0c7d50}
+.duo:not(.f)>.duo>.ops>.op{min-height:clamp(58px,12.5vh,150px);font-size:clamp(18px,2.2vw,36px)}
+.op.cut{opacity:.22}.op.dim{opacity:.3}
+.op.yes{outline:5px solid var(--sun);opacity:1}
+.op.bad{opacity:.45;text-decoration:line-through}
+.pw{display:flex;gap:10px;flex-wrap:wrap}
+.pw button{background:var(--card);border:2px dashed #8fb8e6;font-weight:700;padding:6px 18px}
+.pw button:disabled{opacity:.4}
+.pw .act{background:var(--sun);color:var(--dark);border-style:solid;opacity:1!important}
+.steps{display:grid;gap:9px}
+.st{display:flex;align-items:center;gap:14px;background:#2b66ad;padding:8px 16px;text-align:left;direction:ltr;font-size:clamp(17px,1.7vw,24px);border-radius:14px;min-height:54px;width:100%}
+button.st:hover{background:#277683}
+.st.ok{background:#0c7d50}
+.st em{font:400 24px/1 Lalezar;width:26px;color:var(--sun)}
+.sol{background:var(--card);border-radius:16px;padding:14px 18px;display:grid;gap:8px}
+.sol h2{font-size:30px}
+.sol .eq{direction:ltr;text-align:left;display:grid;gap:9px;font-size:clamp(18px,1.6vw,23px);overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.good h2{color:#6ff0a4}.miss h2{color:#ff9aa7}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(12px)}40%{transform:translateX(-12px)}60%{transform:translateX(8px)}80%{transform:translateX(-6px)}}
+#pop{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9;text-align:center}
+#pop.on{display:grid}
+#pop div{background:var(--sun);color:var(--dark);padding:14px 60px;font:400 clamp(34px,6vw,76px)/1.2 Lalezar,sans-serif;width:100%;animation:zi .35s cubic-bezier(.2,1.8,.5,1)}
+#pop small{display:block;font:700 clamp(17px,2vw,26px)/1.5 Tajawal}
+#pop.full{background:var(--bg)}
+#pop.full div{background:none;color:var(--sun);font-size:min(46vw,300px)}
+@keyframes zi{from{transform:scale(.3);opacity:0}}
+.pod{display:flex;align-items:end;gap:10px;height:min(40vh,300px)}
+.pod div{flex:1;background:var(--c);color:var(--dark);border-radius:16px 16px 0 0;padding:10px 6px;text-align:center;font-weight:800;min-height:112px;height:var(--h);overflow:hidden}
+.pod b{display:block;font:400 clamp(28px,4vw,46px)/1.1 Lalezar}
+details{background:var(--card);border-radius:14px;padding:10px 16px}summary{cursor:pointer;font-weight:700;min-height:32px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:8;pointer-events:none;animation:cf 3.4s linear forwards}
+@keyframes cf{to{transform:translateY(108vh) rotate(900deg)}}
+.pt{width:100%;border-collapse:collapse;font-size:clamp(16px,1.5vw,21px)}
+.pt th,.pt td{border:1px solid #8fb8e666;padding:7px 10px;text-align:center}
+.pt th{background:#0003}.pt tr.now td{background:#ffd23f2e}
+.fig .pt td,.fig .pt th{border-color:#b9c4c6}.fig .pt tr.now td{background:#ffe48a}
+.tt button{width:100%;min-height:46px;border-radius:10px;background:#2b66ad;font-weight:800;font-size:20px}
+.tt td{padding:3px}.tt .t{background:#0c7d50}.tt .f{background:#cf2744}.tt .e{outline:4px solid var(--sun);outline-offset:-4px}
+.pt .m,.op .m{white-space:nowrap}
+.fig .pt{font-size:clamp(14px,1.15vw,19px)}.fig .pt td,.fig .pt th{padding:5px 6px}
+.duo.f .ops{grid-template-columns:minmax(0,1fr);gap:8px}.duo.f .op{min-height:52px;padding:6px 14px}
+.qt.long{font-size:clamp(18px,1.7vw,27px)}
+.op.txt{font-size:clamp(17px,1.5vw,25px)!important;line-height:1.45}
+.op .x>svg{background:#fff;border-radius:10px;width:100%;max-width:190px;height:auto;display:block;margin:auto}
+.hintt{color:var(--sun);font-weight:700;min-height:1.6em}
+@media(max-width:520px){.sc{flex-basis:40%}.ops{grid-template-columns:minmax(0,1fr);gap:9px}.op{min-height:56px}.seg{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="pop" aria-live="assertive"></div>
+<script src="lib/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),pop=$('pop');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const tex=t=>`<span class="m">${window.katex?katex.renderToString('\\displaystyle '+t,{throwOnError:false}):esc(t)}</span>`;
+const mix=s=>s.split('$').map((p,i)=>i%2?tex(p):p).join('');
+
+/* أسئلة الدوري الثالث بترتيبها وأرقامها. النص بين علامتي $ رياضيات، و a أرقام الإجابات الصحيحة بدءًا من 0 */
+const TT=['صح','خطأ'];
+const Q=[
+{k:'mc',r:'a',n:1,q:'يصنف المثلث التالي وفقًا لزواياه:',fig:'t1',o:['حاد الزوايا','منفرج الزاوية','قائم الزاوية','متطابق الزوايا'],a:[1],s:['115^\\circ>90^\\circ'],t:'فيه زاوية منفرجة واحدة.'},
+{k:'mc',r:'a',n:2,q:'اعتمادًا على الشكل المقابل $m\\angle1$ يساوي',fig:'t2',o:['$20^\\circ$','$60^\\circ$','$80^\\circ$','$140^\\circ$'],a:[3],s:['m\\angle1=80^\\circ+60^\\circ=140^\\circ'],t:'نظرية الزاوية الخارجية: تساوي مجموع الزاويتين الداخليتين البعيدتين.'},
+{k:'mc',r:'a',n:3,q:'لإثبات تطابق المثلثين في الشكل المقابل نستعمل المسلمة أو النظرية:',fig:'t3',o:['$SSS$','$SAS$','$ASA$','$AAS$'],a:[3],s:[],t:'زاويتان متطابقتان، والضلع المشترك غير محصور بينهما.'},
+{k:'mc',r:'a',n:4,q:'في الشكل المقابل يتخذ سطح المنزل شكل مثلث متطابق الضلعين. ما قياس كل زاوية من زاويتي القاعدة؟',fig:'t4',o:['$25^\\circ$','$50^\\circ$','$100^\\circ$','$120^\\circ$'],a:[1],s:['\\frac{180^\\circ-80^\\circ}{2}=50^\\circ']},
+{k:'mc',r:'a',n:5,q:'إذا كان $ABCD\\cong EFGH$ فإن الضلع الذي يطابق $\\overline{AB}$ هو',o:['$\\overline{EF}$','$\\overline{EG}$','$\\overline{EH}$','$\\overline{FG}$'],a:[0],s:['A\\leftrightarrow E\\;,\\;B\\leftrightarrow F','\\Rightarrow \\overline{AB}\\cong\\overline{EF}']},
+{k:'mc',r:'a',n:6,q:'المثلثان في الشكل المجاور متطابقان، أي العبارات الآتية صحيحة؟',fig:'t6',o:['$\\triangle ABC\\cong\\triangle GFD$','$\\triangle ABC\\cong\\triangle FGD$','$\\triangle ABC\\cong\\triangle FDG$','$\\triangle ABC\\cong\\triangle GDF$'],a:[2],s:['A\\leftrightarrow F\\;,\\;B\\leftrightarrow D\\;,\\;C\\leftrightarrow G'],t:'نطابق الرؤوس حسب عدد الأقواس على الزوايا.'},
+{k:'mc',r:'a',n:7,q:'قيمة $x$ في الشكل المقابل تساوي',fig:'t7',o:['$90$','$80$','$40$','$20$'],a:[2],s:['\\angle A\\cong\\angle F\\;,\\;\\angle B\\cong\\angle H','\\Rightarrow \\angle C\\cong\\angle G','\\Rightarrow 2x=80','\\Rightarrow x=40'],t:'نظرية الزاوية الثالثة.'},
+{k:'mc',r:'a',n:8,q:'المثلث الذي أطوال أضلاعه $3\\text{ cm}\\,,\\,4\\text{ cm}\\,,\\,6\\text{ cm}$ يصنف وفقًا لأضلاعه',o:['متطابق الأضلاع','متطابق الضلعين','مختلف الأضلاع','لا يمكن التحديد'],a:[2],s:[],t:'الأضلاع الثلاثة أطوالها مختلفة.'},
+{k:'mc',r:'a',n:9,q:'في الشكل المجاور $m\\angle1=\\cdots$',fig:'t9',o:['$61^\\circ$','$73^\\circ$','$151^\\circ$','$163^\\circ$'],a:[0],s:['m\\angle1=90^\\circ-29^\\circ=61^\\circ'],t:'الزاويتان الحادتان في المثلث القائم متتامتان.'},
+{k:'mc',r:'a',n:10,q:'الإحداثيات المجهولة في المثلث المجاور هي',fig:'t10',o:['$T(2a,0)$','$T(-2a,0)$','$T(a,0)$','$T(-a,0)$'],a:[0],s:['R(-2a,0)\\Rightarrow T(2a,0)'],t:'المثلث متطابق الضلعين، والمحور $y$ محور تماثل له.'},
+{k:'mc',r:'a',n:11,q:'إحداثيات $B$ المجهولة في المثلث $\\triangle ABC$ المتطابق الضلعين والقائم الزاوية المجاور هي',fig:'t11',o:['$(a,b)$','$(a,0)$','$(a,a)$','$(0,0)$'],a:[3],s:[],t:'الرأس $B$ يقع عند نقطة الأصل.'},
+{k:'tf',r:'b',n:1,q:'يمكن أن تكون قياسات زوايا المثلث كما في الشكل المقابل',fig:'v1',o:TT,a:[1],s:['37^\\circ+93^\\circ+130^\\circ=260^\\circ\\ne180^\\circ']},
+{k:'tf',r:'b',n:2,q:'في الشكل المقابل: $QR=5$',fig:'v2',o:TT,a:[1],s:['5x=6x-5','\\Rightarrow x=5','\\Rightarrow QR=5(5)=25']},
+{k:'tf',r:'b',n:3,q:'المثلثان المجاوران متطابقان حسب مسلمة $SAS$',fig:'v3',o:TT,a:[1],s:[],t:'الزاوية $59^\\circ$ ليست محصورة بين الضلعين المتطابقين، فلا تنطبق المسلمة.'},
+{k:'tf',r:'b',n:4,q:'إذا كان $\\triangle ABC\\cong\\triangle HIJ$، وإحداثيات رؤوس المثلث $ABC$ هي $A(1,1)$ ، $B(0,3)$ ، $C(2,5)$ فإن طول $\\overline{HJ}$ يساوي $\\sqrt{17}$',o:TT,a:[0],s:['HJ=AC=\\sqrt{(2-1)^2+(5-1)^2}','\\Rightarrow HJ=\\sqrt{1+16}=\\sqrt{17}']},
+{k:'pt',r:'c',n:1,q:'المعطيات: $\\overline{QU}\\cong\\overline{AD}$ ، $\\overline{QD}\\cong\\overline{AU}$. المطلوب: إثبات أن $\\triangle QUD\\cong\\triangle ADU$. أكملي الفراغات في البرهان التسلسلي.',fig:'fl',parts:[{p:'(1) مبرر $\\overline{QU}\\cong\\overline{AD}$:',o:['معطى','خاصية الانعكاس','$SSS$'],a:0},{p:'(2) العبارة التي مبررها «معطى»:',o:['$\\overline{QD}\\cong\\overline{QU}$','$\\overline{QD}\\cong\\overline{AU}$','$\\overline{DU}\\cong\\overline{AU}$'],a:1},{p:'(3) العبارة الثالثة:',o:['$\\overline{QA}\\cong\\overline{QA}$','$\\overline{QU}\\cong\\overline{DU}$','$\\overline{DU}\\cong\\overline{DU}$'],a:2},{p:'(4) مبرر العبارة الثالثة:',o:['خاصية التعدي','خاصية الانعكاس','معطى'],a:1},{p:'(5) مبرر تطابق المثلثين:',o:['$SSS$','$SAS$','$ASA$'],a:0}],s:[]},
+{k:'pt',r:'c',n:2,q:'في الشكلين المجاورين إذا كان $\\triangle LMN\\cong\\triangle QRS$ فأوجدي قيمة $x$ وقيمة $y$',fig:'w2',parts:[{p:'من $\\overline{LM}\\cong\\overline{QR}$:',o:['$2x+11=3x-9$','$2x+11+3x-9=180$','$2x-9=3x+11$'],a:0},{p:'قيمة $x$:',o:['$x=2$','$x=4$','$x=20$'],a:2},{p:'من $\\angle M\\cong\\angle R$:',o:['$y+10+2y-40=180$','$y+10=2y-40$','$y-40=2y+10$'],a:1},{p:'قيمة $y$:',o:['$y=50$','$y=30$','$y=70$'],a:0}],s:['2x+11=3x-9\\;\\Rightarrow\\;x=20','y+10=2y-40\\;\\Rightarrow\\;y=50']},
+{k:'pt',r:'c',n:3,q:'في الشكل المقابل المثلث متطابق الضلعين. إذا كان $m\\angle A=44^\\circ$ فأوجدي قياس الزاوية $\\angle B$',fig:'w3',parts:[{p:'قياس $\\angle C$:',o:['$92^\\circ$','$44^\\circ$','$68^\\circ$'],a:1},{p:'قياس $\\angle B$:',o:['$92^\\circ$','$136^\\circ$','$88^\\circ$'],a:0}],s:['m\\angle C=m\\angle A=44^\\circ','\\Rightarrow m\\angle B=180^\\circ-2(44^\\circ)=92^\\circ']}
+];
+const N=Q.length,R={a:['السؤال الأول','اختيار من متعدد',120,'أسرع إجابة تكسب نقاطًا أكثر'],b:['السؤال الثاني','صح أو خطأ',120,'القرار الأسرع يكسب أكثر'],c:['السؤال الثالث','الحل بالخطوات',120,'أكملي الحل خطوة خطوة']};
+const L=['a','b','c','d'],C=['--t0','--t1','--t2','--t3'],col=t=>`var(${C[t]})`;
+const fresh=()=>({scr:'start',mode:2,names:['فريق 1','فريق 2','فريق 3','فريق 4'],timer:true,snd:true});
+let S=fresh(),last=0,tk=0,popT=0;
+
+/* الصوت */
+let ac;const tone=(f,d=.12,type='square',v=.06,at=0,to)=>{if(!S.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+const win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.07,i*.08)),lose=()=>tone(300,.5,'sawtooth',.08,0,70),whoosh=()=>tone(120,.7,'sawtooth',.06,0,900);
+let beat=0,nextB=0;
+const music=now=>{if(!S.snd||!ac||now<nextB)return;const hot=S.timer&&S.left<=10;nextB=now+(hot?170:270);tone(110,.12,'sine',.16,0,45);const n=[110,110,131,110,147,110,131,98][beat++%8];tone(n*2,.1,'triangle',.05,.02);if(hot)tone(880,.05,'square',.03)};
+
+/* المشهد */
+const rival=()=>{const e=S.scr=='end'||S.review?S.over:(S.i||0)+(S.done?1:S.timer&&S.max?1-S.left/S.max:0);return Math.round(80*Math.min(N,e))};
+/* مع 4 فرق و18 سؤالًا: آخر سؤالين للفريقين الأقل نقاطًا */
+const cur=()=>((S.tail&&!S.review?S.tail[S.i-(N-N%S.mode)]||0:S.i%S.mode)+(S.steal?1:0))%S.mode;
+const lanes=()=>S.mode==1?2:S.mode;
+const nm=t=>S.mode==1?(t?'المنافس':S.names[0]):S.names[t];
+const kol=t=>S.mode==1&&t?'#b9bfc6':col(t);
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const START=2000,raw=t=>START-(S.mode==1&&!t?rival():(S.dmg||[0,0,0,0])[t]),val=t=>Math.max(0,S.scr=='start'?START:raw(t)),rnk=raw;
+const car=c=>`<svg viewBox="0 0 220 190"><path d="M112 14V120H190Q172 52 112 14Z" fill="#fff"/><path d="M112 14V62H164Q148 34 112 14Z" fill="${c}"/><path d="M112 96V120H190L183 96Z" fill="${c}"/><path d="M100 34V120H36Q70 82 100 34Z" fill="${c}"/><path d="M100 34V120H78Q94 82 100 34Z" fill="#0002"/><path d="M106 6V132" stroke="#3a2212" stroke-width="7" stroke-linecap="round"/><path d="M106 8l34-2-10 9 10 9-34-2z" fill="${c}"/><path d="M14 126H210Q194 178 150 180H70Q26 176 14 126Z" fill="#7a4524"/><path d="M14 126H210L205 140H20Z" fill="#c98a52"/><path d="M30 156H192L184 164H36Z" fill="#5b3118"/><g fill="#14181d"><circle cx="76" cy="150" r="7"/><circle cx="112" cy="150" r="7"/><circle cx="148" cy="150" r="7"/><rect x="186" y="112" width="34" height="13" rx="5"/></g><path d="M0 176q14-10 28 0t28 0 28 0 28 0 28 0 28 0 28 0 24 0V190H0Z" fill="#c8f1f8" opacity=".75"/></svg>`;
+function drawRk(){$('road').innerHTML='';$('rks').innerHTML=Array.from({length:lanes()},(_,t)=>`<div class="rk" id="rk${t}" style="--c:${kol(t)}">${car(kol(t))}<u><i></i></u><b></b></div>`).join('');moveRk()}
+function moveRk(){for(let t=0;t<lanes();t++){const e=$('rk'+t);if(!e)continue;e.style.setProperty('--h',val(t)/START*100+'%');e.lastChild.textContent=nm(t);e.classList.toggle('turn',S.scr=='q'&&t==cur());e.classList.toggle('sunk',S.scr!='start'&&val(t)==0)}}
+const boost=()=>{};
+/* إطلاق القذيفة: الضرر يساوي نقاط الإجابة */
+function shoot(to){const from=cur(),p=S.shot;if(!p)return;S.shot=0;const land=()=>{S.dmg[to]+=p;const e=$('rk'+to);e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),600);tone(90,.6,'sawtooth',.14,0,30);tone(50,.7,'square',.1,.03,25);moveRk();for(let t=0;t<lanes();t++){const b=$('s'+t);if(b)b.textContent=val(t)}};
+ const c=t=>{const r=$('rk'+t).firstChild.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.6]},a=c(from),b=c(to);tone(200,.25,'square',.1,0,60);
+ if(still()){land();return}
+ const o=document.createElement('div');o.className='ball';document.body.append(o);const mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-60;
+ o.animate(Array.from({length:13},(_,i)=>{const k=i/12,q=1-k;return{transform:`translate(${q*q*a[0]+2*q*k*mx+k*k*b[0]}px,${q*q*a[1]+2*q*k*my+k*k*b[1]}px) scale(${1+k*q*2})`}}),{duration:650}).onfinish=()=>{o.className='boom';o.style.left=b[0]+'px';o.style.top=b[1]+'px';o.animate([{transform:'scale(.2)'},{transform:'scale(1.3)',opacity:1},{transform:'scale(1.6)',opacity:0}],{duration:520}).onfinish=()=>o.remove();land()}}
+const foes=()=>Array.from({length:lanes()},(_,t)=>t).filter(t=>t!=cur());
+function show(a,b,ms=1500,full){clearTimeout(popT);pop.className='on'+(full?' full':'');pop.innerHTML=`<div>${a}${b?`<small>${b}</small>`:''}</div>`;popT=setTimeout(()=>pop.className='',ms)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${col(i%4)};animation-delay:${Math.random()*1.2}s`;document.body.append(e);setTimeout(()=>e.remove(),5000)}}
+
+/* أدوات الرسم */
+const sv=(w,h,l,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1c1c1c"/></marker></defs><g fill="none" stroke="#1a5fa8" stroke-width="2.6" stroke-linejoin="round">${b}</g></svg>`;
+const tx=(...a)=>a.map(([x,y,t,i])=>`<text x="${x}" y="${y}" font-size="16" font-weight="700" fill="#1c1c1c" stroke="none" text-anchor="middle" ${i?'font-style="italic"':''}>${t}</text>`).join('');
+const ln=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+const pl=(...p)=>`<path d="M${p.map(q=>q.join(' ')).join('L')}Z"/>`,ds=(a,b)=>`<path d="M${a}L${b}" stroke-dasharray="6 5"/>`;
+const ark=(v,p,q,r,n=1)=>{const f=k=>{const d=Math.hypot(k[0]-v[0],k[1]-v[1]);return[(k[0]-v[0])/d,(k[1]-v[1])/d]},a=f(p),b=f(q),s=a[0]*b[1]-a[1]*b[0]>0?1:0;return Array.from({length:n},(_,i)=>{const R=r+i*5;return `<path stroke="#d6246e" stroke-width="2" d="M${v[0]+a[0]*R} ${v[1]+a[1]*R}A${R} ${R} 0 0 ${s} ${v[0]+b[0]*R} ${v[1]+b[1]*R}"/>`}).join('')};
+const tk1=(p,q,n=1)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/d,(q[1]-p[1])/d];return Array.from({length:n},(_,i)=>{const o=(i-(n-1)/2)*6,x=(p[0]+q[0])/2+u[0]*o,y=(p[1]+q[1])/2+u[1]*o;return `<path stroke="#d6246e" d="M${x-u[1]*8} ${y+u[0]*8}L${x+u[1]*8} ${y-u[0]*8}"/>`}).join('')};
+const sq=(x,y,a,b)=>`<path stroke="#d6246e" stroke-width="2" d="M${x+a} ${y}V${y+b}H${x}"/>`;
+const seg=t=>tex('\\overline{'+t+'}');
+const F={
+t1:()=>sv(285,165,'مثلث زواياه 25 و40 و115 درجة',pl([20,20],[262,98],[150,145])+tx([84,64,'25°'],[212,104,'40°'],[154,126,'115°'])),
+t2:()=>sv(345,185,'مثلث RST وزاوية خارجية 1 عند T',`<path d="M25 150L95 32L240 150"/><path d="M25 150H328" marker-end="url(#ar)"/>`+tx([95,24,'S',1],[12,158,'R',1],[238,174,'T',1],[99,72,'80°'],[56,142,'60°'],[252,140,'1'])),
+t3:()=>{const a=[25,18],b=[25,182],c=[330,100],d=[112,100];return sv(345,200,'مثلثان يشتركان في ضلع، زاويتان متطابقتان عند الرأس المشترك وزاويتان عند الطرفين',pl(a,c,d)+pl(b,c,d)+ark(c,a,d,34)+ark(c,b,d,40)+ark(a,c,d,24,2)+ark(b,c,d,24,2))},
+t4:()=>sv(280,215,'منزل سطحه مثلث متطابق الضلعين زاوية رأسه 80 درجة',`<path d="M42 98H238V205H42Z" fill="#f3e3cf"/><path d="M15 98L140 14L265 98Z" fill="#ffd0bd"/><path d="M118 205V150H162V205" fill="#fff"/>`+tk1([15,98],[140,14])+tk1([265,98],[140,14])+tx([140,50,'80°'])),
+t6:()=>{const D=[55,38],Fv=[205,38],G=[100,172],C=[345,30],B=[258,145],A=[402,175];return sv(440,205,'مثلثان متطابقان DFG وABC، الزاوية F تطابق A، وD تطابق B، وG تطابق C',pl(D,Fv,G)+pl(C,B,A)+tk1(D,Fv,2)+tk1(D,G,1)+tk1(Fv,G,3)+tk1(C,B,1)+tk1(B,A,2)+tk1(C,A,3)+ark(Fv,D,G,20)+ark(G,D,Fv,20,2)+ark(D,Fv,G,17,3)+ark(A,B,C,20)+ark(C,A,B,20,2)+ark(B,C,A,17,3)+tx([40,40,'D',1],[222,40,'F',1],[100,194,'G',1],[346,20,'C',1],[242,150,'B',1],[418,184,'A',1]))},
+t7:()=>{const A=[30,135],B=[30,28],C=[225,135],G=[142,28],Fv=[342,28],H=[342,135];return sv(375,165,'مثلثان قائمان ABC وFHG، الزاوية C تساوي 80 والزاوية G تساوي 2x',pl(A,B,C)+pl(G,Fv,H)+sq(30,135,14,-14)+sq(342,28,-14,14)+ark(B,A,C,24)+ark(H,Fv,G,24)+tx([30,20,'B',1],[28,155,'A',1],[232,154,'C',1],[140,20,'G',1],[346,20,'F',1],[344,155,'H',1],[172,127,'80°'],[214,48,'(2x)°',1]))},
+t9:()=>sv(450,170,'مثلث قائم فيه الزاوية 29 ومثلث مجاور زاويته 17، والزاوية 1 عند الرأس',`<path d="M20 14V150H432ZM20 14L250 150"/>`+sq(20,150,14,-14)+tx([30,52,'1'],[186,142,'29°'],[128,69,'3'],[260,140,'2'],[332,143,'17°'])),
+t10:()=>sv(345,192,'مثلث متطابق الضلعين R عند سالب 2a و0، وS عند 0 وb، وT مجهولة',`<g stroke="#1c1c1c" stroke-width="2">${ln(12,150,332,150)}${ln(170,8,170,186)}</g><g stroke-width="4">${pl([52,150],[170,42],[288,150])}</g>`+tk1([52,150],[170,42])+tk1([288,150],[170,42])+tx([56,174,'R(−2a, 0)',1],[290,174,'T(?, ?)',1],[208,38,'S(0, b)',1],[158,168,'O',1],[182,16,'y',1],[334,142,'x',1])),
+t11:()=>sv(290,192,'مثلث قائم متطابق الضلعين رأسه القائم B عند نقطة الأصل',`<g stroke="#1c1c1c" stroke-width="2">${ln(14,150,272,150)}${ln(92,6,92,186)}</g><g stroke-width="4">${pl([92,150],[92,32],[210,150])}</g>`+tk1([92,150],[92,32])+tk1([92,150],[210,150])+tx([50,142,'B(?, ?)',1],[134,32,'A(?, ?)',1],[214,174,'C(a, ?)',1],[80,170,'O',1],[106,15,'y',1],[272,142,'x',1])),
+v1:()=>sv(310,165,'مثلث كتب على زواياه 37 و93 و130 درجة',pl([40,15],[285,102],[125,145])+tx([88,58,'37°'],[222,106,'130°'],[138,127,'93°'])),
+v2:()=>{const R=[160,26],Q=[50,130],s=[270,130];return sv(320,165,'مثلث أضلاعه متطابقة: 5x و6x ناقص 5 و3x زائد 10',pl(R,Q,s)+tk1(R,Q)+tk1(R,s)+tk1(Q,s)+tx([160,18,'R',1],[36,138,'Q',1],[285,138,'S',1],[86,74,'5x',1],[248,74,'6x − 5',1],[160,158,'3x + 10',1]))},
+v3:()=>{const X=[26,28],Z=[196,28],Y=[74,96],Q=[214,72],P=[164,142],R=[340,142];return sv(365,172,'مثلثان XYZ وPQR، زاوية 59 عند X وعند P، والضلعان XZ وPR متطابقان، وYZ وQR متطابقان',pl(X,Z,Y)+pl(P,Q,R)+tk1(X,Z)+tk1(Y,Z,2)+tk1(P,R)+tk1(Q,R,2)+tx([14,26,'X',1],[208,26,'Z',1],[74,116,'Y',1],[214,64,'Q',1],[152,158,'P',1],[354,158,'R',1],[62,48,'59°'],[200,135,'59°']))},
+fl:()=>{const Q=[70,26],U=[236,26],D=[26,124],A=[192,124],k=S.done?9:S.pick,b=(a,c,n)=>`<div style="flex:1;text-align:center;font-weight:700"><div style="border:3px solid #1b4a85;border-radius:8px;padding:6px 2px;min-height:44px">${a}</div>${c}</div>`,v=(i,t)=>k>i?t:`<b style="color:#c22a5a">؟ (${i+1})</b>`;return sv(260,152,'متوازي أضلاع QUAD مقسوم بالقطر DU',pl(Q,U,A,D)+`<path d="M26 124L236 26"/>`+tk1(Q,U,2)+tk1(D,A,2)+tk1(Q,D)+tk1(U,A)+tx([62,20,'Q',1],[248,24,'U',1],[14,138,'D',1],[202,142,'A',1])).replace('role','style="max-height:150px" role')+`<div dir="rtl" style="font-size:16px"><div style="display:flex;gap:8px">${b(seg('QU')+tex('\\cong')+seg('AD'),v(0,'معطى'))}${b(v(1,seg('QD')+tex('\\cong')+seg('AU')),'معطى')}${b(v(2,seg('DU')+tex('\\cong')+seg('DU')),v(3,'خاصية الانعكاس'))}</div><div style="text-align:center;font-size:22px;line-height:1">↓</div><div style="display:flex;width:70%;margin:auto">${b(tex('\\triangle QUD\\cong\\triangle ADU'),v(4,tex('SSS')))}</div></div>`},
+w2:()=>sv(440,185,'مثلثان SRQ وLMN، RQ يساوي 3x ناقص 9 والزاوية R تساوي 2y ناقص 40، LM يساوي 2x زائد 11 والزاوية M تساوي y زائد 10',pl([24,30],[180,30],[102,158])+pl([336,30],[256,158],[416,158])+tx([12,30,'S',1],[192,30,'R',1],[102,178,'Q',1],[336,22,'L',1],[242,170,'M',1],[430,170,'N',1],[118,50,'(2y − 40)°',1],[178,106,'3x − 9',1],[256,84,'2x + 11',1],[320,150,'(y + 10)°',1])),
+w3:()=>{const A=[24,130],B=[134,28],C=[244,130];return sv(270,158,'مثلث متطابق الضلعين ABC زاوية A فيه 44 درجة',pl(A,B,C)+tk1(A,B,2)+tk1(B,C,2)+tx([14,148,'A',1],[134,20,'B',1],[256,148,'C',1],[66,122,'44°']))}
+};
+const proof=q=>`<table class="pt"><tr><th>العبارات</th><th>المبررات</th></tr>${q.parts.map((p,i)=>`<tr class="${i==S.pick&&!S.done?'now':''}"><td>${i+1}) ${mix(p.p)}</td><td>${S.done||i<S.pick?q.bank[p.a]:'؟'}</td></tr>`).join('')}</table>`;
+
+/* الشاشات */
+const tools=()=>`<button class="ic" id="bs" data-a="snd">${S.snd?'الصوت: يعمل':'الصوت: مغلق'}</button><button class="ic" id="bf" data-a="full">ملء الشاشة</button>`;
+function render(){
+ if(S.scr=='start'){main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start"><h1>المثلثات المتطابقة</h1><h2 style="font-size:clamp(24px,2.6vw,34px)">معركة الأشرعة</h2><p>رياضيات أول ثانوي. ${N} تحديًا من الاختبار الدوري الثالث، وكل إجابة صحيحة تمنحكم قذيفة تختارون هدفها. الفائز صاحب أقوى سفينة في النهاية.</p>
+ <div class="seg">${[[2,'فريقان'],[3,'3 فرق'],[4,'4 فرق'],[1,'لاعبة واحدة']].map(([m,t])=>`<button data-a="mode" data-v="${m}" aria-pressed="${S.mode==m}">${t}</button>`).join('')}</div>
+ <div class="names">${S.names.slice(0,S.mode).map((n,i)=>`<input id="n${i}" data-n="${i}" maxlength="18" aria-label="اسم ${S.mode>1?'الفريق':'اللاعبة'} ${i+1}" value="${esc(n)}" style="--c:${col(i)}">`).join('')}</div>
+ <p>${S.mode>1?'الفرق تتناوب على الأسئلة. إذا أخطأ فريق في الاختيار من متعدد، يخطف الفريق التالي السؤال خلال 20 ثانية.'+(S.mode==4?' آخر سؤالين للفريقين الأقل نقاطًا.':''):'المنافس يقصف سفينتك مع كل ثانية تمر. هل تغرقين سفينته أولًا؟'}</p>
+ <div class="bar"><button class="go" data-a="start">انطلاق</button><button class="tog" data-a="timer" aria-pressed="${S.timer}" style="padding:8px 20px">${S.timer?'المؤقت يعمل':'بدون مؤقت'}</button></div><p class="lab">معلمتا المادة: هند العديني، عهود جويهر</p></div>`}
+ else if(S.scr=='q')drawQ();
+ else if(S.scr=='end')drawEnd();
+ moveRk();if(parent!==self)parent.postMessage({race:S.scr=='q'},'*')}
+function drawQ(){const q=Q[S.q[S.i]],r=R[q.r],c=cur();
+ const scs=Array.from({length:lanes()},(_,t)=>`<div class="sc ${t==c?'on':''}" style="--c:${S.mode==1&&t?'#d2dae4':col(t)}"><span>${esc(nm(t))}</span><b id="s${t}">${val(t)}</b></div>`).join('');
+ let body='';
+ if(q.k=='mc'||q.k=='tf')body=`<div class="ops">${q.o.map(mix).map((x,i)=>{const cut=S.cut.includes(i),y=S.done&&q.a.includes(i),w=q.k=='tf';return `<button class="op o${w?(i?0:3):i} ${/[ء-ي]{3}/.test(q.o[i])&&!q.o[i].includes('<svg')?'txt':''} ${y?'yes':S.tried.includes(i)?'bad':cut?'cut':S.done?'dim':''}" data-a="ans" data-v="${i}" ${S.done||cut?'disabled':''}><kbd>${w?(i?'خ':'ص'):L[i]}</kbd><span class="x">${x}</span></button>`}).join('')}</div>`;
+ const ms=S.miss?`(الأخطاء ${S.miss} من 3)`:'';
+ if(q.k=='pt'){const p=q.parts[Math.min(S.pick,q.parts.length-1)],o=q.bank||p.o;body=q.tbl?proof(q):q.parts.slice(0,S.done?9:S.pick).map(x=>`<div class="st ok" style="direction:rtl;text-align:right"><span>${mix(x.p)} ${mix(x.o[x.a])}</span></div>`).join('');
+  if(!S.done)body+=`<div class="hintt">${q.tbl?`ما مبرر الخطوة ${S.pick+1}؟`:mix(p.p)} ${ms}</div><div class="ops">${o.map((x,i)=>`<button class="op txt o${q.tbl?1:i}" data-a="part" data-v="${i}"><span class="x">${mix(x)}</span></button>`).join('')}</div>`}
+ const pw=S.done||S.steal||S.review?'':`<div class="pw">${q.k=='mc'?`<button data-a="half" ${S.half[c]?'':'disabled'}>حذف إجابتين (${S.half[c]})</button>`:''}<button data-a="dbl" class="${S.x2?'act':''}" ${S.dbl[c]&&!S.x2?'':'disabled'}>${S.x2?'النقاط مضاعفة الآن':`مضاعفة النقاط (${S.dbl[c]})`}</button></div>`;
+ const sol=S.done?`<div class="sol ${S.res.ok?'good':'miss'}" role="status"><h2>${S.res.t}</h2><div class="eq">${q.s.map(s=>`<div>${tex(s)}</div>`).join('')}</div>${q.t?`<div>${mix(q.t)}</div>`:''}${S.res.ok&&S.shot?`<div class="fire" id="fr"><b>قذيفة بقوة ${S.shot} جاهزة. أطلقوها على:</b>${foes().map(t=>`<button data-a="fire" data-v="${t}" style="--c:${kol(t)}">${esc(nm(t))}</button>`).join('')}</div>`:''}<div><button class="go" id="nx" data-a="next">${S.i+1<S.q.length?'التالي':'النتيجة النهائية'}</button></div></div>`:'';
+ const fig=F[q.fig]?F[q.fig](q):'';
+ main.innerHTML=`<div class="bar"><span class="lab">${S.review?'جولة التعويض، ':''}${r[0]}، فقرة ${q.n} &nbsp;(${S.i+1} من ${S.q.length})</span><span class="sp"></span>${tools()}<button class="ic endb" id="be" data-a="end">إنهاء اللعبة</button></div><div class="scs" aria-label="قوة السفن">${scs}</div>${S.timer?`<div class="tm" id="tm"><b></b><i><u></u></i></div>`:''}
+ <div class="lab" style="color:${col(c)};font-size:20px">${S.steal&&!S.done?'فرصة خطف: ':S.done?'':S.tail&&!S.review?'فرصة أخيرة: ':'الدور على: '}${S.done?'':esc(nm(c))}${S.st[c]>1&&!S.done?` · ${S.st[c]} إجابات متتالية`:''}</div>
+ <div class="qt ${q.q.length>95?'long':''}">${mix(q.q)}</div><div class="duo ${fig?'f':''}">${fig?`<div class="fig">${fig}</div>`:''}<div class="duo">${body}${pw}${sol}</div></div>`;
+ drawT();fit()}
+/* تصغير الخيار الطويل ليناسب عرض الزر */
+const fit=()=>document.querySelectorAll('.op .x').forEach(x=>{x.style.fontSize='';const k=[...x.querySelectorAll('.katex')].reduce((m,e)=>Math.max(m,e.getBoundingClientRect().width),0),w=x.clientWidth;if(k>w)x.style.fontSize=Math.max(.45,w/k*.97)+'em'});
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+function drawT(){const e=$('tm');if(!e)return;e.classList.toggle('hot',S.left<=10&&!S.done);e.firstChild.textContent=Math.ceil(S.left);e.querySelector('u').style.width=S.left/S.max*100+'%'}
+function drawEnd(){const rk=Array.from({length:lanes()},(_,t)=>({t,p:val(t),r:rnk(t)})).sort((a,b)=>b.r-a.r),tie=rk[0].r==rk[1].r,mx=Math.max(1,rk[0].p),w=!tie&&(S.mode>1||rk[0].t==0);
+ main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start" style="max-width:none"><h1>${!S.over?'انتهى السباق قبل أول إجابة':tie?'تعادل مثير!':w&&S.mode==1?'سفينتك هي الأقوى!':w?`${esc(nm(rk[0].t))} سيّد البحر!`:'سفينة المنافس صمدت أكثر'}</h1><p>أُجيب عن ${S.ok} من ${S.over} ${S.over>2&&S.over<11?'تحديات':'تحديًا'} إجابة صحيحة${S.best>1?`، وأطول سلسلة متتالية ${S.best}`:''}.</p>
+ <div class="pod">${rk.map(r=>`<div style="--c:${S.mode==1&&r.t?'#d2dae4':col(r.t)};--h:${Math.max(38,r.p/mx*100)}%"><b>${r.p}</b>${esc(nm(r.t))}</div>`).join('')}</div>
+ <div class="bar">${S.wrong.length?`<button class="go" data-a="fix">جولة التعويض (${S.wrong.length})</button>`:''}<button class="${S.wrong.length?'tog':'go'}" style="padding:8px 24px" data-a="again">سباق جديد</button></div>
+ ${S.wrong.length?`<p>جولة التعويض تعيد الأسئلة التي لم تُحل، ولكل إجابة صحيحة 50 نقطة.</p><details><summary>الأسئلة التي تحتاج مراجعة</summary>${S.wrong.map(i=>`<p style="margin:8px 0;color:#fff">${R[Q[i].r][0]}، فقرة ${Q[i].n}: ${mix(Q[i].q)}</p>`).join('')}</details>`:S.over==N?'<p>لا توجد أسئلة خاطئة. إنجاز كامل!</p>':''}</div>`}
+
+/* سير اللعبة */
+function begin(q,review){Object.assign(S,{scr:'q',q,i:0,review:!!review});if(!review)Object.assign(S,{tail:null,pts:[0,0,0,0],st:[0,0,0,0],half:Array(4).fill(S.mode==1?2:1),dbl:[1,1,1,1],wrong:[],ok:0,best:0,over:0,dmg:[0,0,0,0],shot:0});else S.wrong=[];S.done=true;drawRk();
+ let n=3;S.scr='cd';const step=()=>{if(S.scr!='cd')return;if(n){show(n,'',1100,1);tone(440,.2,'square',.08);n--;setTimeout(step,850)}else{show('انطلاق!','',900);tone(880,.5,'square',.08);whoosh();S.scr='q';load()}};step()}
+function load(){if(!S.review&&!S.tail&&N%S.mode&&S.i==N-N%S.mode)S.tail=[...Array(S.mode).keys()].sort((a,b)=>rnk(a)-rnk(b));
+ const q=Q[S.q[S.i]],p=S.i?Q[S.q[S.i-1]]:null,r=R[q.r];
+ Object.assign(S,{done:false,steal:false,cut:[],tried:[],x2:false,miss:0,pick:0,shot:0,tt:Array(20).fill(null),bad:[],left:r[2],max:r[2],res:null});
+ render();main.scrollTop=0;if(!p||p.r!=q.r){if(p)show(r[1],r[3],2000);S.left+=p?2:0;S.left=Math.min(S.left,S.max)}}
+function settle(ok,why){if(S.done)return;const c=cur(),i=S.q[S.i];S.done=true;if(!S.review)S.over=S.i+1;let t;
+ if(ok){let p,x='';if(S.review)p=50;else if(S.steal)p=60;else{p=100+(S.timer?Math.round(50*S.left/S.max):0)-20*S.miss;S.st[c]++;if(S.st[c]>=3)p+=50;if(S.x2)p*=2}
+  S.pts[c]+=p;S.shot=p;S.ok++;S.best=Math.max(S.best,S.st[c]);t=`${S.steal?'خطفتموها!':'إجابة صحيحة!'} +${p}`;win();boost(c);
+  if(S.steal)show('خطف ناجح!',esc(nm(c)),1300);else if(S.x2)show('ضربة مضاعفة!','+'+p,1300);else if(S.st[c]>=3&&!S.review)show(S.st[c]+' متتالية!','توربو! مكافأة +50',1300)}
+ else{S.st[c]=0;S.wrong.push(i);t=why||'ليست الإجابة الصحيحة. هذا الحل:';lose();shake()}
+ S.res={ok,t};render();const n=$('nx');if(n){n.focus({preventScroll:true});n.closest('.sol').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+const shake=()=>{main.classList.remove('shake');void main.offsetWidth;main.classList.add('shake')};
+function fail(why){const q=Q[S.q[S.i]];if(q.k=='mc'&&S.mode>1&&!S.steal&&!S.review){S.st[cur()]=0;S.steal=true;S.x2=false;S.left=S.max=20;lose();shake();render();show('فرصة خطف!',`${esc(nm(cur()))}، لديكم 20 ثانية`,1500)}else settle(false,why)}
+function slip(){S.miss++;if(S.miss>2)settle(false,'انتهت المحاولات. هذا الحل:');else{tone(180,.25,'sawtooth',.08);render();shake()}}
+function finish(){S.i=Math.min(S.i,S.q.length-1);S.scr='end';render();main.scrollTop=0;if(!S.over)return;win();if(S.mode>1||rnk(0)>rnk(1))confetti()}
+const A={
+ mode:v=>{S.mode=+v;if(v==1&&S.names[0]=='فريق 1')S.names[0]='سفينتي';if(v>1&&S.names[0]=='سفينتي')S.names[0]='فريق 1';drawRk();render()},timer:()=>{S.timer=!S.timer;render()},
+ snd:()=>{S.snd=!S.snd;$('bs').textContent=S.snd?'الصوت: يعمل':'الصوت: مغلق'},
+ full:()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>show('تعذر ملء الشاشة','جربي مفتاح F11',1800))}catch(e){show('تعذر ملء الشاشة','جربي مفتاح F11',1800)}},
+ start:()=>{S.names=S.names.map((n,i)=>n.trim()||(S.mode==1?'سفينتي':'فريق '+(i+1)));begin(Q.map((_,i)=>i))},
+ ans:v=>{v=+v;if(S.done||S.cut.includes(v))return;if(Q[S.q[S.i]].a.includes(v))settle(true);else{S.cut.push(v);S.tried.push(v);fail()}},
+ half:()=>{const c=cur(),a=Q[S.q[S.i]].a,w=[0,1,2,3].filter(i=>!a.includes(i)&&!S.cut.includes(i));if(!S.half[c])return;S.half[c]--;w.splice(Math.random()*w.length|0,1);S.cut.push(...w);tone(500,.2,'square',.06,0,200);render()},
+ dbl:()=>{const c=cur();if(!S.dbl[c]||S.x2)return;S.dbl[c]--;S.x2=true;tone(400,.3,'square',.06,0,1200);render()},
+ part:v=>{if(S.done)return;const q=Q[S.q[S.i]];if(+v==q.parts[S.pick].a){S.pick++;tone(440+S.pick*90,.14);S.pick==q.parts.length?settle(true):render()}else slip()},
+ fire:v=>{const f=$('fr');if(f)f.remove();shoot(+v);$('nx').focus({preventScroll:true})},
+ next:()=>{if(!S.done)return;if(S.shot){const t=foes().sort((a,b)=>raw(b)-raw(a))[0];S.dmg[t]+=S.shot;S.shot=0}clearTimeout(popT);pop.className='';if(++S.i<S.q.length)load();else finish()},
+ end:()=>{const b=$('be');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='اضغطي مرة ثانية للإنهاء';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='إنهاء اللعبة'}},4000);return}
+  if(S.review)S.wrong.push(...S.q.slice(S.i+(S.done?1:0)));if(S.shot){const t=foes().sort((a,b)=>raw(b)-raw(a))[0];S.dmg[t]+=S.shot;S.shot=0}clearTimeout(popT);pop.className='';finish()},
+ fix:()=>begin([...S.wrong],true),
+ again:()=>{const o=S;S={...fresh(),mode:o.mode,names:o.names,timer:o.timer,snd:o.snd};drawRk();render()}
+};
+document.addEventListener('click',e=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(_){}
+ const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{const n=e.target.dataset.n;if(n!=null){S.names[n]=e.target.value;moveRk()}});
+document.addEventListener('fullscreenchange',()=>{const b=$('bf');if(b)b.textContent=document.fullscreenElement?'إنهاء ملء الشاشة':'ملء الشاشة'});
+document.addEventListener('keydown',e=>{if(S.scr!='q'||S.done)return;const q=Q[S.q[S.i]],n='1234'.indexOf(e.key);if(e.key&&n>=0&&q.k=='mc')A.ans(n)});
+setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;if(S.scr!='q'||S.done)return;music(now);if(!S.timer)return;S.left=Math.max(0,S.left-dt);drawT();if(S.mode==1){moveRk();for(let t=0;t<2;t++){const e=$('s'+t);if(e)e.textContent=val(t)}}if(S.left<=0)fail('انتهى الوقت! هذا الحل:')},100);
+const boot=d=>{if(d&&d.S)S=d.S;if(S.scr=='cd'){const rv=S.review;begin(S.q,rv)}else{drawRk();render()}};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

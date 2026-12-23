@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/games/">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#0a2a30">
+<title>رياضيات أول ثانوي</title>
+<meta name="claude:search" content="موقع ألعاب رياضيات تفاعلية بالعربية للصف الأول الثانوي على خلفية مدينة ليلية. تُختار اللعبة فتفتح داخل الصفحة، وفيه أربع ألعاب: مطاردة سيارات للتبرير والبرهان، وشد قطارات للتوازي والتعامد، ومعركة سفن للمثلثات المتطابقة، واحتلال هرم للعلاقات في المثلث. Arabic grade 10 math games hub, classroom game arcade, game library.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0a2a30;--card:#14454d;--ink:#fff;--soft:#dcf0f1;--sun:#ffd23f;--dark:#061b20}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.65 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:14px;min-height:46px}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.go{background:var(--sun);color:var(--dark);font-weight:800;font-size:1.1em;padding:9px 32px;box-shadow:0 5px 0 #b98a00}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#home{min-height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(0deg,#f6a04d 0,#d9694f 16%,#1f7a80 44%,#0d454f 70%,#062229 100%)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+#home>header,#home>main{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,4vw,48px) 0}
+h1{font-size:clamp(42px,6vw,72px);color:var(--sun)}
+#inst{margin-top:14px;font-size:1em;padding:8px 24px}
+header p{margin:4px 0 0;color:var(--soft)}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;padding-bottom:40px}
+.g{background:#061b20e6;border-radius:26px;padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.g svg{width:min(100%,354px);height:auto}
+.g h2{font-size:clamp(30px,3.4vw,44px)}
+.gm{color:var(--sun);font-size:20px}
+@media(min-width:900px){#list{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:22px;align-content:center;justify-items:start}.g svg{grid-row:1/7;align-self:center;max-height:none}.g h2{font-size:clamp(28px,2.7vw,38px)}}
+.g p{margin:0;color:var(--soft)}
+.g .go{margin-top:auto}
+.g ul{list-style:none;margin:2px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:700}
+@media(min-width:760px){.one #list{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}.one .g:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:26px;align-content:center;justify-items:start}.one .g:first-child svg{grid-row:1/6;max-height:340px;align-self:center}}
+.hill{position:relative;display:block;width:100%;height:110px;margin-top:auto}
+</style>
+<div id="home">
+ <svg id="stars" aria-hidden="true"></svg>
+ <header><h1>رياضيات أول ثانوي</h1><p>اختاري الفصل وابدئي التحدي.</p><button class="go" id="inst" hidden>ثبّتي المنصة على سطح المكتب</button></header>
+ <main id="list"></main>
+ <svg class="hill" id="city" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"></svg>
+ <div style="background:#061b20;padding:0 16px 18px;text-align:center;font-weight:700;position:relative">معلمة المادة: هند العديني</div>
+</div>
+<style>
+#play{height:100%;display:flex;flex-direction:column}
+#play nav{display:flex;align-items:center;gap:14px;padding:6px 14px;background:var(--dark)}
+#play nav button{background:var(--card);padding:6px 18px;font-weight:700}
+#play nav b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#play iframe{flex:1;width:100%;border:0;background:var(--bg)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:22px;padding:24px;max-width:min(420px,90vw)}
+dialog::backdrop{background:#000a}
+dialog div{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+dialog .no{background:#1d5f69;padding:9px 24px;font-weight:700}
+</style>
+<div id="play" hidden><nav><button id="back">كل الألعاب</button><b id="nm"></b></nav></div>
+<dialog id="ask"><h2>الخروج من اللعبة؟</h2><p style="margin:8px 0 0">المطاردة الحالية ونقاطها لن تُحفظ.</p><div><button class="go" id="stay">متابعة اللعب</button><button class="no" id="leave">خروج</button></div></dialog>
+<script>
+{
+/* لإضافة لعبة: ضعي ملفها بجانب هذا الملف ثم أضيفي سطرًا هنا.
+   id بالإنجليزية، art اسم رسمة الغلاف من ART */
+const GAMES=[
+{id:'proof',file:'proof.html',name:'التبرير والبرهان',game:'مطاردة المغالطة',topic:'التخمين، والعبارات الشرطية، وجداول الصواب، والمسلمات، والبرهان ذو العمودين',info:['18 قضية','من فريقين إلى 4 فرق، أو لاعبة واحدة'],art:'cars'},
+{id:'parallel',file:'parallel.html',name:'التوازي والتعامد',game:'شد القطارات',topic:'الزوايا والقاطع، وإثبات التوازي، والميل، ومعادلة المستقيم، والمسافة',info:['20 تحديًا','فريقان أو 4 فرق أو لاعبة واحدة'],art:'trains'},
+{id:'triangles',file:'triangles.html',name:'المثلثات المتطابقة',game:'معركة الأشرعة',topic:'التصنيف، والزوايا، وحالات التطابق، والمثلث المتطابق الضلعين',info:['18 تحديًا','من فريقين إلى 4 فرق، أو لاعبة واحدة'],art:'boats'},
+{id:'relations',file:'relations.html',name:'العلاقات في المثلث',game:'احتلال الهرم',topic:'المنصفات والقطع المتوسطة، والمتباينات، والبرهان غير المباشر، ومتباينة المثلث',info:['20 تحديًا','فريقان أو 4 فرق أو لاعبة واحدة'],art:'pyramid'}
+];
+const $=i=>document.getElementById(i);
+$('stars').innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${i*37.7%100}%" cy="${(i*i*7.3+i*11)%60}%" r="${1+i%3*.7}" fill="#fff" opacity="${.4+i%4*.2}"/>`).join('');
+$('city').innerHTML='<path fill="#0d3a42" d="M0 110V60H60V34H130V70H190V20H250V56H330V40H400V74H470V14H530V60H620V36H690V66H770V24H840V58H920V42H990V72H1060V30H1120V62H1200V110Z"/><path fill="#061b20" d="M0 110V84H90V62H160V90H260V70H340V94H450V66H510V88H640V72H720V92H810V64H880V86H1000V74H1080V94H1200V110Z"/>'+Array.from({length:44},(_,i)=>`<path fill="#ffd23f" opacity=".8" d="M${(i*137)%1190} ${78+i*13%24}h7v6h-7z"/>`).join('');
+const car=(x,y,a,c,bad)=>`<g transform="translate(${x} ${y}) rotate(${a})">${bad?'':'<path d="M54 14L190 -22V34ZM54 50L190 30V86Z" fill="#ffe98a" opacity=".25"/>'}<g fill="#0b0f14"><rect x="-38" y="3" width="24" height="9" rx="3"/><rect x="18" y="3" width="24" height="9" rx="3"/><rect x="-38" y="52" width="24" height="9" rx="3"/><rect x="18" y="52" width="24" height="9" rx="3"/></g><rect x="-50" y="8" width="106" height="48" rx="15" fill="${c}"/><path d="M8 14Q20 32 8 50L22 46V18ZM-34 18V46L-42 49Q-46 32-42 15Z" fill="#0f2730"/><rect x="-28" y="17" width="33" height="30" rx="5" fill="#fff3"/>${bad?'<path d="M-20 24l16 16M-4 24l-16 16" stroke="#ff4b62" stroke-width="5" stroke-linecap="round"/>':'<rect x="-17" y="17" width="10" height="15" rx="2" fill="#ff2f4b"/><rect x="-17" y="32" width="10" height="15" rx="2" fill="#38a6ff"/>'}</g>`;
+const cars=()=>`<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px"><rect width="400" height="260" fill="#0d4a45"/><path d="M-20 250Q170 220 420 40" fill="none" stroke="#e8dfc6" stroke-width="132"/><path d="M-20 250Q170 220 420 40" fill="none" stroke="#333d49" stroke-width="120"/><path d="M-20 250Q170 220 420 40" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="30 24"/>${[[50,60,34],[128,36,24],[366,218,32],[290,240,22]].map(([x,y,r])=>`<circle cx="${x+5}" cy="${y+7}" r="${r}" fill="#082f2f"/><circle cx="${x}" cy="${y}" r="${r}" fill="#187a66"/><circle cx="${x-r*.25}" cy="${y-r*.3}" r="${r*.45}" fill="#3fae8c"/>`).join('')}${car(104,180,-15,'#ff5470')}${car(302,58,-34,'#14181d',1)}</svg>`;
+const train=(y,x,c)=>`<g transform="translate(${x} ${y})"><path d="M150 -10L250 -30V34L150 14Z" fill="#fff3b0" opacity=".35"/><rect x="-60" y="-24" width="76" height="48" rx="7" fill="${c}"/><path d="M-46 -14h14v12h-14zM-24 -14h14v12h-14zM-2 -14h10v12h-10z" fill="#fff9"/><rect x="16" y="-6" width="14" height="12" fill="#2a2a2a"/><path d="M30 -24H110Q156 -22 156 0T110 24H30Z" fill="${c}"/><path d="M30 6H155Q148 24 110 24H30ZM-60 8H16V24H-60Z" fill="#0003"/><path d="M112 -18Q140 -16 144 -2H112Z" fill="#14222c"/><path d="M42 -14h16v12h-16zM66 -14h16v12h-16zM90 -14h12v12h-12z" fill="#fff9"/></g>`;
+const boat=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M4 -96V0L62 0Q50 -60 4 -96Z" fill="#fff"/><path d="M4 -96V-46L42 -46Q30 -76 4 -96Z" fill="${c}"/><path d="M-4 -80V0H-46Q-20 -34 -4 -80Z" fill="${c}"/><path d="M0 -104V10" stroke="#3a2212" stroke-width="5" stroke-linecap="round"/><path d="M-58 8H70Q58 40 30 40H-30Q-52 38 -58 8Z" fill="#8a4f2a"/><path d="M-54 18H67Q64 26 60 30H-48Q-52 26 -54 18Z" fill="#fff5"/></g>`;
+const ART={cars,
+trains:()=>`<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px"><rect width="400" height="260" fill="#f3b26a"/><circle cx="318" cy="52" r="30" fill="#fff0b8"/><path d="M0 92Q90 40 190 84T400 70V260H0Z" fill="#dfa25a"/><path d="M0 116Q120 86 230 112T400 104V260H0Z" fill="#cb8a45"/>${[150,216].map(y=>`<rect y="${y+22}" width="400" height="16" fill="#6b3f22"/><path d="M0 ${y+30}H400" stroke="#cb8a45" stroke-width="16" stroke-dasharray="9 10"/><path d="M0 ${y+25}H400" stroke="#e4eaef" stroke-width="5"/>`).join('')}${train(151,196,'#ff5470')}${train(217,108,'#35a9dc')}</svg>`,
+boats:()=>`<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px"><rect width="400" height="260" fill="#a5e3ea"/><circle cx="70" cy="54" r="26" fill="#fff6cf"/><path d="M262 118Q300 82 344 96T410 118Z" fill="#3d9a55"/><rect x="240" y="114" width="170" height="10" fill="#f7dc9a"/><path d="M0 122H400V260H0Z" fill="#1f95bb"/>${boat(280,166,.72,'#ffb01f')}<path d="M0 182q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V260H0Z" fill="#167fa8"/>${boat(126,204,1.1,'#ff5470')}<path d="M0 232q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V260H0Z" fill="#0f6c94"/></svg>`,
+pyramid:()=>{const h=40,C=['#ff5470','#35c9ff','#ffb01f','#5fe08a','#e8d9b0'];let p='',k=0;for(let r=0;r<5;r++)for(let i=0;i<2*r+1;i++){const x=200-(r+1)*23+i*23,y=36+r*h,up=i%2==0;p+=`<path d="M${x} ${up?y+h:y}h46L${x+23} ${up?y:y+h}Z" fill="${r<2?'#ffd23f':C[(k++*7+r)%5]}" stroke="#1c3a26" stroke-width="3" stroke-linejoin="round"/>`}return `<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px"><rect width="400" height="260" fill="#8fd0a4"/><circle cx="330" cy="50" r="26" fill="#fff3bd"/><path d="M0 190Q60 120 130 180T290 170T400 160V260H0Z" fill="#3f9660"/><path d="M0 232H400V260H0Z" fill="#1c5a38"/>${p}<g fill="#14472b"><circle cx="30" cy="238" r="34"/><circle cx="372" cy="240" r="38"/><circle cx="78" cy="254" r="24"/></g></svg>`}};
+const planet=g=>ART[g.art]();
+$('home').classList.toggle('one',GAMES.length==1);
+$('list').innerHTML=GAMES.map(g=>`<section class="g">${planet(g)}<h2>${g.name}</h2><b class="gm">${g.game}</b><p>${g.topic}</p><ul>${g.info.map(x=>`<li>${x}</li>`).join('')}</ul><button class="go" data-g="${g.id}" aria-label="ابدئي ${g.name}">ابدئي اللعب</button></section>`).join('');
+let race=false,open=null;
+function route(){const g=GAMES.find(x=>'#'+x.id==location.hash);if((g&&g.id)===open)return;const old=document.querySelector('iframe');if(old)old.remove();open=g&&g.id;race=false;
+ $('home').hidden=!!g;$('play').hidden=!g;
+ if(g){$('nm').textContent=g.name;const f=document.createElement('iframe');f.allow='fullscreen *; autoplay *';f.allowFullscreen=true;f.title=g.name;f.src=g.file;$('play').append(f);f.onload=()=>f.focus()}}
+const go=h=>{location.hash=h;route()};
+const home=()=>{$('ask').close();go('home')};
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)go(b.dataset.g)});
+$('back').onclick=()=>race?$('ask').showModal():home();
+$('stay').onclick=()=>$('ask').close();$('leave').onclick=home;
+addEventListener('message',e=>{const f=document.querySelector('iframe');if(f&&e.source===f.contentWindow&&e.data&&'race' in e.data)race=!!e.data.race});
+addEventListener('hashchange',route);route();
+/* التثبيت على سطح المكتب والعمل بلا إنترنت */
+let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('inst').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('inst').hidden=true};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/games/sw.js',{scope:'/games/'}).catch(()=>{});
+}
+</script>
+</body>
+</html>

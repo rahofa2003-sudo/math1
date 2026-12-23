@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>العلاقات في المثلث</title>
+<meta name="claude:search" content="لعبة احتلال هرم من المثلثات تفاعلية بالعربية لمراجعة وحدة العلاقات في المثلث في رياضيات أول ثانوي: المنصفات، القطع المتوسطة، المتباينات في المثلث، البرهان غير المباشر، متباينة المثلث. يختار الفريق مثلثًا مرقمًا ويحتله بالإجابة الصحيحة. فريقان أو أربعة أو لاعبة واحدة. Territory conquest quiz board, Jeopardy and Blockbusters style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#12301f;--card:#1f4d33;--ink:#fff;--soft:#dcf3e2;--sun:#ffd23f;--dark:#0a1f13;--t0:#ff5470;--t1:#35c9ff;--t2:#ffb01f;--t3:#5fe08a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,svg:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:disabled{cursor:default}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+.katex{font-size:1.12em}
+/* أسس أكبر حتى يتضح الفرق بين التربيع والتكعيب على السبورة */
+.katex .msupsub .fontsize-ensurer.reset-size6.size3,.katex .msupsub .sizing.reset-size6.size3{font-size:.88em}
+.go{background:var(--sun);color:var(--dark);font-weight:800;padding:10px 28px;font-size:1.15em;box-shadow:0 5px 0 #b98a00}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);height:100%}
+#sky{position:relative;overflow:hidden;background:linear-gradient(#8fd0a4,#bfe3b0 46%,#3f9660 46.2%,#1c5a38)}
+#road,#bad{display:none}
+#rks{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:14px}
+#rks>svg{width:100%;max-width:440px;max-height:74%}
+#lg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#lg b{background:var(--dark);border:3px solid var(--c);border-radius:10px;padding:0 12px;font-size:15px}
+#lg b.turn{background:var(--sun);color:var(--dark)}
+.py text{font:800 24px Tajawal,sans-serif;text-anchor:middle;pointer-events:none}
+.py g[data-a]{cursor:pointer}
+.py g[data-a]:hover path,.py g[data-a]:focus-visible path{fill:#fff6d6}
+.py g:focus-visible{outline:none}
+.big{display:grid;justify-items:center;gap:8px}
+.big svg{width:100%;max-width:min(760px,96vh);max-height:66vh}
+@keyframes cap{from{transform:scale(0)}60%{transform:scale(1.25)}}
+.py .new{animation:cap .7s;transform-box:fill-box;transform-origin:center}
+.rk.turn b{background:var(--sun);color:var(--dark)}
+@media(max-width:899px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #sky{height:150px}
+ #rks{flex-direction:row;gap:12px;padding:6px 12px}
+ #rks>svg{width:auto;height:138px;max-height:none;flex:none}
+ #lg{flex-direction:column;gap:4px}#lg b{font-size:13px;line-height:1.5;padding:0 8px;border-width:2px}
+}
+</style>
+<div id="app" dir="rtl">
+<div id="sky" aria-hidden="true">
+ <div id="road"></div>
+ <div id="bad"></div>
+ <div id="rks"></div>
+</div>
+<style>
+#main{overflow-y:auto;padding:16px clamp(16px,3vw,44px) 28px;position:relative;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sp{flex:1}
+.ic{background:var(--card);padding:6px 14px;font-size:16px;font-weight:700}
+.ic:hover{background:#276040}
+.endb{background:#8f1d36}.endb:hover{background:#b02746}.endb.sure{background:var(--sun);color:var(--dark)}
+.start{max-width:760px;margin:auto 0;display:grid;gap:16px}
+.start h1{font-size:clamp(42px,6vw,72px);color:var(--sun)}
+.start p{margin:0;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.seg button,.tog{background:var(--card);font-weight:800;padding:12px 8px;border:3px solid transparent}
+.seg [aria-pressed=true],.tog[aria-pressed=true]{border-color:var(--sun);background:#2b6a47}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.names input{width:100%;min-height:50px;border-radius:14px;border:3px solid var(--c);background:var(--dark);padding:6px 14px;font-weight:700}
+</style>
+<main id="main"></main>
+</div>
+<style>
+.scs{display:flex;gap:8px;flex-wrap:wrap}
+.sc{flex:1 1 110px;background:var(--card);border-radius:14px;padding:6px 14px;border:3px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.sc b{font:400 28px/1.2 Lalezar,sans-serif;color:var(--c)}
+.sc.on{border-color:var(--c);background:#2b6a47}
+.tm{display:flex;align-items:center;gap:12px;direction:ltr}
+.tm i{flex:1;height:16px;border-radius:9px;background:var(--dark);overflow:hidden}
+.tm i u{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .25s linear}
+.tm b{font:400 34px/1 Lalezar,sans-serif;width:2.6em;text-align:center}
+.tm.hot u{background:#ff3b52}.tm.hot b{color:#ff8593;animation:pl .5s infinite alternate}
+@keyframes pl{to{transform:scale(1.25)}}
+.qt{font-size:clamp(20px,2.5vw,38px);font-weight:700;line-height:1.7}
+.lab{color:var(--soft);font-size:16px;font-weight:700}
+.duo{display:grid;gap:16px;align-items:start}
+.duo.f{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fig{background:#fff;color:#1c1122;border-radius:14px;padding:10px;direction:ltr}
+.fig>svg{display:block;width:100%;height:auto;max-height:52vh}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:clamp(62px,9vh,96px);font-size:clamp(18px,1.9vw,27px);font-weight:800;color:#fff;box-shadow:inset 0 -6px 0 #0003;transition:transform .12s}
+.op:not(:disabled):hover{transform:scale(1.02)}
+.op kbd{font:800 20px/38px Tajawal;width:38px;flex:none;border-radius:50%;background:#0004;text-align:center}
+.op .x{flex:1;text-align:center}
+.o0{background:#cf2744}.o1{background:#1a66d0}.o2{background:#a85a00}.o3{background:#0c7d50}
+.duo:not(.f)>.duo>.ops>.op{min-height:clamp(58px,12.5vh,150px);font-size:clamp(18px,2.2vw,36px)}
+.op.cut{opacity:.22}.op.dim{opacity:.3}
+.op.yes{outline:5px solid var(--sun);opacity:1}
+.op.bad{opacity:.45;text-decoration:line-through}
+.pw{display:flex;gap:10px;flex-wrap:wrap}
+.pw button{background:var(--card);border:2px dashed #8fcaa5;font-weight:700;padding:6px 18px}
+.pw button:disabled{opacity:.4}
+.pw .act{background:var(--sun);color:var(--dark);border-style:solid;opacity:1!important}
+.steps{display:grid;gap:9px}
+.st{display:flex;align-items:center;gap:14px;background:#2b6a47;padding:8px 16px;text-align:left;direction:ltr;font-size:clamp(17px,1.7vw,24px);border-radius:14px;min-height:54px;width:100%}
+button.st:hover{background:#277683}
+.st.ok{background:#0c7d50}
+.st em{font:400 24px/1 Lalezar;width:26px;color:var(--sun)}
+.sol{background:var(--card);border-radius:16px;padding:14px 18px;display:grid;gap:8px}
+.sol h2{font-size:30px}
+.sol .eq{direction:ltr;text-align:left;display:grid;gap:9px;font-size:clamp(18px,1.6vw,23px);overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.good h2{color:#6ff0a4}.miss h2{color:#ff9aa7}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(12px)}40%{transform:translateX(-12px)}60%{transform:translateX(8px)}80%{transform:translateX(-6px)}}
+#pop{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9;text-align:center}
+#pop.on{display:grid}
+#pop div{background:var(--sun);color:var(--dark);padding:14px 60px;font:400 clamp(34px,6vw,76px)/1.2 Lalezar,sans-serif;width:100%;animation:zi .35s cubic-bezier(.2,1.8,.5,1)}
+#pop small{display:block;font:700 clamp(17px,2vw,26px)/1.5 Tajawal}
+#pop.full{background:var(--bg)}
+#pop.full div{background:none;color:var(--sun);font-size:min(46vw,300px)}
+@keyframes zi{from{transform:scale(.3);opacity:0}}
+.pod{display:flex;align-items:end;gap:10px;height:min(40vh,300px)}
+.pod div{flex:1;background:var(--c);color:var(--dark);border-radius:16px 16px 0 0;padding:10px 6px;text-align:center;font-weight:800;min-height:112px;height:var(--h);overflow:hidden}
+.pod b{display:block;font:400 clamp(28px,4vw,46px)/1.1 Lalezar}
+details{background:var(--card);border-radius:14px;padding:10px 16px}summary{cursor:pointer;font-weight:700;min-height:32px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:8;pointer-events:none;animation:cf 3.4s linear forwards}
+@keyframes cf{to{transform:translateY(108vh) rotate(900deg)}}
+.pt{width:100%;border-collapse:collapse;font-size:clamp(16px,1.5vw,21px)}
+.pt th,.pt td{border:1px solid #8fcaa566;padding:7px 10px;text-align:center}
+.pt th{background:#0003}.pt tr.now td{background:#ffd23f2e}
+.fig .pt td,.fig .pt th{border-color:#b9c4c6}.fig .pt tr.now td{background:#ffe48a}
+.tt button{width:100%;min-height:46px;border-radius:10px;background:#2b6a47;font-weight:800;font-size:20px}
+.tt td{padding:3px}.tt .t{background:#0c7d50}.tt .f{background:#cf2744}.tt .e{outline:4px solid var(--sun);outline-offset:-4px}
+.pt .m,.op .m{white-space:nowrap}
+.fig .pt{font-size:clamp(14px,1.15vw,19px)}.fig .pt td,.fig .pt th{padding:5px 6px}
+.duo.f .ops{grid-template-columns:minmax(0,1fr);gap:8px}.duo.f .op{min-height:52px;padding:6px 14px}
+.qt.long{font-size:clamp(18px,1.7vw,27px)}
+.op.txt{font-size:clamp(17px,1.5vw,25px)!important;line-height:1.45}
+.op .x>svg{background:#fff;border-radius:10px;width:100%;max-width:190px;height:auto;display:block;margin:auto}
+.hintt{color:var(--sun);font-weight:700;min-height:1.6em}
+@media(max-width:520px){.sc{flex-basis:40%}.ops{grid-template-columns:minmax(0,1fr);gap:9px}.op{min-height:56px}.seg{gap:7px}}
+</style>
+<div id="pop" aria-live="assertive"></div>
+<script src="lib/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),pop=$('pop');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const tex=t=>`<span class="m">${window.katex?katex.renderToString('\\displaystyle '+t,{throwOnError:false}):esc(t)}</span>`;
+const mix=s=>s.split('$').map((p,i)=>i%2?tex(p):p).join('');
+
+/* أسئلة الاختبار الدوري 4 بترتيبها وأرقامها. النص بين علامتي $ رياضيات، و a أرقام الإجابات الصحيحة بدءًا من 0 */
+const TT=['صح','خطأ'];
+const TR=(n,a,b,c)=>`<svg viewBox="0 0 190 140" role="img" aria-label="${n}: QR يساوي ${a}، QS يساوي ${b}، RS يساوي ${c}، الزاوية R 50 والزاوية S 45"><path d="M28 98L92 20L162 98Z" fill="none" stroke="#c2202f" stroke-width="2.6"/><g font-size="15" font-weight="700" fill="#0a1f13" text-anchor="middle"><text x="92" y="14">Q</text><text x="14" y="104">R</text><text x="176" y="104">S</text><text x="46" y="56">${a}</text><text x="142" y="56">${b}</text><text x="95" y="114">${c}</text><text x="54" y="92">50°</text><text x="130" y="92">45°</text><text x="95" y="135" font-size="17">${n}</text></g></svg>`;
+const Q=[
+{k:'mc',r:'a',n:1,q:'في الشكل المجاور $WZ=\\cdots$',fig:'q1',o:['$3$','$6$','$9$','$12$'],a:[1],s:['WY=YZ=3','\\Rightarrow WZ=3+3=6'],t:'النقطة $X$ على بعدين متساويين من $W$ و $Z$، فالمستقيم $\\overleftrightarrow{XY}$ عمود منصف.'},
+{k:'mc',r:'a',n:2,q:'إذا كانت إحداثيات رؤوس المثلث هي $(0,8)$ ، $(8,4)$ ، $(4,0)$ فإن إحداثيات النقطة التي يتزن عندها هذا المثلث هي',o:['$(8,4)$','$(6,4)$','$(4,4)$','$(12,4)$'],a:[2],s:['\\left(\\frac{0+8+4}{3},\\frac{8+4+0}{3}\\right)','\\Rightarrow (4,4)'],t:'نقطة الاتزان هي مركز المثلث.'},
+{k:'mc',r:'a',n:3,q:'في $\\triangle PQR$ تكون الزوايا مرتبة من الأصغر إلى الأكبر على النحو الآتي (البدء من اليسار):',fig:'q3',o:['$\\angle P,\\angle Q,\\angle R$','$\\angle Q,\\angle P,\\angle R$','$\\angle P,\\angle R,\\angle Q$','$\\angle Q,\\angle R,\\angle P$'],a:[3],s:['7.5<8.8<9.1','\\Rightarrow PR<PQ<QR','\\Rightarrow \\angle Q,\\angle R,\\angle P'],t:'الزاوية الأصغر تقابل الضلع الأقصر.'},
+{k:'mc',r:'a',n:4,q:'إذا كان طولا ضلعين في مثلث $10\\text{ cm}$ ، $8\\text{ cm}$ فأي الأعداد الآتية لا يمكن أن يكون قيمة لطول الضلع الثالث في المثلث؟',o:['$2$','$4$','$8$','$10$'],a:[0],s:['10-8<x<10+8','\\Rightarrow 2<x<18'],t:'العدد 2 لا يقع داخل المدى.'},
+{k:'mc',r:'a',n:5,q:'الافتراض الذي نبدأ به كتابة برهان غير مباشر، حيث المعطيات: $\\angle1$ زاوية خارجية للمثلث $ABC$، والمطلوب: إثبات أن $m\\angle1=m\\angle B+m\\angle C$',o:['$\\angle1$ زاوية خارجية للمثلث','$\\angle1$ زاوية داخلية للمثلث','$m\\angle1\\ne m\\angle B+m\\angle C$','$m\\angle1=m\\angle B$'],a:[2],s:[],t:'نبدأ البرهان غير المباشر بافتراض نفي المطلوب.'},
+{k:'mc',r:'a',n:6,q:'ضعي الرمز المناسب حسب الشكل المجاور: $m\\angle1\\;\\cdots\\;m\\angle2$',fig:'q6',o:['$<$','$>$','$=$','$\\cong$'],a:[0],s:['AB=AD=10\\;,\\;AC=AC','12<14\\Rightarrow m\\angle1<m\\angle2'],t:'عكس متباينة SAS: الزاوية المقابلة للضلع الأطول أكبر.'},
+{k:'mc',r:'a',n:7,q:'إذا كانت النقطة $D$ مركز الدائرة الخارجية لـ $\\triangle ABC$ و $AD=6$ فإن $BD=\\cdots$',fig:'q7',o:['$4$','$6$','$9$','$12$'],a:[1],s:['AD=BD=CD=6'],t:'مركز الدائرة الخارجية على أبعاد متساوية من الرؤوس.'},
+{k:'mc',r:'a',n:8,q:'في الشكل المقابل أي الزوايا أكبر؟',fig:'q8',o:['$\\angle1$','$\\angle4$','$\\angle3$','$\\angle2$'],a:[3],s:['m\\angle2=180^\\circ-100^\\circ=80^\\circ','m\\angle1=180^\\circ-80^\\circ-30^\\circ=70^\\circ','m\\angle3+m\\angle4=80^\\circ'],t:'كل من الزاويتين 3 و4 أصغر من $80^\\circ$، فالزاوية 2 هي الأكبر.'},
+{k:'mc',r:'a',n:9,q:'في الشكل المقابل:',fig:'q9',o:['$MQ>KJ$','$MQ<KJ$','$MQ=KJ$','$MQ\\ge KJ$'],a:[1],s:['61^\\circ<72^\\circ','\\Rightarrow MQ<KJ'],t:'متباينة SAS: الضلع المقابل للزاوية الأكبر أطول.'},
+{k:'mc',r:'a',n:10,q:'في الشكل المجاور $PN=\\cdots$',fig:'q10',o:['$8$','$25$','$30$','$50$'],a:[2],s:['3x+6=4x-2','\\Rightarrow x=8','\\Rightarrow PN=4(8)-2=30'],t:'النقطة $P$ على منصف الزاوية، فهي على بعدين متساويين من ضلعيها.'},
+{k:'mc',r:'a',n:11,q:'إذا كانت النقطة $P$ مركز المثلث $\\triangle QUS$ و $QP=14$ فما طول $\\overline{QT}$؟',fig:'q11',o:['$7\\text{ cm}$','$12\\text{ cm}$','$18\\text{ cm}$','$21\\text{ cm}$'],a:[3],s:['QP=\\frac{2}{3}QT','\\Rightarrow 14=\\frac{2}{3}QT','\\Rightarrow QT=21']},
+{k:'mc',r:'a',n:12,q:'أربع طالبات حددن قياسات المثلث $QRS$، أيتهن تحديدها صحيح؟',o:[TR('سارة',13,10,16),TR('نورة',10,13,16),TR('ريم',10,16,13),TR('لمى',13,16,10)],a:[1],s:['m\\angle Q=180^\\circ-50^\\circ-45^\\circ=85^\\circ','45^\\circ<50^\\circ<85^\\circ','\\Rightarrow QR<QS<RS']},
+{k:'tf',r:'b',n:1,q:'اعتمادًا على الشكل المقابل فإن $m\\angle9<m\\angle3$',fig:'f1',o:TT,a:[1],s:['m\\angle9=m\\angle3+m\\angle5','\\Rightarrow m\\angle9>m\\angle3'],t:'الزاوية الخارجية أكبر من أي زاوية داخلية بعيدة عنها.'},
+{k:'tf',r:'b',n:2,q:'الأطوال $6\\text{ cm}$ ، $7\\text{ cm}$ ، $10\\text{ cm}$ تمثل أطوال أضلاع مثلث',o:TT,a:[0],s:['6+7=13>10','6+10=16>7','7+10=17>6']},
+{k:'tf',r:'b',n:3,q:'في الشكل المقابل $KM<JL$',fig:'f3',o:TT,a:[1],s:['81^\\circ>47^\\circ','\\Rightarrow KM>JL'],t:'متباينة SAS: الضلع المقابل للزاوية الأكبر أطول.'},
+{k:'tf',r:'b',n:4,q:'في الشكل المقابل $m\\angle ABC=46^\\circ$',fig:'f4',o:TT,a:[0],s:['m\\angle ABD=m\\angle DBC=23^\\circ','\\Rightarrow m\\angle ABC=2(23^\\circ)=46^\\circ'],t:'النقطة $D$ على بعدين متساويين من ضلعي الزاوية، فهي على منصفها.'},
+{k:'pt',r:'c',n:'أ',q:'اكتبي برهانًا غير مباشر للعبارة: إذا كان $2x+3<7$ فإن $x<2$',parts:[{p:'الخطوة 1، نفترض أن:',o:['$x>2$','$x\\ge2$','$x\\le2$'],a:1},{p:'الخطوة 2، بالضرب في 2 ثم إضافة 3:',o:['$2x+3\\ge7$','$2x+3>7$','$2x+3\\le7$'],a:0},{p:'الخطوة 3:',o:['الافتراض صحيح، إذن العبارة خاطئة','نصل إلى تناقض مع المعطى، إذن $x<2$','لا يوجد تناقض مع المعطى'],a:1}],s:[]},
+{k:'pt',r:'c',n:'ب',q:'في الشكل المجاور، أوجدي مدى القيم الممكنة لـ $x$، موضحةً خطوات الحل',fig:'cb',parts:[{p:'بمقارنة الضلعين 14 و15:',o:['$5x-14>46$','$5x-14=46$','$5x-14<46$'],a:2},{p:'بحل المتباينة:',o:['$x<12$','$x<6.4$','$x>12$'],a:0},{p:'قياس الزاوية موجب، إذن $5x-14>0$:',o:['$x>14$','$x>2.8$','$x<2.8$'],a:1},{p:'المدى:',o:['$2.8<x<12$','$0<x<12$','$x>2.8$'],a:0}],s:[]},
+{k:'pt',r:'c',n:'ج',q:'يقف أحمد وخالد وماهر في الملعب كما في الشكل، ويريد ماهر أن يمرر الكرة إلى أحد زميليه بحيث تكون مسافة التمريرة أقصر. إلى أي زميليه يمرر ماهر الكرة؟',fig:'cc',parts:[{p:'قياس الزاوية عند أحمد:',o:['$62^\\circ$','$70^\\circ$','$110^\\circ$'],a:1},{p:'يمرر ماهر الكرة إلى:',o:['خالد','أحمد'],a:1},{p:'لأن:',o:['$48^\\circ<70^\\circ$، والضلع المقابل للزاوية الأصغر أقصر','$62^\\circ>48^\\circ$، والضلع المقابل للزاوية الأكبر أقصر'],a:0}],s:[]},
+{k:'pt',r:'c',n:'د',q:'في الشكل المجاور، إذا كان $ZT=18$ فأوجدي $ZJ$',fig:'cd',parts:[{p:'النقطة $J$ هي:',o:['مركز الدائرة الداخلية','ملتقى الارتفاعات','مركز المثلث'],a:2},{p:'إذن:',o:['$ZJ=\\frac{2}{3}ZT$','$ZJ=\\frac{1}{3}ZT$','$ZJ=\\frac{1}{2}ZT$'],a:0},{p:'الناتج:',o:['$ZJ=6$','$ZJ=9$','$ZJ=12$'],a:2}],s:['ZJ=\\frac{2}{3}(18)=12']}
+];
+const N=Q.length,R={a:['السؤال الأول','اختيار من متعدد',120,''],b:['السؤال الثاني','صح أو خطأ',120,''],c:['السؤال الثالث','الحل بالخطوات',120,'']};
+const L=['أ','ب','ج','د'],C=['--t0','--t1','--t2','--t3'],col=t=>`var(${C[t]})`;
+const fresh=()=>({scr:'start',mode:2,names:['فريق 1','فريق 2','فريق 3','فريق 4'],timer:true,snd:true});
+let S=fresh(),last=0,tk=0,popT=0;
+
+/* الصوت */
+let ac;const tone=(f,d=.12,type='square',v=.06,at=0,to)=>{if(!S.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+const win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.07,i*.08)),lose=()=>tone(300,.5,'sawtooth',.08,0,70),whoosh=()=>tone(120,.7,'sawtooth',.06,0,900);
+let beat=0,nextB=0;
+const music=now=>{if(!S.snd||!ac||now<nextB)return;const hot=S.timer&&S.left<=10;nextB=now+(hot?170:270);tone(110,.12,'sine',.16,0,45);const n=[110,110,131,110,147,110,131,98][beat++%8];tone(n*2,.1,'triangle',.05,.02);if(hot)tone(880,.05,'square',.03)};
+
+/* المشهد */
+const rival=()=>{const e=S.scr=='end'||S.review?S.over:(S.i||0)+(S.done?1:S.timer&&S.max?1-S.left/S.max:0);return Math.round(80*Math.min(N,e))};
+const cur=()=>(S.i%S.mode+(S.steal?1:0))%S.mode;
+const lanes=()=>S.mode==1?2:S.mode;
+const nm=t=>S.mode==1?(t?'المنافس':S.names[0]):S.names[t];
+const kol=t=>S.mode==1&&t?'#b9bfc6':col(t);
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* الهرم: 20 مثلثًا مرقمًا بأرقام التحديات. المثلثات الذهبية مخفية وتُحسب باثنين */
+const tiles=t=>(S.own||[]).reduce((n,o,i)=>n+(o===t?S.gold.includes(i)?2:1:0),0),val=t=>S.scr=='start'?0:tiles(t),rnk=t=>tiles(t)+(S.mode==1||!S.pts?0:S.pts[t]/1e6);
+const CELL=(()=>{const a=[],h=86.6;let k=0;for(let r=2;r<5;r++)for(let i=0;i<2*r+1;i++){const x=250-(r+1)*50+i*50,y=r*h,up=i%2==0;a.push({d:`M${x} ${up?y+h:y}H${x+100}L${x+50} ${up?y:y+h}Z`,x:x+50,y:up?y+h*.8:y+h*.42,id:r==3&&i==3?-1:k++})}return a})();
+const lead=()=>{const a=Array.from({length:lanes()},(_,t)=>t).sort((p,q)=>rnk(q)-rnk(p));return S.scr!='start'&&rnk(a[0])>rnk(a[1])?a[0]:-1};
+function pyr(big){const l=lead(),lc=l<0?'#ffd23f':kol(l);return `<svg class="py" viewBox="-6 -8 512 450" ${big?'role="group" aria-label="هرم المثلثات المرقمة"':''}><g stroke="#0a1f13" stroke-width="5" stroke-linejoin="round"><path d="M250 0L350 173.200H150Z" fill="${lc}"/><path d="M212 142V98l20 18 18-32 18 32 20-18V142Z" fill="#fff6d6" stroke-width="4"/>${CELL.map(c=>{if(c.id<0)return `<path d="${c.d}" fill="${lc}"/><path d="M${c.x} ${c.y-28}l16 18-16 22-16-22z" fill="#fff6d6" stroke-width="3"/>`;const o=S.own&&S.own[c.id],g=o!=null,x=g&&o<0,free=!g&&big;return `<g ${free?`data-a="tile" data-v="${c.id}" tabindex="0" role="button" aria-label="التحدي ${c.id+1}"`:''}><path class="${S.last===c.id&&!big?'new':''}" d="${c.d}" fill="${g?x?'#6d776f':kol(o):'#e8d9b0'}"/>${g&&!x&&S.gold.includes(c.id)?`<path d="M${c.x} ${c.y-22}l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffe14d" stroke-width="2"/>`:`<text x="${c.x}" y="${c.y+4}" fill="${x?'#c9d2cb':'#0a1f13'}" stroke="none">${x?'×':c.id+1}</text>`}</g>`}).join('')}</g></svg>`}
+function drawRk(){moveRk()}
+let sig='';
+function moveRk(){const k=JSON.stringify([S.own,S.scr,S.mode,S.names,S.scr=='q'&&cur()]);if(k==sig)return;sig=k;$('rks').innerHTML=pyr()+`<div id="lg">${Array.from({length:lanes()},(_,t)=>`<b class="${S.scr=='q'&&t==cur()?'turn':''}" style="--c:${kol(t)}">${esc(nm(t))}: ${val(t)}</b>`).join('')}</div>`}
+const boost=()=>whoosh();
+function show(a,b,ms=1500,full){clearTimeout(popT);pop.className='on'+(full?' full':'');pop.innerHTML=`<div>${a}${b?`<small>${b}</small>`:''}</div>`;popT=setTimeout(()=>pop.className='',ms)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${col(i%4)};animation-delay:${Math.random()*1.2}s`;document.body.append(e);setTimeout(()=>e.remove(),5000)}}
+
+/* أدوات الرسم */
+const sv=(w,h,l,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1c1c1c"/></marker></defs><g fill="none" stroke="#1a5fa8" stroke-width="2.6" stroke-linejoin="round">${b}</g></svg>`;
+const tx=(...a)=>a.map(([x,y,t,i])=>`<text x="${x}" y="${y}" font-size="16" font-weight="700" fill="#1c1c1c" stroke="none" text-anchor="middle" ${i?'font-style="italic"':''}>${t}</text>`).join('');
+const ln=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+const pl=(...p)=>`<path d="M${p.map(q=>q.join(' ')).join('L')}Z"/>`,ds=(a,b)=>`<path d="M${a}L${b}" stroke-dasharray="6 5"/>`;
+const ark=(v,p,q,r,n=1)=>{const f=k=>{const d=Math.hypot(k[0]-v[0],k[1]-v[1]);return[(k[0]-v[0])/d,(k[1]-v[1])/d]},a=f(p),b=f(q),s=a[0]*b[1]-a[1]*b[0]>0?1:0;return Array.from({length:n},(_,i)=>{const R=r+i*5;return `<path stroke="#d6246e" stroke-width="2" d="M${v[0]+a[0]*R} ${v[1]+a[1]*R}A${R} ${R} 0 0 ${s} ${v[0]+b[0]*R} ${v[1]+b[1]*R}"/>`}).join('')};
+const tk1=(p,q,n=1)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/d,(q[1]-p[1])/d];return Array.from({length:n},(_,i)=>{const o=(i-(n-1)/2)*6,x=(p[0]+q[0])/2+u[0]*o,y=(p[1]+q[1])/2+u[1]*o;return `<path stroke="#d6246e" d="M${x-u[1]*8} ${y+u[0]*8}L${x+u[1]*8} ${y-u[0]*8}"/>`}).join('')};
+const sq=(x,y,a,b)=>`<path stroke="#d6246e" stroke-width="2" d="M${x+a} ${y}V${y+b}H${x}"/>`;
+const rt=(v,a,b,r=13)=>{const u=p=>{const d=Math.hypot(p[0]-v[0],p[1]-v[1]);return[(p[0]-v[0])/d*r,(p[1]-v[1])/d*r]},x=u(a),y=u(b);return `<path stroke="#d6246e" stroke-width="2" d="M${v[0]+x[0]} ${v[1]+x[1]}l${y[0]} ${y[1]}L${v[0]+y[0]} ${v[1]+y[1]}"/>`};
+const sg=(...p)=>p.map(([a,b])=>`<path d="M${a.join(' ')}L${b.join(' ')}"/>`).join(''),ray=(a,b)=>`<path d="M${a.join(' ')}L${b.join(' ')}" marker-end="url(#ar)"/>`;
+const F={
+q1:()=>sv(300,212,'مثلث XWZ ضلعاه XW وXZ يساويان 9، والعمود XY، وYZ يساوي 3',ln(150,8,150,206)+pl([150,42],[58,165],[242,165])+sq(150,165,14,-14)+tx([166,36,'X',1],[44,172,'W',1],[256,172,'Z',1],[138,184,'Y',1],[92,98,'9'],[208,98,'9'],[196,186,'3'])),
+q3:()=>sv(290,215,'مثلث PQR فيه PQ يساوي 8.8 وPR يساوي 7.5 وQR يساوي 9.1',pl([34,28],[262,76],[74,190])+tx([22,28,'P',1],[276,82,'Q',1],[72,210,'R',1],[156,42,'8.8'],[36,116,'7.5'],[186,150,'9.1'])),
+q6:()=>sv(315,170,'شكل رباعي ABCD قطره AC، AB وAD يساويان 10، BC يساوي 12، DC يساوي 14',pl([40,48],[285,30],[235,135],[105,135])+sg([[105,135],[285,30]])+tx([26,50,'D',1],[299,30,'C',1],[94,154,'A',1],[246,154,'B',1],[160,30,'14'],[56,102,'10'],[278,92,'12'],[170,156,'10'],[116,104,'2'],[164,128,'1'])),
+q7:()=>{const A=[30,180],B=[110,22],C=[270,179],D=[150,140];return sv(300,205,'مثلث ABC وداخله النقطة D موصولة بالرؤوس',pl(A,B,C)+sg([A,D],[B,D],[C,D])+tx([16,188,'A',1],[108,14,'B',1],[284,188,'C',1],[162,134,'D',1]))},
+q8:()=>sv(440,190,'مثلث مقسوم بقطعة من الرأس، الزوايا 1 و2 و3 و4 و100 و30 درجة',pl([180,20],[20,170],[420,170])+sg([[180,20],[135,170]])+tx([64,163,'4'],[107,163,'100°'],[156,160,'2'],[366,163,'30°'],[153,68,'3'],[190,66,'1'])),
+q9:()=>sv(365,165,'مثلثان، الأول MPQ زاوية P فيه 61، والثاني JKL زاوية L فيه 72، والأضلاع 15 و12',pl([26,42],[170,26],[130,128])+pl([205,130],[340,130],[308,28])+tx([12,42,'M',1],[178,18,'P',1],[130,148,'Q',1],[96,24,'15'],[146,50,'61°'],[168,86,'12'],[194,138,'J',1],[354,138,'L',1],[308,20,'K',1],[342,82,'12'],[312,122,'72°'],[272,152,'15'])),
+q10:()=>{const M=[25,100],P=[196,100],L=[170,38],Nn=[170,162];return sv(290,200,'زاوية رأسها M منصفها MP، وPL وPN عموديان على ضلعيها',ray(M,[236,10])+ray(M,[236,190])+ray(M,[258,100])+sg([P,L],[P,Nn])+rt(L,M,P)+rt(Nn,M,P)+tx([12,106,'M',1],[208,94,'P',1],[164,28,'L',1],[164,184,'N',1],[94,92,'25°'],[94,120,'25°'],[222,64,'3x + 6',1],[222,148,'4x − 2',1]))},
+q11:()=>{const q=[150,24],s=[22,190],u=[240,190],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],T=m(s,u),Rr=m(q,s),V=m(q,u);return sv(265,215,'مثلث QSU وقطعه المتوسطة QT وSV وUR تلتقي في P',pl(q,s,u)+sg([q,T],[s,V],[u,Rr])+tx([150,16,'Q',1],[10,204,'S',1],[252,204,'U',1],[T[0],209,'T',1],[72,106,'R',1],[208,106,'V',1],[150,126,'P',1]))},
+f1:()=>sv(290,192,'مثلثات متداخلة مرقمة الزوايا، الزاوية 9 خارجية عند الرأس العلوي والزاوية 3 داخلية بعيدة عنها',ray([250,170],[193,12])+ray([250,170],[40,170])+ray([250,170],[92,63])+sg([[110,170],[206,48]])+tx([184,44,'9'],[205,78,'4'],[182,112,'5'],[162,134,'6'],[132,116,'7'],[152,90,'8'],[226,143,'3'],[208,164,'2'],[138,164,'1'],[94,162,'10'])),
+f3:()=>sv(260,222,'مثلثان يشتركان في الضلع KL، زاوية K تساوي 47 وزاوية L تساوي 81، وJK وLM يساويان 6',pl([26,72],[166,26],[96,165])+pl([166,26],[236,200],[96,165])+tx([12,76,'J',1],[168,18,'K',1],[86,184,'L',1],[250,210,'M',1],[90,40,'6'],[136,62,'47°'],[130,156,'81°'],[158,202,'6'])),
+f4:()=>{const B=[280,95],A=[110,30],C=[110,160],D=[85.200,95];return sv(310,192,'زاوية ABC منصفها BD، وDA وDC عموديان على ضلعيها وطول كل منهما 25، والزاوية DBC تساوي 23',ray(B,[72,15.500])+ray(B,[72,174.500])+ray(B,[42,95])+sg([D,A],[D,C])+rt(A,B,D)+rt(C,B,D)+tx([112,20,'A',1],[112,184,'C',1],[294,100,'B',1],[98,88,'D',1],[78,60,'25'],[78,142,'25'],[212,111,'23°']))},
+cb:()=>sv(300,205,'شكل رباعي مقسوم بقطر، الأضلاع 12 و14 و12 و15، والزاويتان 46 و5x ناقص 14',pl([22,78],[206,30],[268,120],[82,188])+sg([[206,30],[82,188]])+`<path d="M150 20Q172 24 183 48" marker-end="url(#ar)" stroke-width="1.6" stroke="#1c1c1c"/>`+tx([100,22,'(5x − 14)°',1],[70,56,'12'],[36,142,'14'],[254,72,'12'],[188,172,'15'],[205,72,'46°'])),
+cc:()=>sv(300,205,'ثلاثة لاعبين: خالد عند زاوية 48 درجة، وماهر عند زاوية 62 درجة، وأحمد',`<rect width="300" height="205" rx="10" fill="#bfe0ad" stroke="none"/><path d="M62 34L62 172L232 128Z" stroke="#fff" stroke-width="4" stroke-dasharray="10 7"/><g stroke="none"><circle cx="62" cy="34" r="11" fill="#1a5fa8"/><circle cx="62" cy="172" r="11" fill="#1a5fa8"/><circle cx="232" cy="128" r="11" fill="#d6246e"/><circle cx="214" cy="118" r="6" fill="#fff" stroke="#1c1c1c" stroke-width="2"/></g>`+tx([104,26,'خالد'],[62,199,'أحمد'],[262,112,'ماهر'],[80,72,'48°'],[184,128,'62°'])),
+cd:()=>{const s=[175,28],z=[26,196],u=[310,120],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],Y=m(s,z),T=m(s,u),V=m(z,u);return sv(335,215,'مثلث SZU وقطعه المتوسطة SV وZT وUY تلتقي في J، وJU يساوي 9 وJV يساوي 3',pl(s,z,u)+sg([s,V],[z,T],[u,Y])+tk1(s,Y)+tk1(Y,z)+tk1(s,T,3)+tk1(T,u,3)+tk1(z,V,2)+tk1(V,u,2)+tx([175,19,'S',1],[14,208,'Z',1],[324,126,'U',1],[86,108,'Y',1],[254,68,'T',1],[170,178,'V',1],[184,132,'J',1],[244,110,'9'],[158,142,'3']))}
+};
+const proof=q=>`<table class="pt"><tr><th>العبارات</th><th>المبررات</th></tr>${q.parts.map((p,i)=>`<tr class="${i==S.pick&&!S.done?'now':''}"><td>${i+1}) ${mix(p.p)}</td><td>${S.done||i<S.pick?q.bank[p.a]:'؟'}</td></tr>`).join('')}</table>`;
+
+/* الشاشات */
+const tools=()=>`<button class="ic" id="bs" data-a="snd">${S.snd?'الصوت: يعمل':'الصوت: مغلق'}</button><button class="ic" id="bf" data-a="full">ملء الشاشة</button>`;
+function render(){
+ if(S.scr=='start'){main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start"><h1>العلاقات في المثلث</h1><h2 style="font-size:clamp(24px,2.6vw,34px)">احتلال الهرم</h2><p>رياضيات أول ثانوي. ${N} تحديًا من الاختبار الدوري 4. اختاروا مثلثًا من الهرم، وأجيبوا لتحتلوه. القمة لصاحب أكبر عدد من المثلثات، والنقاط تحسم التعادل.</p>
+ <div class="seg">${[[2,'فريقان'],[4,'4 فرق'],[1,'لاعبة واحدة']].map(([m,t])=>`<button data-a="mode" data-v="${m}" aria-pressed="${S.mode==m}">${t}</button>`).join('')}</div>
+ <div class="names">${S.names.slice(0,S.mode).map((n,i)=>`<input id="n${i}" data-n="${i}" maxlength="18" aria-label="اسم ${S.mode>1?'الفريق':'اللاعبة'} ${i+1}" value="${esc(n)}" style="--c:${col(i)}">`).join('')}</div>
+ <p>${S.mode>1?'الفرق تتناوب على الأسئلة. إذا أخطأ فريق في الاختيار من متعدد، يخطف الفريق التالي السؤال خلال 20 ثانية.':'كل إجابة خاطئة أو متأخرة تعطي المثلث للمنافس. هل تحتلين القمة؟'}</p>
+ <div class="bar"><button class="go" data-a="start">انطلاق</button><button class="tog" data-a="timer" aria-pressed="${S.timer}" style="padding:8px 20px">${S.timer?'المؤقت يعمل':'بدون مؤقت'}</button></div><p class="lab">معلمتا المادة: هند العديني، عهود جويهر</p></div>`}
+ else if(S.scr=='q')drawQ();
+ else if(S.scr=='end')drawEnd();
+ moveRk();if(parent!==self)parent.postMessage({race:S.scr=='q'},'*')}
+function drawQ(){if(S.choose){const c=cur();main.innerHTML=`<div class="bar"><span class="lab">التحدي ${S.i+1} من ${N}</span><span class="sp"></span>${tools()}<button class="ic endb" id="be" data-a="end">إنهاء اللعبة</button></div><div class="big"><h2 style="font-size:clamp(26px,3.4vw,46px);color:${kol(c)}">${esc(nm(c))}: ${S.mode==1?'اختاري مثلثًا':'اختاروا مثلثًا'}</h2>${pyr(1)}<p class="lab" style="margin:0">3 مثلثات ذهبية مخفية، كل منها يُحسب باثنين</p></div>`;return}
+ const q=Q[S.q[S.i]],r=R[q.r],c=cur();
+ const scs=Array.from({length:lanes()},(_,t)=>`<div class="sc ${t==c?'on':''}" style="--c:${S.mode==1&&t?'#d5ddd7':col(t)}"><span>${esc(nm(t))}</span><b id="s${t}">${val(t)}</b></div>`).join('');
+ let body='';
+ if(q.k=='mc'||q.k=='tf')body=`<div class="ops">${q.o.map(mix).map((x,i)=>{const cut=S.cut.includes(i),y=S.done&&q.a.includes(i),w=q.k=='tf';return `<button class="op o${w?(i?0:3):i} ${/[ء-ي]{3}/.test(q.o[i])&&!q.o[i].includes('<svg')?'txt':''} ${y?'yes':S.tried.includes(i)?'bad':cut?'cut':S.done?'dim':''}" data-a="ans" data-v="${i}" ${S.done||cut?'disabled':''}><kbd>${w?(i?'خ':'ص'):L[i]}</kbd><span class="x">${x}</span></button>`}).join('')}</div>`;
+ const ms=S.miss?`(الأخطاء ${S.miss} من 3)`:'';
+ if(q.k=='pt'){const p=q.parts[Math.min(S.pick,q.parts.length-1)],o=q.bank||p.o;body=q.tbl?proof(q):q.parts.slice(0,S.done?9:S.pick).map(x=>`<div class="st ok" style="direction:rtl;text-align:right"><span>${mix(x.p)} ${mix(x.o[x.a])}</span></div>`).join('');
+  if(!S.done)body+=`<div class="hintt">${q.tbl?`ما مبرر الخطوة ${S.pick+1}؟`:mix(p.p)} ${ms}</div><div class="ops">${o.map((x,i)=>`<button class="op txt o${q.tbl?1:i}" data-a="part" data-v="${i}"><span class="x">${mix(x)}</span></button>`).join('')}</div>`}
+ const pw=S.done||S.steal||S.review?'':`<div class="pw">${q.k=='mc'?`<button data-a="half" ${S.half[c]?'':'disabled'}>حذف إجابتين (${S.half[c]})</button>`:''}<button data-a="dbl" class="${S.x2?'act':''}" ${S.dbl[c]&&!S.x2?'':'disabled'}>${S.x2?'النقاط مضاعفة الآن':`مضاعفة النقاط (${S.dbl[c]})`}</button></div>`;
+ const sol=S.done?`<div class="sol ${S.res.ok?'good':'miss'}" role="status"><h2>${S.res.t}</h2><div class="eq">${q.s.map(s=>`<div>${tex(s)}</div>`).join('')}</div>${q.t?`<div>${mix(q.t)}</div>`:''}<div><button class="go" id="nx" data-a="next">${S.i+1<S.q.length?'التالي':'النتيجة النهائية'}</button></div></div>`:'';
+ const fig=F[q.fig]?F[q.fig](q):'';
+ main.innerHTML=`<div class="bar"><span class="lab">${S.review?'جولة التعويض، ':''}${r[0]}، فقرة ${q.n} &nbsp;(${S.i+1} من ${S.q.length})</span><span class="sp"></span>${tools()}<button class="ic endb" id="be" data-a="end">إنهاء اللعبة</button></div><div class="scs" aria-label="عدد المثلثات المحتلة">${scs}</div>${S.timer?`<div class="tm" id="tm"><b></b><i><u></u></i></div>`:''}
+ <div class="lab" style="color:${col(c)};font-size:20px">${S.steal&&!S.done?'فرصة خطف: ':S.done?'':'الدور على: '}${S.done?'':esc(nm(c))}${S.st[c]>1&&!S.done?` · ${S.st[c]} إجابات متتالية`:''}</div>
+ <div class="qt ${q.q.length>95?'long':''}">${mix(q.q)}</div><div class="duo ${fig?'f':''}">${fig?`<div class="fig">${fig}</div>`:''}<div class="duo">${body}${pw}${sol}</div></div>`;
+ drawT();fit()}
+/* تصغير الخيار الطويل ليناسب عرض الزر */
+const fit=()=>document.querySelectorAll('.op .x').forEach(x=>{x.style.fontSize='';const k=[...x.querySelectorAll('.katex')].reduce((m,e)=>Math.max(m,e.getBoundingClientRect().width),0),w=x.clientWidth;if(k>w)x.style.fontSize=Math.max(.45,w/k*.97)+'em'});
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+function drawT(){const e=$('tm');if(!e)return;e.classList.toggle('hot',S.left<=10&&!S.done);e.firstChild.textContent=Math.ceil(S.left);e.querySelector('u').style.width=S.left/S.max*100+'%'}
+function drawEnd(){const rk=Array.from({length:lanes()},(_,t)=>({t,p:val(t),r:rnk(t)})).sort((a,b)=>b.r-a.r),tie=rk[0].r==rk[1].r,mx=Math.max(1,rk[0].p),w=!tie&&(S.mode>1||rk[0].t==0);
+ main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start" style="max-width:none"><h1>${!S.over?'انتهى السباق قبل أول إجابة':tie?'تعادل مثير!':w&&S.mode==1?'الهرم لكِ!':w?`${esc(nm(rk[0].t))} على قمة الهرم!`:'المنافس احتل القمة'}</h1><p>أُجيب عن ${S.ok} من ${S.over} ${S.over>2&&S.over<11?'تحديات':'تحديًا'} إجابة صحيحة${S.best>1?`، وأطول سلسلة متتالية ${S.best}`:''}.</p>
+ <div class="pod">${rk.map(r=>`<div style="--c:${S.mode==1&&r.t?'#d5ddd7':col(r.t)};--h:${Math.max(38,r.p/mx*100)}%"><b>${r.p}</b>${esc(nm(r.t))}</div>`).join('')}</div>
+ <div class="bar">${S.wrong.length?`<button class="go" data-a="fix">جولة التعويض (${S.wrong.length})</button>`:''}<button class="${S.wrong.length?'tog':'go'}" style="padding:8px 24px" data-a="again">سباق جديد</button></div>
+ ${S.wrong.length?`<p>جولة التعويض تعيد الأسئلة التي لم تُحل، وكل إجابة صحيحة تحتل مثلثها.</p><details><summary>الأسئلة التي تحتاج مراجعة</summary>${S.wrong.map(i=>`<p style="margin:8px 0;color:#fff">${R[Q[i].r][0]}، فقرة ${Q[i].n}: ${mix(Q[i].q)}</p>`).join('')}</details>`:S.over==N?'<p>لا توجد أسئلة خاطئة. إنجاز كامل!</p>':''}</div>`}
+
+/* سير اللعبة */
+function begin(q,review){Object.assign(S,{scr:'q',q,i:0,review:!!review});if(!review)Object.assign(S,{pts:[0,0,0,0],st:[0,0,0,0],half:Array(4).fill(S.mode==1?2:1),dbl:[1,1,1,1],wrong:[],ok:0,best:0,over:0,own:Array(N).fill(null),gold:[...Array(N).keys()].sort(()=>Math.random()-.5).slice(0,3),last:-1});else S.wrong=[];S.done=true;drawRk();
+ let n=3;S.scr='cd';const step=()=>{if(S.scr!='cd')return;if(n){show(n,'',1100,1);tone(440,.2,'square',.08);n--;setTimeout(step,850)}else{show('انطلاق!','',900);tone(880,.5,'square',.08);whoosh();S.scr='q';load()}};step()}
+function load(){if(!S.review&&S.q[S.i]==null){S.done=true;S.steal=false;S.choose=true;S.left=S.max=1;render();main.scrollTop=0;return}S.choose=false;const again=S.q[S.i];if(S.review)S.last=-1;
+ const q=Q[S.q[S.i]],p=null,r=R[q.r];
+ Object.assign(S,{done:false,steal:false,cut:[],tried:[],x2:false,miss:0,pick:0,tt:Array(20).fill(null),bad:[],left:r[2],max:r[2],res:null});
+ render();main.scrollTop=0;if(!p||p.r!=q.r){if(p)show(r[1],r[3],2000);S.left+=p?2:0;S.left=Math.min(S.left,S.max)}}
+function settle(ok,why){if(S.done)return;const c=cur(),i=S.q[S.i];S.done=true;if(!S.review)S.over=S.i+1;let t;
+ if(ok){let p,x='';if(S.review)p=50;else if(S.steal)p=60;else{p=100+(S.timer?Math.round(50*S.left/S.max):0)-20*S.miss;S.st[c]++;if(S.st[c]>=3)p+=50;if(S.x2)p*=2}
+  S.pts[c]+=p;S.own[i]=S.mode==1?0:c;S.last=i;S.ok++;S.best=Math.max(S.best,S.st[c]);t=S.steal?'خطفتم المثلث!':'إجابة صحيحة! المثلث لكم';win();boost(c);
+  if(S.gold.includes(i))show('مثلث ذهبي!','يُحسب بمثلثين',1500);else if(S.steal)show('خطف ناجح!',esc(nm(c)),1300);else if(S.x2)show('ضربة مضاعفة!','+'+p,1300);else if(S.st[c]>=3&&!S.review)show(S.st[c]+' متتالية!','توربو! مكافأة +50',1300)}
+ else{S.st[c]=0;S.wrong.push(i);S.last=i;S.own[i]=S.mode==1?1:-1;t=why||'ليست الإجابة الصحيحة. هذا الحل:';lose();shake()}
+ S.res={ok,t};render();const n=$('nx');if(n){n.focus({preventScroll:true});n.closest('.sol').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+const shake=()=>{main.classList.remove('shake');void main.offsetWidth;main.classList.add('shake')};
+function fail(why){const q=Q[S.q[S.i]];if(q.k=='mc'&&S.mode>1&&!S.steal&&!S.review){S.st[cur()]=0;S.steal=true;S.x2=false;S.left=S.max=20;lose();shake();render();show('فرصة خطف!',`${esc(nm(cur()))}، لديكم 20 ثانية`,1500)}else settle(false,why)}
+function slip(){S.miss++;if(S.miss>2)settle(false,'انتهت المحاولات. هذا الحل:');else{tone(180,.25,'sawtooth',.08);render();shake()}}
+function finish(){S.i=Math.min(S.i,S.q.length-1);S.scr='end';render();main.scrollTop=0;if(!S.over)return;win();if(S.mode>1||rnk(0)>rnk(1))confetti()}
+const A={
+ mode:v=>{S.mode=+v;if(v==1&&S.names[0]=='فريق 1')S.names[0]='رايتي';if(v>1&&S.names[0]=='رايتي')S.names[0]='فريق 1';drawRk();render()},timer:()=>{S.timer=!S.timer;render()},
+ snd:()=>{S.snd=!S.snd;$('bs').textContent=S.snd?'الصوت: يعمل':'الصوت: مغلق'},
+ full:()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>show('تعذر ملء الشاشة','جربي مفتاح F11',1800))}catch(e){show('تعذر ملء الشاشة','جربي مفتاح F11',1800)}},
+ start:()=>{S.names=S.names.map((n,i)=>n.trim()||(S.mode==1?'رايتي':'فريق '+(i+1)));begin(Array(N).fill(null))},
+ ans:v=>{v=+v;if(S.done||S.cut.includes(v))return;if(Q[S.q[S.i]].a.includes(v))settle(true);else{S.cut.push(v);S.tried.push(v);fail()}},
+ half:()=>{const c=cur(),a=Q[S.q[S.i]].a,w=[0,1,2,3].filter(i=>!a.includes(i)&&!S.cut.includes(i));if(!S.half[c])return;S.half[c]--;w.splice(Math.random()*w.length|0,1);S.cut.push(...w);tone(500,.2,'square',.06,0,200);render()},
+ dbl:()=>{const c=cur();if(!S.dbl[c]||S.x2)return;S.dbl[c]--;S.x2=true;tone(400,.3,'square',.06,0,1200);render()},
+ part:v=>{if(S.done)return;const q=Q[S.q[S.i]];if(+v==q.parts[S.pick].a){S.pick++;tone(440+S.pick*90,.14);S.pick==q.parts.length?settle(true):render()}else slip()},
+ tile:v=>{if(!S.choose)return;S.q[S.i]=+v;tone(660,.18,'square',.07,0,990);load()},
+ next:()=>{if(!S.done)return;clearTimeout(popT);pop.className='';if(++S.i<S.q.length)load();else finish()},
+ end:()=>{const b=$('be');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='اضغطي مرة ثانية للإنهاء';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='إنهاء اللعبة'}},4000);return}
+  if(S.review)S.wrong.push(...S.q.slice(S.i+(S.done?1:0)));S.choose=false;clearTimeout(popT);pop.className='';finish()},
+ fix:()=>begin([...S.wrong],true),
+ again:()=>{const o=S;S={...fresh(),mode:o.mode,names:o.names,timer:o.timer,snd:o.snd};drawRk();render()}
+};
+document.addEventListener('click',e=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(_){}
+ const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{const n=e.target.dataset.n;if(n!=null){S.names[n]=e.target.value;moveRk()}});
+document.addEventListener('fullscreenchange',()=>{const b=$('bf');if(b)b.textContent=document.fullscreenElement?'إنهاء ملء الشاشة':'ملء الشاشة'});
+document.addEventListener('keydown',e=>{const tl=e.target.closest&&e.target.closest('[data-a=tile]');if(tl&&(e.key=='Enter'||e.key==' ')){e.preventDefault();A.tile(tl.dataset.v);return}if(S.scr!='q'||S.done)return;const q=Q[S.q[S.i]],n='1234'.indexOf(e.key);if(e.key&&n>=0&&q.k=='mc')A.ans(n)});
+setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;if(S.scr!='q'||S.done)return;music(now);if(!S.timer)return;S.left=Math.max(0,S.left-dt);drawT();if(S.mode==1){moveRk();for(let t=0;t<2;t++){const e=$('s'+t);if(e)e.textContent=val(t)}}if(S.left<=0)fail('انتهى الوقت! هذا الحل:')},100);
+const boot=d=>{if(d&&d.S)S=d.S;if(S.scr=='cd'){const rv=S.review;begin(S.q,rv)}else{drawRk();render()}};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>
