@@ -1,8 +1,19 @@
 {
   "rewrites": [
-    { "source": "/api/u4", "destination": "https://mawhiba8.vercel.app/api/u4" }
+    {
+      "source": "/api/u4",
+      "destination": "https://mawhiba8.vercel.app/api/u4"
+    },
+    {
+      "source": "/api/games",
+      "destination": "https://mawhiba8.vercel.app/api/games"
+    }
   ],
   "redirects": [
-    { "source": "/functions.html", "destination": "https://math2-eta.vercel.app/functions/", "permanent": false }
+    {
+      "source": "/functions.html",
+      "destination": "https://math2-eta.vercel.app/functions/",
+      "permanent": false
+    }
   ]
 }

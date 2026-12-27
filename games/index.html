@@ -50,7 +50,7 @@ header p{margin:4px 0 0;color:var(--soft)}
  <header><h1>رياضيات أول ثانوي</h1><p>اختاري الفصل وابدئي التحدي.</p><button class="go" id="inst" hidden>ثبّتي المنصة على سطح المكتب</button></header>
  <main id="list"></main>
  <svg class="hill" id="city" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"></svg>
- <div style="background:#061b20;padding:0 16px 18px;text-align:center;font-weight:700;position:relative">معلمة المادة: هند العديني</div>
+ <div style="background:#061b20;padding:0 16px 18px;text-align:center;font-weight:700;position:relative">معلمة المادة: هند العديني <a id="tch" href="results.html" style="color:#fff;margin-inline-start:18px">لوحة نتائج الطالبات</a></div>
 </div>
 <style>
 #play{height:100%;display:flex;flex-direction:column}
@@ -64,11 +64,13 @@ dialog div{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 dialog .no{background:#1d5f69;padding:9px 24px;font-weight:700}
 </style>
 <div id="play" hidden><nav><button id="back">كل الألعاب</button><b id="nm"></b></nav></div>
-<dialog id="ask"><h2>الخروج من اللعبة؟</h2><p style="margin:8px 0 0">المطاردة الحالية ونقاطها لن تُحفظ.</p><div><button class="go" id="stay">متابعة اللعب</button><button class="no" id="leave">خروج</button></div></dialog>
+<dialog id="ask"><h2>الخروج من اللعبة؟</h2><p style="margin:8px 0 0">المطاردة الحالية ستتوقف عند هذا السؤال.</p><div><button class="go" id="stay">متابعة اللعب</button><button class="no" id="leave">خروج</button></div></dialog>
 <script>
 {
 /* لإضافة لعبة: ضعي ملفها بجانب هذا الملف ثم أضيفي سطرًا هنا.
    id بالإنجليزية، art اسم رسمة الغلاف من ART */
+/* رابط الطالبات ?s=1 يفتح اللعب الفردي فقط */
+const SOLO=/[?&]s=1\b/.test(location.search);
 const GAMES=[
 {id:'proof',file:'proof.html',name:'التبرير والبرهان',game:'مطاردة المغالطة',topic:'التخمين، والعبارات الشرطية، وجداول الصواب، والمسلمات، والبرهان ذو العمودين',info:['18 قضية','من فريقين إلى 4 فرق، أو لاعبة واحدة'],art:'cars'},
 {id:'parallel',file:'parallel.html',name:'التوازي والتعامد',game:'شد القطارات',topic:'الزوايا والقاطع، وإثبات التوازي، والميل، ومعادلة المستقيم، والمسافة',info:['20 تحديًا','فريقان أو 4 فرق أو لاعبة واحدة'],art:'trains'},
@@ -88,11 +90,12 @@ boats:()=>`<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18
 pyramid:()=>{const h=40,C=['#ff5470','#35c9ff','#ffb01f','#5fe08a','#e8d9b0'];let p='',k=0;for(let r=0;r<5;r++)for(let i=0;i<2*r+1;i++){const x=200-(r+1)*23+i*23,y=36+r*h,up=i%2==0;p+=`<path d="M${x} ${up?y+h:y}h46L${x+23} ${up?y:y+h}Z" fill="${r<2?'#ffd23f':C[(k++*7+r)%5]}" stroke="#1c3a26" stroke-width="3" stroke-linejoin="round"/>`}return `<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px"><rect width="400" height="260" fill="#8fd0a4"/><circle cx="330" cy="50" r="26" fill="#fff3bd"/><path d="M0 190Q60 120 130 180T290 170T400 160V260H0Z" fill="#3f9660"/><path d="M0 232H400V260H0Z" fill="#1c5a38"/>${p}<g fill="#14472b"><circle cx="30" cy="238" r="34"/><circle cx="372" cy="240" r="38"/><circle cx="78" cy="254" r="24"/></g></svg>`}};
 const planet=g=>ART[g.art]();
 $('home').classList.toggle('one',GAMES.length==1);
-$('list').innerHTML=GAMES.map(g=>`<section class="g">${planet(g)}<h2>${g.name}</h2><b class="gm">${g.game}</b><p>${g.topic}</p><ul>${g.info.map(x=>`<li>${x}</li>`).join('')}</ul><button class="go" data-g="${g.id}" aria-label="ابدئي ${g.name}">ابدئي اللعب</button></section>`).join('');
+$('list').innerHTML=GAMES.map(g=>`<section class="g">${planet(g)}<h2>${g.name}</h2><b class="gm">${g.game}</b><p>${g.topic}</p><ul>${(SOLO?[g.info[0]]:g.info).map(x=>`<li>${x}</li>`).join('')}</ul><button class="go" data-g="${g.id}" aria-label="ابدئي ${g.name}">ابدئي اللعب</button></section>`).join('');
+if(SOLO)$('tch').remove();
 let race=false,open=null;
 function route(){const g=GAMES.find(x=>'#'+x.id==location.hash);if((g&&g.id)===open)return;const old=document.querySelector('iframe');if(old)old.remove();open=g&&g.id;race=false;
  $('home').hidden=!!g;$('play').hidden=!g;
- if(g){$('nm').textContent=g.name;const f=document.createElement('iframe');f.allow='fullscreen *; autoplay *';f.allowFullscreen=true;f.title=g.name;f.src=g.file;$('play').append(f);f.onload=()=>f.focus()}}
+ if(g){$('nm').textContent=g.name;const f=document.createElement('iframe');f.allow='fullscreen *; autoplay *';f.allowFullscreen=true;f.title=g.name;f.src=g.file+(SOLO?'?s=1':'');$('play').append(f);f.onload=()=>f.focus()}}
 const go=h=>{location.hash=h;route()};
 const home=()=>{$('ask').close();go('home')};
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)go(b.dataset.g)});
@@ -102,7 +105,7 @@ addEventListener('message',e=>{const f=document.querySelector('iframe');if(f&&e.
 addEventListener('hashchange',route);route();
 /* التثبيت على سطح المكتب والعمل بلا إنترنت */
 let ask=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(SOLO)return;ask=e;$('inst').hidden=false});
 addEventListener('appinstalled',()=>{$('inst').hidden=true});
 $('inst').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('inst').hidden=true};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/games/sw.js',{scope:'/games/'}).catch(()=>{});
