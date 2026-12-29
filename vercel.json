@@ -10,7 +10,7 @@
     },
     {
       "source": "/api/tasis",
-      "destination": "https://mawhiba8.vercel.app/api/tasis"
+      "destination": "/api/ikhtibar"
     }
   ],
   "redirects": [

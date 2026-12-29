@@ -127,7 +127,7 @@ dialog::backdrop{background:#14213dbb}
 <script src="../games/lib/katex.min.js"></script>
 <script>
 const R=String.raw, L=['أ','ب','جـ','د'], MIN=60, MODEL='r1a', K='ikhtibar-r1a';
-const API='/api/tasis', $=i=>document.getElementById(i);
+const API='/api/ikhtibar', $=i=>document.getElementById(i);
 const tt=rows=>'<div class="scroll"><table class="tt"><tr><th>$p$</th><th>$q$</th><th>$\\sim p$</th><th>$\\sim p\\lor q$</th></tr>'+['TT','TF','FT','FF'].map((r,i)=>`<tr><td>$${r[0]}$</td><td>$${r[1]}$</td><td>${rows?`$${rows[0][i]}$`:'......'}</td><td>${rows?`$${rows[1][i]}$`:'......'}</td></tr>`).join('')+'</table></div>';
 const pf=rows=>'<div class="scroll"><table class="pf"><tr><th>العبارات</th><th>المبررات</th></tr>'+rows.map(r=>`<tr><td>${r[0]||'............'}</td><td>${r[1]||'............'}</td></tr>`).join('')+'</table></div>';
 const EG=R`$\overline{EG}\cong\overline{DF}$`, DEF='تعريف تطابق القطع المستقيمة', SUB='خاصية التعويض للمساواة', ADD='خاصية الجمع للمساواة', SIM='خاصية التبسيط', X20='$x=20$', X9='$x-9=11$', P9='$x-9+9=11+9$';
