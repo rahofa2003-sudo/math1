@@ -51,7 +51,8 @@ fieldset{background:#fff;border:1px solid var(--line);border-radius:12px;margin:
 .opt:has(:checked) b{background:var(--tq);color:#fff}
 .opt:has(:focus-visible){outline:3px solid var(--gold)}
 .opt>span{min-width:0;flex:1}
-.opt img{display:block;max-width:100%;max-height:130px;margin:auto}
+.opt img{display:block;max-width:100%;max-height:165px;margin:auto}
+fieldset.miss{border:2px solid var(--bad)}
 bdi{white-space:nowrap}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse}
@@ -103,7 +104,7 @@ fieldset:has(.pfo){padding:.6rem .8rem}
  <header><h1>اختبار مادة الرياضيات</h1><p>الصف الأول الثانوي</p></header>
  <main>
   <form class="box" id="f" novalidate>
-   <ul class="rules"><li>عدد الأسئلة 20 سؤالًا، ولكل سؤال إجابة واحدة صحيحة.</li><li>مدة الاختبار 60 دقيقة، ويُقفل ويُسلَّم تلقائيًا عند انتهاء الوقت.</li><li>يستمر الوقت حتى لو أُغلقت الصفحة، ولا يمكن إيقافه.</li><li><b>محاولة واحدة فقط لكل طالبة</b>، ولا يمكن بدء الاختبار مرة أخرى من أي جهاز.</li></ul>
+   <ul class="rules"><li>عدد الأسئلة 20 سؤالًا، ولكل سؤال إجابة واحدة صحيحة.</li><li>الإجابة عن كل الأسئلة مطلوبة، ولا يمكن التسليم قبل إكمالها.</li><li>مدة الاختبار 60 دقيقة، ويُقفل ويُسلَّم تلقائيًا عند انتهاء الوقت.</li><li>يستمر الوقت حتى لو أُغلقت الصفحة، ولا يمكن إيقافه.</li><li><b>محاولة واحدة فقط لكل طالبة</b>، ولا يمكن بدء الاختبار مرة أخرى من أي جهاز.</li></ul>
    <label for="nm">اسم الطالبة الثلاثي</label><input id="nm" maxlength="60" autocomplete="off">
    <div class="two"><div><label for="cl">الصف</label><input id="cl" maxlength="30" autocomplete="off"></div><div><label for="se">الشعبة</label><input id="se" maxlength="20" autocomplete="off"></div></div>
    <p class="err" id="fe" role="alert"></p>
@@ -162,13 +163,13 @@ const Q=[
  pf([[EG,'معطى'],['$EG=DF$',DEF],[X9,SUB],[P9,ADD],[X20,SIM]]),
  pf([[EG,'خاصية الانعكاس للتطابق'],['$EG=DF$',DEF],[X9,SUB],[P9,ADD],[X20,SIM]])]},
 {q:R`في الشكل المقابل إذا كان $m\angle 2=56^\circ$ ، $m\angle JKL=145^\circ$ فإن $m\angle 1$ تساوي:`,i:'q5',alt:'الزاوية JKL مقسومة إلى الزاويتين 1 و2',o:n(['201^\\circ','89^\\circ','56^\\circ','34^\\circ'])},
-{q:R`في الشكل المقابل الزاويتان $\angle 6,\;\angle 7$ هما:`,i:'q8',alt:'قاطع يقطع مستقيمين والزوايا مرقمة من 1 إلى 8',o:['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان','متحالفتان']},
+{q:R`في الشكل المقابل الزاويتان $\angle 6,\;\angle 7$ هما:`,i:'zawaya',alt:'قاطع يقطع مستقيمين والزوايا مرقمة من 1 إلى 8',o:['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان','متحالفتان']},
 {q:'قيمة $x$ في الشكل المجاور تساوي:',i:'qatie',alt:'مستقيمان متوازيان وقاطع، والزاويتان (2x−8) و120 درجة',o:n([34,56,64,128])},
 {q:'معادلة المستقيم الذي ميله $2$ ويمر بالنقطة $(3,1)$ هي:',o:n(['y-1=2(x-3)','y+1=2(x+3)','y-3=2(x-1)','y+3=2(x+1)'])},
 {q:'المسافة بين المستقيمين المتوازيين $y=4$ ، $y=6$ تساوي:',o:n([10,4,6,2])},
 {q:'ما قياس الزاوية $R$ في الشكل المجاور؟',i:'r-angle',alt:'المثلث RST: الزاوية الخارجية عند T قياسها 125 درجة، والزاوية S قياسها 68 درجة',o:n(['57^\\circ','59^\\circ','65^\\circ','68^\\circ'])},
 {q:R`في الشكل المجاور، إذا كان $\triangle LMN\cong\triangle QRS$ فإن قيمتي $x$ و $y$ هما:`,i:'tatabuq',alt:'المثلثان SRQ و LMN: QR = 3x−9 ، LM = 2x+11 ، قياس R هو 2y−40 ، قياس M هو y+10',o:[[2,50],[20,30],[2,30],[20,50]].map(v=>`$x=${v[0]}\\,,\\;y=${v[1]}$`)},
-{q:R`المثلثان المتطابقان حسب مسلمة $SAS$ هما:`,o:['a','b','c','d'].map((k,i)=>`<img src="img/q13${k}.png" alt="زوج المثلثات في الخيار ${L[i]}">`)},
+{q:R`المثلثان المتطابقان حسب مسلمة $SAS$ هما:`,o:['a','b','c','d'].map((k,i)=>`<img src="img/sas-${k}.png" alt="زوج المثلثات في الخيار ${L[i]}">`)},
 {q:'في الشكل المجاور قيمة $z$ تساوي:',i:'q14',alt:'المثلث RST: الزاويتان S و T متطابقتان، RS = 2z−15 ، RT = 9 ، ST = 7',o:n([7,9,12,24])},
 {q:R`إحداثيات $T$ المجهولة في المثلث $\triangle RST$ المتطابق الضلعين المجاور هي:`,i:'rst',alt:'المثلث RST في المستوى الإحداثي: R(−2a, 0) و S(0, b) و T مجهولة على محور x، والضلعان SR و ST متطابقان',o:n(['(2a,\\,0)','(-2a,\\,0)','(0,\\,2a)','(2a,\\,b)'])},
 {q:R`في $\triangle SZU$ ، إذا كان $ZT=27$ فإن $ZJ$ يساوي:`,i:'zj',alt:'المثلث SZU وقطعه المتوسطة تتقاطع في J',o:n([9,13.5,18,40.5])},
@@ -222,7 +223,7 @@ function exam(){
  $('qs').innerHTML=Q.map((q,i)=>card(q,i,(o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"${S.a[i]===j?' checked':''}><b>${L[j]}</b><span>${M(o)}</span></label>`)).join('');
  show('exam');count();clock();tick=setInterval(clock,500);
 }
-$('qs').onchange=e=>{ if(S.state!=='run')return; S.a[+e.target.name.slice(1)]=+e.target.value;save(S);count() };
+$('qs').onchange=e=>{ if(S.state!=='run')return; S.a[+e.target.name.slice(1)]=+e.target.value;$('q'+e.target.name.slice(1)).classList.remove('miss');save(S);count() };
 $('qs').onsubmit=e=>e.preventDefault();
 const count=()=>{$('cnt').textContent='أُجيب عن '+S.a.filter(v=>v>=0).length+' من '+Q.length};
 function clock(){
@@ -235,7 +236,12 @@ function ask(t,y,fn){$('dt').textContent=t;$('dy').textContent=y;$('dy').onclick
 $('dn').onclick=()=>dlg.close();
 $('send').onclick=()=>{
  const m=S.a.map((v,i)=>v<0?i+1:0).filter(Boolean);
- ask(m.length?'لم تُجيبي عن الأسئلة: '+m.join('، ')+'. هل تريدين التسليم الآن؟':'هل تريدين تسليم الاختبار؟ لا يمكن تعديل الإجابات بعد التسليم.','نعم، تسليم',()=>finish(false));
+ if(m.length){
+  m.forEach(k=>$('q'+(k-1)).classList.add('miss'));
+  const go=()=>{const f=$('q'+(m[0]-1));f.scrollIntoView({block:'start'});f.querySelector('input').focus({preventScroll:true})};
+  return ask('لا يمكن التسليم قبل الإجابة عن كل الأسئلة. '+(m.length===1?'بقي السؤال: ':'بقيت الأسئلة: ')+m.join('، ')+'.',m.length===1?'الذهاب إلى السؤال':'الذهاب إلى السؤال '+m[0],go);
+ }
+ ask('أجبتِ عن كل الأسئلة. هل تريدين تسليم الاختبار؟ لا يمكن تعديل الإجابات بعد التسليم.','نعم، تسليم',()=>finish(false));
 };
 function finish(auto){
  clearInterval(tick);if(S.state!=='run')return;
