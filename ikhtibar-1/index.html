@@ -88,6 +88,12 @@ fieldset:has(.pfo){padding:.6rem .8rem}
 .pfo{gap:.3rem;margin-top:.35rem}.pfo .opt{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.1rem;padding:.1rem}.pfo .opt b{margin:0 auto;width:1.35rem;height:1.35rem;font-size:.85rem;line-height:1}.pfo .opt>span{flex:none;width:100%}
 .pfg{margin-top:.3rem;gap:.2rem}.pfg .pf,.pfo .pf{font-size:clamp(.6rem,2.75vw,.86rem);line-height:1.18}.pfg .fig{max-height:100px}
 .pfo .pf td,.pfo .pf th,.pfg .pf td,.pfg .pf th{padding:.08rem .05rem}.pfo .katex,.pfg .katex{font-size:.94em;line-height:1}}
+#ql{max-width:820px;margin:0 auto 1.6rem}
+#ql .opt{cursor:default}#ql .opt:hover{border-color:var(--line)}
+#ql .opt.right,#ql .opt.right:hover{border-color:#0b6b3a;background:#e3f4ea}#ql .pfo .tag{display:none}#ql .opt.right b{background:#0b6b3a;color:#fff}
+.opt>.tag{flex:none;color:#0b6b3a;font-weight:700;font-size:.95rem}
+@media(max-width:700px){.tag span{display:none}.pfo .tag{text-align:center}}
+@media print{#ql fieldset{break-inside:avoid}}
 @media(max-width:520px){.opts:not(.nums):not(.pfo){grid-template-columns:1fr}fieldset{padding:.8rem}.qh{gap:.5rem}}
 @media print{.np{display:none!important}body{background:#fff}}
 </style>
@@ -122,7 +128,8 @@ fieldset:has(.pfo){padding:.6rem .8rem}
  <main style="max-width:none">
   <h1>نتائج اختبار رياضيات أول ثانوي</h1>
   <div class="stats" id="st"></div>
-  <div class="row np" style="margin-bottom:1rem"><select id="fs" aria-label="الشعبة"></select><input class="find" id="fq" placeholder="بحث بالاسم" aria-label="بحث بالاسم"><button class="btn alt" id="rf">تحديث</button><button class="btn alt" id="xl">تنزيل لإكسل</button><button class="btn alt" onclick="print()">طباعة</button></div>
+  <div class="row np" style="margin-bottom:1rem"><select id="fs" aria-label="الشعبة"></select><input class="find" id="fq" placeholder="بحث بالاسم" aria-label="بحث بالاسم"><button class="btn" id="sq" aria-expanded="false" aria-controls="ql">عرض الأسئلة والإجابات</button><button class="btn alt" id="rf">تحديث</button><button class="btn alt" id="xl">تنزيل لإكسل</button><button class="btn alt" onclick="print()">طباعة</button></div>
+  <div id="ql" hidden></div>
   <div class="scroll"><table class="rt"><thead><tr><th>م</th><th>الاسم</th><th>الصف</th><th>الشعبة</th><th>الدرجة</th><th>المدة</th><th>وقت التسليم</th><th class="np"></th></tr></thead><tbody id="tb"></tbody></table></div>
   <p id="te" class="err" role="alert"></p>
   <div id="ob" hidden><h2>بدأن الاختبار ولم يسلّمن بعد</h2><div class="scroll"><table class="rt"><thead><tr><th>الاسم</th><th>الصف</th><th>الشعبة</th><th>وقت البدء</th><th class="np"></th></tr></thead><tbody id="ot"></tbody></table></div></div>
@@ -181,13 +188,15 @@ let S=load(),tick=0,busy=false;
 
 function route(){
  clearInterval(tick);
+ // تسليم من نسخة أقدم بلا رقم محاولة: لا يُقفل الجهاز بسببه، والخادم يمنع تكرار الاسم
+ if(S&&S.state==='done'&&!S.sid){S=null;save(null)}
  if(!S)return show('start');
  if(S.state==='run'){ if(Date.now()>=S.end)return finish(true); return exam(); }
  if(S.state==='wait')return send();
  doneView(S.used?'used':'ok');recheck();
 }
 // إذا سمحت المعلمة للطالبة بمحاولة جديدة يُفتح لها الاختبار على جهازها من جديد
-async function recheck(){if(!S||S.state!=='done'||!S.sid)return;try{const r=await api({op:'check',name:S.name});if(r.active===false&&S&&S.state==='done'){S=null;save(null);route()}}catch(e){}}
+async function recheck(){if(!S||S.state!=='done'||!$('teach').hidden)return;try{const r=await api({op:'check',name:S.name});if(r.active===false&&S&&S.state==='done'&&$('teach').hidden){S=null;save(null);route()}}catch(e){}}
 $('f').onsubmit=async e=>{
  e.preventDefault();if($('go').disabled)return;
  const nm=lat($('nm').value),cl=lat($('cl').value),se=lat($('se').value);
@@ -208,8 +217,9 @@ async function begin(nm,cl,se){
  }catch(x){$('fe').textContent=x.status===409?'سُجّلت محاولة بهذا الاسم من قبل، ولا يُسمح بأكثر من محاولة. راجعي المعلمة.':'تعذر الاتصال. تأكدي من الإنترنت ثم أعيدي المحاولة، ولم تُحسب عليك محاولة.'}
  finally{$('go').disabled=false}
 }
+const card=(q,i,opt,p='')=>`<fieldset id="${p}q${i}" aria-labelledby="${p}t${i}"><div class="qh"><span class="no">${i+1}</span><div class="qt" id="${p}t${i}"><p>${M(q.q)}</p></div></div><div class="${q.p?'pfg':''}">${q.i?`<img class="fig" src="img/${q.i}.png" alt="${q.alt}">`:''}${q.x?M(q.x):''}</div><div class="opts${q.w?' one':q.p?' pfo':''}">${q.o.map(opt).join('')}</div></fieldset>`;
 function exam(){
- $('qs').innerHTML=Q.map((q,i)=>`<fieldset id="q${i}" aria-labelledby="t${i}"><div class="qh"><span class="no">${i+1}</span><div class="qt" id="t${i}"><p>${M(q.q)}</p></div></div><div class="${q.p?'pfg':''}">${q.i?`<img class="fig" src="img/${q.i}.png" alt="${q.alt}">`:''}${q.x?M(q.x):''}</div><div class="opts${q.w?' one':q.p?' pfo':''}">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"${S.a[i]===j?' checked':''}><b>${L[j]}</b><span>${M(o)}</span></label>`).join('')}</div></fieldset>`).join('');
+ $('qs').innerHTML=Q.map((q,i)=>card(q,i,(o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"${S.a[i]===j?' checked':''}><b>${L[j]}</b><span>${M(o)}</span></label>`)).join('');
  show('exam');count();clock();tick=setInterval(clock,500);
 }
 $('qs').onchange=e=>{ if(S.state!=='run')return; S.a[+e.target.name.slice(1)]=+e.target.value;save(S);count() };
@@ -247,7 +257,7 @@ async function send(){
  catch(e){if(e&&e.status===409){S={state:'done',used:true,name:S.name,sid:S.sid};save(S);doneView('used')}else{doneView('fail');setTimeout(send,15000)}}
  finally{busy=false}
 }
-$('retry').onclick=send;addEventListener('online',send);
+$('retry').onclick=send;addEventListener('online',send);document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheck()});
 function doneView(k){
  if(k==='used'){$('dh').textContent='لم تُقبل هذه المحاولة';$('dp').textContent='سُجّلت محاولة أخرى بهذا الاسم، ولا يُسمح بأكثر من محاولة. راجعي المعلمة.';$('retry').hidden=true;if($('teach').hidden)show('done');return}
  $('dh').textContent=k==='ok'?'تم تسليم اختبارك بنجاح':k==='send'?'جارٍ إرسال إجاباتك…':'لم تُرسل إجاباتك بعد';
@@ -278,6 +288,11 @@ function draw(){
  $('ob').hidden=!O.length;$('ot').innerHTML=O.map((d,i)=>`<tr><td>${esc(d.name)}</td><td>${esc(d.cls)}</td><td>${esc(d.sec)}</td><td>${when(d.at)}</td><td class="np"><button class="sm" data-o="${i}">السماح بمحاولة جديدة</button></td></tr>`).join('');
  $('an').innerHTML=Q.map((q,i)=>{const c=[0,0,0,0];let z=0;v.forEach(d=>d.answers[i]<0?z++:c[d.answers[i]]++);return `<tr><td>${i+1}</td><td>${L[KEY[i]]||''}</td><td>${v.length?Math.round(100*c[KEY[i]]/v.length)+'%':'—'}</td>${c.map((x,j)=>`<td class="${j===KEY[i]?'ok':''}">${x}</td>`).join('')}<td>${z}</td></tr>`}).join('');
 }
+function questions(on){
+ $('ql').hidden=!on;$('sq').textContent=on?'إخفاء الأسئلة':'عرض الأسئلة والإجابات';$('sq').setAttribute('aria-expanded',on);
+ $('ql').innerHTML=on?`<h2>أسئلة الاختبار (${Q.length})</h2>`+Q.map((q,i)=>card(q,i,(o,j)=>`<div class="opt${j===KEY[i]?' right':''}"><b>${L[j]}</b><span>${M(o)}</span>${j===KEY[i]?'<span class="tag">✓<span> الصحيحة</span></span>':''}</div>`,'t')).join(''):'';
+}
+$('sq').onclick=()=>questions($('ql').hidden);
 $('fs').onchange=$('fq').oninput=draw;
 $('rf').onclick=async()=>{$('te').textContent='';try{await fetchAll()}catch(e){$('te').textContent='تعذر التحديث، أعيدي المحاولة.'}};
 $('tb').onclick=e=>{
@@ -294,8 +309,8 @@ $('xl').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv'}));a.download='نتائج اختبار أول ثانوي.csv';a.click();
 };
 $('reset').onclick=()=>S&&S.state==='wait'?ask('على هذا الجهاز إجابات طالبة لم تُرسل بعد، وستُحذف. هل تريدين المتابعة؟','متابعة',rst):rst();
-function rst(){S=null;save(null);PW='';D=[];$('f').reset();route()}
-$('out').onclick=()=>{PW='';D=[];$('teach').hidden=true;route()};
+function rst(){questions(false);KEY=[];S=null;save(null);PW='';D=[];$('f').reset();route()}
+$('out').onclick=()=>{questions(false);KEY=[];$('rb').innerHTML='';PW='';D=[];$('teach').hidden=true;route()};
 // طالبة بدأت النسخة السابقة ولم تُرسل إجاباتها بعد: تكملها هناك حتى لا تضيع
 try{const o=JSON.parse(localStorage.getItem('ikhtibar-r1a')||'null');if(!S&&o&&(o.state==='run'||o.state==='wait'))location.replace('sabiq.html')}catch(e){}
 route();
