@@ -22,6 +22,9 @@ function isTeacher(p) {
   const h = crypto.pbkdf2Sync(p, SALT, 200000, 32, 'sha256');
   return crypto.timingSafeEqual(h, Buffer.from(HASH, 'hex'));
 }
+// محاولة واحدة لكل طالبة: الاسم بعد توحيد كتابته يُحجز عند بدء الاختبار (thr1b:starts).
+const norm = s => String(s || '').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const cleanName = s => String(s || '').trim().replace(/\s+/g, ' ').slice(0, 60);
 const okId = s => typeof s === 'string' && /^[a-z0-9-]{6,40}$/.test(s);
 
 module.exports = async (req, res) => {
@@ -32,10 +35,27 @@ module.exports = async (req, res) => {
   try { b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); } catch (e) { return res.status(400).json({ error: 'json' }); }
   const model = String(b.model || '');
   if (!Object.hasOwn(KEYS, model)) return res.status(500).json({ error: 'model not configured' });
-  const KEY = KEYS[model], N = KEY.length, HK = 'th' + model + ':results';
+  const KEY = KEYS[model], N = KEY.length, HK = 'th' + model + ':results', SK = 'th' + model + ':starts';
   try {
+    if (b.op === 'start') {
+      const name = cleanName(b.name), k = norm(name);
+      if (k.length < 2 || !okId(b.sid)) return res.status(400).json({ error: 'name' });
+      const vals = (await redis(['HVALS', HK])) || [];
+      for (const v of vals) { let r; try { r = JSON.parse(v); } catch (e) { continue; } if (norm(r.name) === k) return res.status(409).json({ error: 'used' }); }
+      const st = { sid: b.sid, name, cls: String(b.cls || '').trim().slice(0, 30), sec: String(b.sec || '').trim().slice(0, 20), at: new Date().toISOString() };
+      if (!Number(await redis(['HSETNX', SK, k, JSON.stringify(st)]))) {
+        const o = JSON.parse((await redis(['HGET', SK, k])) || '{}');
+        if (o.sid !== b.sid) return res.status(409).json({ error: 'used' });
+      }
+      return res.json({ ok: true });
+    }
+    if (b.op === 'check') {
+      // هل ما زالت محاولة هذا الجهاز مسجلة؟ تصبح false إذا سمحت المعلمة بمحاولة جديدة.
+      const o = JSON.parse((await redis(['HGET', SK, norm(cleanName(b.name))])) || '{}');
+      return res.json({ active: !!o.sid });
+    }
     if (b.op === 'submit') {
-      const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+      const name = cleanName(b.name);
       if (name.length < 2) return res.status(400).json({ error: 'name' });
       const raw = Array.isArray(b.answers) ? b.answers : [];
       const answers = Array.from({ length: N }, (_, i) => { const v = Number(raw[i]); return Number.isInteger(v) && v >= 0 && v < 4 ? v : -1; });
@@ -48,6 +68,10 @@ module.exports = async (req, res) => {
       };
       // An optional client-made id keeps a retried submission from being stored twice (first one wins).
       const id = okId(b.sid) ? b.sid : Date.now().toString(36) + '-' + crypto.randomBytes(4).toString('hex');
+      if (!Number(await redis(['HSETNX', SK, norm(name), JSON.stringify({ sid: id, name, cls: rec.cls, sec: rec.sec || '', at: rec.at })]))) {
+        const o = JSON.parse((await redis(['HGET', SK, norm(name)])) || '{}');
+        if (o.sid !== id) return res.status(409).json({ error: 'used' });
+      }
       await redis(['HSETNX', HK, id, JSON.stringify(rec)]);
       return res.json({ ok: true }); // لا تُرسل الدرجة إلى الطالبة
     }
@@ -70,11 +94,19 @@ module.exports = async (req, res) => {
       const arr = (await redis(['HGETALL', HK])) || [];
       const results = [];
       for (let i = 0; i < arr.length; i += 2) { try { results.push({ id: arr[i], ...JSON.parse(arr[i + 1]) }); } catch (e) {} }
-      return res.json({ results, key: KEY });
+      const done = new Set(results.map(r => norm(r.name))), sv = (await redis(['HGETALL', SK])) || [], open = [];
+      for (let i = 0; i < sv.length; i += 2) { if (done.has(sv[i])) continue; try { const { sid, ...o } = JSON.parse(sv[i + 1]); open.push(o); } catch (e) {} }
+      return res.json({ results, key: KEY, open });
     }
     if (b.op === 'delete') {
       if (!okId(b.id)) return res.status(400).json({ error: 'id' });
+      const old = await redis(['HGET', HK, b.id]);
       await redis(['HDEL', HK, b.id]);
+      if (old) { const k = norm(JSON.parse(old).name), o = JSON.parse((await redis(['HGET', SK, k])) || '{}'); if (o.sid === b.id) await redis(['HDEL', SK, k]); }
+      return res.json({ ok: true });
+    }
+    if (b.op === 'release') {
+      await redis(['HDEL', SK, norm(cleanName(b.name))]);
       return res.json({ ok: true });
     }
     return res.status(400).json({ error: 'op' });

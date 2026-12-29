@@ -97,11 +97,11 @@ fieldset:has(.pfo){padding:.6rem .8rem}
  <header><h1>اختبار مادة الرياضيات</h1><p>الصف الأول الثانوي</p></header>
  <main>
   <form class="box" id="f" novalidate>
-   <ul class="rules"><li>عدد الأسئلة 20 سؤالًا، ولكل سؤال إجابة واحدة صحيحة.</li><li>مدة الاختبار 60 دقيقة، ويُقفل ويُسلَّم تلقائيًا عند انتهاء الوقت.</li><li>يستمر الوقت حتى لو أُغلقت الصفحة، والتسليم مرة واحدة فقط.</li></ul>
+   <ul class="rules"><li>عدد الأسئلة 20 سؤالًا، ولكل سؤال إجابة واحدة صحيحة.</li><li>مدة الاختبار 60 دقيقة، ويُقفل ويُسلَّم تلقائيًا عند انتهاء الوقت.</li><li>يستمر الوقت حتى لو أُغلقت الصفحة، ولا يمكن إيقافه.</li><li><b>محاولة واحدة فقط لكل طالبة</b>، ولا يمكن بدء الاختبار مرة أخرى من أي جهاز.</li></ul>
    <label for="nm">اسم الطالبة الثلاثي</label><input id="nm" maxlength="60" autocomplete="off">
    <div class="two"><div><label for="cl">الصف</label><input id="cl" maxlength="30" autocomplete="off"></div><div><label for="se">الشعبة</label><input id="se" maxlength="20" autocomplete="off"></div></div>
    <p class="err" id="fe" role="alert"></p>
-   <button class="btn wide" style="margin-top:.3rem">ابدئي الاختبار</button>
+   <button class="btn wide" id="go" style="margin-top:.3rem">ابدئي الاختبار</button>
   </form>
   <p class="foot"><button class="link" data-t>دخول المعلمة</button></p>
  </main>
@@ -125,6 +125,7 @@ fieldset:has(.pfo){padding:.6rem .8rem}
   <div class="row np" style="margin-bottom:1rem"><select id="fs" aria-label="الشعبة"></select><input class="find" id="fq" placeholder="بحث بالاسم" aria-label="بحث بالاسم"><button class="btn alt" id="rf">تحديث</button><button class="btn alt" id="xl">تنزيل لإكسل</button><button class="btn alt" onclick="print()">طباعة</button></div>
   <div class="scroll"><table class="rt"><thead><tr><th>م</th><th>الاسم</th><th>الصف</th><th>الشعبة</th><th>الدرجة</th><th>المدة</th><th>وقت التسليم</th><th class="np"></th></tr></thead><tbody id="tb"></tbody></table></div>
   <p id="te" class="err" role="alert"></p>
+  <div id="ob" hidden><h2>بدأن الاختبار ولم يسلّمن بعد</h2><div class="scroll"><table class="rt"><thead><tr><th>الاسم</th><th>الصف</th><th>الشعبة</th><th>وقت البدء</th><th class="np"></th></tr></thead><tbody id="ot"></tbody></table></div></div>
   <h2>تحليل الأسئلة</h2>
   <div class="scroll"><table class="rt"><thead><tr><th>السؤال</th><th>الإجابة الصحيحة</th><th>نسبة الصواب</th><th>أ</th><th>ب</th><th>جـ</th><th>د</th><th>بلا إجابة</th></tr></thead><tbody id="an"></tbody></table></div>
   <div class="row np"><button class="btn alt" id="reset">السماح باختبار جديد على هذا الجهاز</button><a class="link" href="sabiq.html" style="display:inline-flex;align-items:center">نتائج النسخة السابقة</a><button class="btn alt" id="out">خروج</button></div>
@@ -182,18 +183,31 @@ function route(){
  clearInterval(tick);
  if(!S)return show('start');
  if(S.state==='run'){ if(Date.now()>=S.end)return finish(true); return exam(); }
- S.state==='wait'?send():doneView('ok');
+ if(S.state==='wait')return send();
+ doneView(S.used?'used':'ok');recheck();
 }
-$('f').onsubmit=e=>{
- e.preventDefault();
+// إذا سمحت المعلمة للطالبة بمحاولة جديدة يُفتح لها الاختبار على جهازها من جديد
+async function recheck(){if(!S||S.state!=='done'||!S.sid)return;try{const r=await api({op:'check',name:S.name});if(r.active===false&&S&&S.state==='done'){S=null;save(null);route()}}catch(e){}}
+$('f').onsubmit=async e=>{
+ e.preventDefault();if($('go').disabled)return;
  const nm=lat($('nm').value),cl=lat($('cl').value),se=lat($('se').value);
- const bad=nm.length<2?['nm','اكتبي اسمك الثلاثي.']:!cl?['cl','اكتبي الصف.']:!se?['se','اكتبي الشعبة.']:0;
+ const bad=nm.split(' ').length<3?['nm','اكتبي اسمك الثلاثي كاملًا.']:!cl?['cl','اكتبي الصف.']:!se?['se','اكتبي الشعبة.']:0;
  if(bad){$('fe').textContent=bad[1];$(bad[0]).focus();return}
- const now=Date.now();
- S={state:'run',name:nm,cls:cl,sec:se,t0:now,end:now+MIN*60000,a:Array(Q.length).fill(-1),
-    sid:now.toString(36)+'-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,'0')).join('')};
- save(S);route();
+ ask('الاسم: '+nm+' — الشعبة: '+se+'. لك محاولة واحدة فقط، ويبدأ الوقت الآن. هل أنت جاهزة؟','ابدئي',()=>begin(nm,cl,se));
 };
+let draft=null;
+async function begin(nm,cl,se){
+ $('go').disabled=true;$('fe').textContent='جارٍ فتح الاختبار…';
+ const k=nm+'|'+cl+'|'+se;
+ if(!draft||draft.k!==k)draft={k,sid:Date.now().toString(36)+'-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,'0')).join('')};
+ try{
+  await api({op:'start',name:nm,cls:cl,sec:se,sid:draft.sid});
+  const now=Date.now();
+  S={state:'run',name:nm,cls:cl,sec:se,t0:now,end:now+MIN*60000,a:Array(Q.length).fill(-1),sid:draft.sid};
+  $('fe').textContent='';save(S);route();
+ }catch(x){$('fe').textContent=x.status===409?'سُجّلت محاولة بهذا الاسم من قبل، ولا يُسمح بأكثر من محاولة. راجعي المعلمة.':'تعذر الاتصال. تأكدي من الإنترنت ثم أعيدي المحاولة، ولم تُحسب عليك محاولة.'}
+ finally{$('go').disabled=false}
+}
 function exam(){
  $('qs').innerHTML=Q.map((q,i)=>`<fieldset id="q${i}" aria-labelledby="t${i}"><div class="qh"><span class="no">${i+1}</span><div class="qt" id="t${i}"><p>${M(q.q)}</p></div></div><div class="${q.p?'pfg':''}">${q.i?`<img class="fig" src="img/${q.i}.png" alt="${q.alt}">`:''}${q.x?M(q.x):''}</div><div class="opts${q.w?' one':q.p?' pfo':''}">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"${S.a[i]===j?' checked':''}><b>${L[j]}</b><span>${M(o)}</span></label>`).join('')}</div></fieldset>`).join('');
  show('exam');count();clock();tick=setInterval(clock,500);
@@ -229,18 +243,19 @@ async function send(){
  if(busy||!S||S.state!=='wait')return;busy=true;doneView('send');
  try{const r=await api({op:'submit',name:S.name,cls:S.cls,sec:S.sec,answers:S.a,at:S.at,dur:S.dur,auto:S.auto,sid:S.sid});
   if(!r.ok)throw 0;
-  S={state:'done',auto:S.auto};save(S);doneView('ok')}
- catch(e){doneView('fail');setTimeout(send,15000)}
+  S={state:'done',auto:S.auto,name:S.name,sid:S.sid};save(S);doneView('ok')}
+ catch(e){if(e&&e.status===409){S={state:'done',used:true,name:S.name,sid:S.sid};save(S);doneView('used')}else{doneView('fail');setTimeout(send,15000)}}
  finally{busy=false}
 }
 $('retry').onclick=send;addEventListener('online',send);
 function doneView(k){
+ if(k==='used'){$('dh').textContent='لم تُقبل هذه المحاولة';$('dp').textContent='سُجّلت محاولة أخرى بهذا الاسم، ولا يُسمح بأكثر من محاولة. راجعي المعلمة.';$('retry').hidden=true;if($('teach').hidden)show('done');return}
  $('dh').textContent=k==='ok'?'تم تسليم اختبارك بنجاح':k==='send'?'جارٍ إرسال إجاباتك…':'لم تُرسل إجاباتك بعد';
  $('dp').textContent=k==='ok'?(S.auto?'انتهى وقت الاختبار وأُقفل تلقائيًا، ووصلت إجاباتك إلى المعلمة.':'وصلت إجاباتك إلى المعلمة، ويمكنك إغلاق الصفحة.'):k==='send'?'لا تغلقي الصفحة.':'إجاباتك محفوظة على هذا الجهاز. تأكدي من الإنترنت وأبقي الصفحة مفتوحة، وسيُعاد الإرسال تلقائيًا.';
  $('retry').hidden=k!=='fail';if($('teach').hidden)show('done');
 }
 // المعلمة
-let PW='',D=[],KEY=[];
+let PW='',D=[],KEY=[],O=[];
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('pe').textContent='';$('pp').value='';pw.showModal()});
 $('pf').onsubmit=async e=>{
  e.preventDefault();$('pb').disabled=true;$('pe').textContent='';PW=$('pp').value;
@@ -248,26 +263,31 @@ $('pf').onsubmit=async e=>{
  catch(x){PW='';$('pe').textContent=x.status===401?'كلمة المرور غير صحيحة.':x.status===429?'محاولات كثيرة خاطئة. انتظري ربع ساعة ثم أعيدي المحاولة.':'تعذر الاتصال، أعيدي المحاولة.'}
  $('pb').disabled=false;
 };
-async function fetchAll(){const j=await api({op:'list',pass:PW});KEY=j.key||[];D=j.results.sort((a,b)=>a.receivedAt<b.receivedAt?1:-1);
+async function fetchAll(){const j=await api({op:'list',pass:PW});KEY=j.key||[];O=j.open||[];D=j.results.sort((a,b)=>a.receivedAt<b.receivedAt?1:-1);
  const o=$('fs').value,ss=[...new Set(D.map(d=>d.sec||''))].sort();$('fs').innerHTML='<option value="*">كل الشعب</option>'+ss.map(s=>`<option value="${esc(s)}">شعبة ${esc(s||'—')}</option>`).join('');$('fs').value=ss.includes(o)?o:'*';draw()}
 const cur=()=>D.filter(d=>($('fs').value==='*'||(d.sec||'')===$('fs').value)&&d.name.includes($('fq').value.trim()));
 const mins=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const when=s=>new Date(s).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Riyadh'});
-const same=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const same=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/عبد /g,'عبد');
+// الاسم الأول والأخير متطابقان: قد تكون الطالبة نفسها كتبت اسمها بطريقة أخرى
+const fl=s=>{const w=same(s).split(' ');return w[0]+' '+w[w.length-1]};
 function draw(){
- const v=cur(),s=v.map(d=>d.score),dup={};D.forEach(d=>{const k=same(d.name);dup[k]=(dup[k]||0)+1});
+ const v=cur(),s=v.map(d=>d.score),dup={};D.forEach(d=>{const k=same(d.name);dup[k]=(dup[k]||0)+1});const near={};D.concat(O).forEach(d=>{const k=fl(d.name);near[k]=(near[k]||0)+1});
  $('st').innerHTML=[['عدد التسليمات',v.length],['المتوسط',s.length?(s.reduce((a,b)=>a+b)/s.length).toFixed(1)+' من '+Q.length:'—'],['أعلى درجة',s.length?Math.max(...s):'—'],['أقل درجة',s.length?Math.min(...s):'—']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
- $('tb').innerHTML=v.length?v.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.name)}${dup[same(d.name)]>1?' <span class="no-ok">(مكرر)</span>':''}</td><td>${esc(d.cls)}</td><td>${esc(d.sec)}</td><td><b>${d.score}</b> من ${d.total}</td><td><bdi dir="ltr">${mins(d.dur)}</bdi>${d.auto?' (انتهى الوقت)':''}</td><td>${when(d.at)}</td><td class="np"><button class="sm" data-v="${esc(d.id)}">الإجابات</button> <button class="sm" data-d="${esc(d.id)}">حذف</button></td></tr>`).join(''):'<tr><td colspan="8">لا توجد نتائج بعد.</td></tr>';
+ $('tb').innerHTML=v.length?v.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.name)}${dup[same(d.name)]>1?' <span class="no-ok">(مكرر)</span>':near[fl(d.name)]>1?' <span class="no-ok">(اسم مشابه)</span>':''}</td><td>${esc(d.cls)}</td><td>${esc(d.sec)}</td><td><b>${d.score}</b> من ${d.total}</td><td><bdi dir="ltr">${mins(d.dur)}</bdi>${d.auto?' (انتهى الوقت)':''}</td><td>${when(d.at)}</td><td class="np"><button class="sm" data-v="${esc(d.id)}">الإجابات</button> <button class="sm" data-d="${esc(d.id)}">حذف</button></td></tr>`).join(''):'<tr><td colspan="8">لا توجد نتائج بعد.</td></tr>';
+ $('ob').hidden=!O.length;$('ot').innerHTML=O.map((d,i)=>`<tr><td>${esc(d.name)}</td><td>${esc(d.cls)}</td><td>${esc(d.sec)}</td><td>${when(d.at)}</td><td class="np"><button class="sm" data-o="${i}">السماح بمحاولة جديدة</button></td></tr>`).join('');
  $('an').innerHTML=Q.map((q,i)=>{const c=[0,0,0,0];let z=0;v.forEach(d=>d.answers[i]<0?z++:c[d.answers[i]]++);return `<tr><td>${i+1}</td><td>${L[KEY[i]]||''}</td><td>${v.length?Math.round(100*c[KEY[i]]/v.length)+'%':'—'}</td>${c.map((x,j)=>`<td class="${j===KEY[i]?'ok':''}">${x}</td>`).join('')}<td>${z}</td></tr>`}).join('');
 }
 $('fs').onchange=$('fq').oninput=draw;
 $('rf').onclick=async()=>{$('te').textContent='';try{await fetchAll()}catch(e){$('te').textContent='تعذر التحديث، أعيدي المحاولة.'}};
 $('tb').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;const d=D.find(x=>x.id===(b.dataset.v||b.dataset.d));
- if(b.dataset.d)return ask('حذف نتيجة «'+d.name+'»؟ لا يمكن استرجاعها.','حذف',async()=>{try{await api({op:'delete',id:d.id,pass:PW});await fetchAll()}catch(x){$('te').textContent='تعذر الحذف، أعيدي المحاولة.'}});
+ if(b.dataset.d)return ask('حذف نتيجة «'+d.name+'»؟ لا يمكن استرجاعها، وستتمكن الطالبة من الاختبار مرة أخرى.','حذف',async()=>{try{await api({op:'delete',id:d.id,pass:PW});await fetchAll()}catch(x){$('te').textContent='تعذر الحذف، أعيدي المحاولة.'}});
  $('rb').innerHTML=`<h2 style="margin:0">${esc(d.name)} — ${d.score} من ${d.total}</h2>`+Q.map((q,i)=>{const a=d.answers[i],r=a===KEY[i];return `<div class="rev"><p><b>${i+1}.</b> ${M(q.q)}</p><p class="${r?'ok':'no-ok'}">${a<0?'بلا إجابة':'إجابتها: '+L[a]} ${r?'✓':'✗'}${r?'':' — الصحيحة: '+L[KEY[i]]}</p></div>`}).join('');
  rv.showModal();rv.scrollTop=0;
 };
+$('ot').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=O[+b.dataset.o];
+ ask('السماح لـ «'+d.name+'» بمحاولة جديدة؟','السماح',async()=>{try{await api({op:'release',name:d.name,pass:PW});await fetchAll()}catch(x){$('te').textContent='تعذر الحفظ، أعيدي المحاولة.'}})};
 $('xl').onclick=()=>{
  const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
  const rows=[['الاسم','الصف','الشعبة','الدرجة','من','المدة','وقت التسليم',...Q.map((_,i)=>'س'+(i+1))],...cur().map(d=>[d.name,d.cls,d.sec,d.score,d.total,mins(d.dur),when(d.at),...d.answers.map(a=>a<0?'':L[a])])];
