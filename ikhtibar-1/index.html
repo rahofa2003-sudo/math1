@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>اختبار رياضيات أول ثانوي · المعلمة هند العديني</title>
+<title>اختبار رياضيات أول ثانوي</title>
 <link rel="stylesheet" href="../games/lib/katex.min.css">
 <link rel="stylesheet" href="../games/lib/fonts.css">
 <style>
@@ -36,8 +36,6 @@ label{display:block;font-weight:700;margin:.9rem 0 .25rem}
 #clock{font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums;direction:ltr}
 #bar.low{background:var(--bad)}
 fieldset{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 1.1rem;padding:1rem;min-width:0;scroll-margin-top:80px}
-.ch{margin:1.4rem 0 .8rem;padding:.4rem 1rem;background:#daeef3;border-radius:8px;text-align:center;font-size:1.25rem;font-weight:800}
-.ch:first-child{margin-top:0}
 .qh{display:flex;gap:.7rem;align-items:flex-start}
 .no{flex:none;min-width:2.1rem;height:2.1rem;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center}
 .qt{min-width:0;flex:1;font-weight:700}
@@ -78,13 +76,25 @@ dialog::backdrop{background:#14213dbb}
 .sm{min-height:40px;padding:.1rem .8rem;border-radius:8px;border:1px solid var(--line);background:#fff}
 .ok{color:#0b6b3a;font-weight:700}.no-ok{color:var(--bad);font-weight:700}
 .rev{border-top:1px solid var(--line);padding:.6rem 0}.rev p{margin:0}
-@media(max-width:520px){.opts:not(.nums){grid-template-columns:1fr}fieldset{padding:.8rem}.qh{gap:.5rem}}
+.pfg{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:.6rem;margin-top:.5rem}
+.pfg>*{min-width:0}.pfg .fig{max-height:135px;margin:auto}
+.pfg .pf,.pfo .pf{font-size:.84rem;line-height:1.25}
+.pfg .pf td,.pfg .pf th,.pfo .pf td,.pfo .pf th{padding:.1rem .15rem}
+.pfo{margin-top:.5rem;gap:.4rem}
+fieldset:has(.pfo){padding:.6rem .8rem}
+.pfo .opt{padding:.35rem;gap:.35rem;align-items:center}
+.pfo .opt b{width:1.7rem;height:1.7rem}
+@media(max-width:700px){fieldset:has(.pfo){padding:.6rem .3rem}fieldset:has(.pfo) .qt{font-size:.98rem;line-height:1.55}
+.pfo{gap:.3rem;margin-top:.35rem}.pfo .opt{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.1rem;padding:.1rem}.pfo .opt b{margin:0 auto;width:1.35rem;height:1.35rem;font-size:.85rem;line-height:1}.pfo .opt>span{flex:none;width:100%}
+.pfg{margin-top:.3rem;gap:.2rem}.pfg .pf,.pfo .pf{font-size:clamp(.6rem,2.75vw,.86rem);line-height:1.18}.pfg .fig{max-height:100px}
+.pfo .pf td,.pfo .pf th,.pfg .pf td,.pfg .pf th{padding:.08rem .05rem}.pfo .katex,.pfg .katex{font-size:.94em;line-height:1}}
+@media(max-width:520px){.opts:not(.nums):not(.pfo){grid-template-columns:1fr}fieldset{padding:.8rem}.qh{gap:.5rem}}
 @media print{.np{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
 <section id="start" hidden>
- <header><h1>اختبار مادة الرياضيات</h1><p>الصف الأول الثانوي · معلمة المادة: هند العديني</p></header>
+ <header><h1>اختبار مادة الرياضيات</h1><p>الصف الأول الثانوي</p></header>
  <main>
   <form class="box" id="f" novalidate>
    <ul class="rules"><li>عدد الأسئلة 20 سؤالًا، ولكل سؤال إجابة واحدة صحيحة.</li><li>مدة الاختبار 60 دقيقة، ويُقفل ويُسلَّم تلقائيًا عند انتهاء الوقت.</li><li>يستمر الوقت حتى لو أُغلقت الصفحة، والتسليم مرة واحدة فقط.</li></ul>
@@ -103,7 +113,7 @@ dialog::backdrop{background:#14213dbb}
 </section>
 
 <section id="done" hidden>
- <header><h1>اختبار مادة الرياضيات</h1><p>معلمة المادة: هند العديني</p></header>
+ <header><h1>اختبار مادة الرياضيات</h1><p>الصف الأول الثانوي</p></header>
  <main><div class="box done" role="status"><h2 id="dh"></h2><p id="dp"></p><button class="btn" id="retry" hidden>إعادة الإرسال</button></div>
  <p class="foot"><button class="link" data-t>دخول المعلمة</button></p></main>
 </section>
@@ -134,26 +144,26 @@ const pf=rows=>'<div class="scroll"><table class="pf"><tr><th>العبارات</
 const EG=R`$\overline{EG}\cong\overline{DF}$`, DEF='تعريف تطابق القطع المستقيمة', SUB='خاصية التعويض للمساواة', ADD='خاصية الجمع للمساواة', SIM='خاصية التبسيط', X20='$x=20$', X9='$x-9=11$', P9='$x-9+9=11+9$';
 const n=a=>a.map(v=>'$'+v+'$');
 const Q=[
-{c:'الفصل الأول: التبرير والبرهان',q:R`الحد التالي في المتتابعة $92,\;87,\;82,\;77,\;72,\;\ldots$ هو:`,o:n(['-2','62','67','77'])},
+{q:R`الحد التالي في المتتابعة $92,\;87,\;82,\;77,\;72,\;\ldots$ هو:`,o:n(['-2','62','67','77'])},
 {q:R`جدول الصواب أدناه للعبارة $\sim p\lor q$، الجدول الذي يكمله بصورة صحيحة هو:`,x:tt(),o:[tt(['FFTT','FFTF']),tt(['FFTT','TFTT']),tt(['FFTT','TTTF']),tt(['TTFF','TTTF'])]},
 {q:'«إذا كان المثلث متطابق الأضلاع فإنه متطابق الزوايا»<br>العكس للعبارة الشرطية السابقة هو:',w:1,o:['إذا كان المثلث متطابق الزوايا فإنه متطابق الأضلاع','إذا لم يكن المثلث متطابق الأضلاع فإنه متطابق الزوايا','إذا لم يكن المثلث متطابق الأضلاع فإنه ليس متطابق الزوايا','إذا لم يكن المثلث متطابق الزوايا فإنه ليس متطابق الأضلاع']},
 {q:'أيٌّ من العبارات الآتية ينتج منطقيًا من العبارتين التاليتين؟<br>• إذا كنت أحد طلاب المدرسة الثانوية فإن عمرك 16 على الأقل.<br>• إذا كان عمرك 16 سنة فإنك مؤهل لقيادة السيارة.',w:1,o:['إذا كنت مؤهلًا لقيادة السيارة فإنك من طلاب المدرسة الثانوية','إذا كان عمرك 16 سنة فإنك أحد طلاب المرحلة الثانوية','إذا كنت أحد طلاب المدرسة الثانوية فإنك مؤهل لقيادة السيارة','لا نتيجة صائبة']},
-{q:`اعتمادًا على الشكل أدناه: إذا كان ${EG} فإن ${X20}. الجدول الذي يكمل البرهان بصورة صحيحة هو:`,i:'burhan',alt:'شكل رباعي DEGF فيه DF يساوي 11 و EG يساوي x−9',w:1,x:pf([[EG,''],['',DEF],['',SUB],['',''],[X20,SIM]]),o:[
+{q:`اعتمادًا على الشكل أدناه: إذا كان ${EG} فإن ${X20}. الجدول الذي يكمل البرهان بصورة صحيحة هو:`,i:'burhan',alt:'شكل رباعي DEGF فيه DF يساوي 11 و EG يساوي x−9',p:1,x:pf([[EG,''],['',DEF],['',SUB],['',''],[X20,SIM]]),o:[
  pf([[EG,'معطى'],['$EG=DF$',DEF],[X9,SUB],['$x-9-9=11-9$','خاصية الطرح للمساواة'],[X20,SIM]]),
  pf([[EG,'معطى'],['$DE=FG$',DEF],[X9,SUB],[P9,ADD],[X20,SIM]]),
  pf([[EG,'معطى'],['$EG=DF$',DEF],[X9,SUB],[P9,ADD],[X20,SIM]]),
  pf([[EG,'خاصية الانعكاس للتطابق'],['$EG=DF$',DEF],[X9,SUB],[P9,ADD],[X20,SIM]])]},
 {q:R`في الشكل المقابل إذا كان $m\angle 2=56^\circ$ ، $m\angle JKL=145^\circ$ فإن $m\angle 1$ تساوي:`,i:'q5',alt:'الزاوية JKL مقسومة إلى الزاويتين 1 و2',o:n(['201^\\circ','89^\\circ','56^\\circ','34^\\circ'])},
-{c:'الفصل الثاني: التوازي والتعامد',q:R`في الشكل المقابل الزاويتان $\angle 6,\;\angle 7$ هما:`,i:'q8',alt:'قاطع يقطع مستقيمين والزوايا مرقمة من 1 إلى 8',o:['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان','متحالفتان']},
+{q:R`في الشكل المقابل الزاويتان $\angle 6,\;\angle 7$ هما:`,i:'q8',alt:'قاطع يقطع مستقيمين والزوايا مرقمة من 1 إلى 8',o:['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان','متحالفتان']},
 {q:'قيمة $x$ في الشكل المجاور تساوي:',i:'qatie',alt:'مستقيمان متوازيان وقاطع، والزاويتان (2x−8) و120 درجة',o:n([34,56,64,128])},
 {q:'معادلة المستقيم الذي ميله $2$ ويمر بالنقطة $(3,1)$ هي:',o:n(['y-1=2(x-3)','y+1=2(x+3)','y-3=2(x-1)','y+3=2(x+1)'])},
 {q:'المسافة بين المستقيمين المتوازيين $y=4$ ، $y=6$ تساوي:',o:n([10,4,6,2])},
-{c:'الفصل الثالث: المثلثات المتطابقة',q:'ما قياس الزاوية $R$ في الشكل المجاور؟',i:'r-angle',alt:'المثلث RST: الزاوية الخارجية عند T قياسها 125 درجة، والزاوية S قياسها 68 درجة',o:n(['57^\\circ','59^\\circ','65^\\circ','68^\\circ'])},
+{q:'ما قياس الزاوية $R$ في الشكل المجاور؟',i:'r-angle',alt:'المثلث RST: الزاوية الخارجية عند T قياسها 125 درجة، والزاوية S قياسها 68 درجة',o:n(['57^\\circ','59^\\circ','65^\\circ','68^\\circ'])},
 {q:R`في الشكل المجاور، إذا كان $\triangle LMN\cong\triangle QRS$ فإن قيمتي $x$ و $y$ هما:`,i:'tatabuq',alt:'المثلثان SRQ و LMN: QR = 3x−9 ، LM = 2x+11 ، قياس R هو 2y−40 ، قياس M هو y+10',o:[[2,50],[20,30],[2,30],[20,50]].map(v=>`$x=${v[0]}\\,,\\;y=${v[1]}$`)},
 {q:R`المثلثان المتطابقان حسب مسلمة $SAS$ هما:`,o:['a','b','c','d'].map((k,i)=>`<img src="img/q13${k}.png" alt="زوج المثلثات في الخيار ${L[i]}">`)},
 {q:'في الشكل المجاور قيمة $z$ تساوي:',i:'q14',alt:'المثلث RST: الزاويتان S و T متطابقتان، RS = 2z−15 ، RT = 9 ، ST = 7',o:n([7,9,12,24])},
 {q:R`إحداثيات $T$ المجهولة في المثلث $\triangle RST$ المتطابق الضلعين المجاور هي:`,i:'rst',alt:'المثلث RST في المستوى الإحداثي: R(−2a, 0) و S(0, b) و T مجهولة على محور x، والضلعان SR و ST متطابقان',o:n(['(2a,\\,0)','(-2a,\\,0)','(0,\\,2a)','(2a,\\,b)'])},
-{c:'الفصل الرابع: العلاقات في المثلث',q:R`في $\triangle SZU$ ، إذا كان $ZT=27$ فإن $ZJ$ يساوي:`,i:'zj',alt:'المثلث SZU وقطعه المتوسطة تتقاطع في J',o:n([9,13.5,18,40.5])},
+{q:R`في $\triangle SZU$ ، إذا كان $ZT=27$ فإن $ZJ$ يساوي:`,i:'zj',alt:'المثلث SZU وقطعه المتوسطة تتقاطع في J',o:n([9,13.5,18,40.5])},
 {q:R`تمثل دعائم الطائرة الشراعية مثلثات كالممثلة في الشكل. أي العبارات الآتية صحيحة؟`,i:'taira',alt:'طائرة شراعية فيها المثلث ABC: الزاوية A قياسها 64، والزاوية B قياسها 44، والزاوية C قياسها 72',o:n(['AC>BC','BC>AB','BC>AC','AC>AB'])},
 {q:R`الفرض الذي نبدأ به البرهان غير المباشر للعبارة: «إذا كان $2x+3\ge 9$ فإن $x\ge 3$» هو:`,o:n(['x<3',R`x\le 3`,'x>3','2x+3<9'])},
 {q:'أيّ أطوال القطع المستقيمة التالية يمكن أن تكوّن مثلثًا؟',o:n(['5,\\;7,\\;12','6,\\;8,\\;14','5,\\;10,\\;15','8,\\;15,\\;17'])},
@@ -185,7 +195,7 @@ $('f').onsubmit=e=>{
  save(S);route();
 };
 function exam(){
- $('qs').innerHTML=Q.map((q,i)=>`${q.c?`<h2 class="ch">${q.c}</h2>`:''}<fieldset id="q${i}" aria-labelledby="t${i}"><div class="qh"><span class="no">${i+1}</span><div class="qt" id="t${i}"><p>${M(q.q)}</p></div></div>${q.i?`<img class="fig" src="img/${q.i}.png" alt="${q.alt}">`:''}${q.x?M(q.x):''}<div class="opts${q.w?' one':''}">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"${S.a[i]===j?' checked':''}><b>${L[j]}</b><span>${M(o)}</span></label>`).join('')}</div></fieldset>`).join('');
+ $('qs').innerHTML=Q.map((q,i)=>`<fieldset id="q${i}" aria-labelledby="t${i}"><div class="qh"><span class="no">${i+1}</span><div class="qt" id="t${i}"><p>${M(q.q)}</p></div></div><div class="${q.p?'pfg':''}">${q.i?`<img class="fig" src="img/${q.i}.png" alt="${q.alt}">`:''}${q.x?M(q.x):''}</div><div class="opts${q.w?' one':q.p?' pfo':''}">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"${S.a[i]===j?' checked':''}><b>${L[j]}</b><span>${M(o)}</span></label>`).join('')}</div></fieldset>`).join('');
  show('exam');count();clock();tick=setInterval(clock,500);
 }
 $('qs').onchange=e=>{ if(S.state!=='run')return; S.a[+e.target.name.slice(1)]=+e.target.value;save(S);count() };
